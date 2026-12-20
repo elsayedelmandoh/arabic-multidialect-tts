@@ -200,7 +200,41 @@ class MmsEngine(Engine):
         sf.write(out_path, output.cpu().numpy().squeeze(), self.model.config.sampling_rate)
 
 
+class DummyEngine(Engine):
+    """Test double: writes a short tone. Used by the smoke test, never in results."""
+
+    def __init__(self):
+        self.info = EngineInfo(
+            name="dummy_tone",
+            model="none (test double)",
+            licence="test double",
+            commercial_ok=False,
+            dialects="none",
+            source="",
+        )
+
+    def load(self) -> None:
+        return None
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import math
+        import struct
+        import wave
+
+        rate = 16000
+        frames = b"".join(
+            struct.pack("<h", int(3000 * math.sin(2 * math.pi * 220 * t / rate))) for t in range(rate)
+        )
+        with wave.open(out_path, "wb") as handle:
+            handle.setnchannels(1)
+            handle.setsampwidth(2)
+            handle.setframerate(rate)
+            handle.writeframes(frames)
+
+
 def build(name: str) -> Engine:
+    if name == "dummy_tone":
+        return DummyEngine()
     if name.startswith("habibi_"):
         return HabibiEngine(name.split("_", 1)[1])
     if name == "silma_v1":

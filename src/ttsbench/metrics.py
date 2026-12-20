@@ -54,7 +54,14 @@ def wer(reference: str, hypothesis: str) -> float:
 
 
 def audio_seconds(path: str) -> float:
-    import soundfile as sf
+    """Duration of a wav file, using the standard library so the harness runs without extras."""
+    import wave
 
-    info = sf.info(path)
-    return float(info.frames) / float(info.samplerate)
+    try:
+        with wave.open(path, "rb") as handle:
+            return handle.getnframes() / float(handle.getframerate())
+    except Exception:
+        import soundfile as sf  # flac/mp3 and other formats
+
+        info = sf.info(path)
+        return float(info.frames) / float(info.samplerate)

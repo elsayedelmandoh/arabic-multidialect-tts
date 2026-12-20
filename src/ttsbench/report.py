@@ -22,7 +22,8 @@ from .metrics import cer, wer
 
 def read_runs(runs_dir: Path) -> list[dict]:
     rows = []
-    for path in sorted(runs_dir.glob("*/clips.jsonl")):
+    paths = sorted(runs_dir.glob("*/clips.jsonl")) + sorted(runs_dir.glob("clips.jsonl"))
+    for path in paths:
         with path.open(encoding="utf-8") as handle:
             for line in handle:
                 line = line.strip()
