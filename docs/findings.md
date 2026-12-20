@@ -4,6 +4,41 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-20 — KemeTone is a real Apache-2.0 Egyptian Cairene model
+
+- Checked: HF API and README for `Rabe3/kemetone`; the base `oddadmix/Nabra-82M-v0.1`; the grandparent `hexgrad/Kokoro-82M`.
+- Said: licence field `apache-2.0` on both KemeTone and Nabra; 81.8M params, 24 kHz, single female Cairene voice, StyleTTS2/Kokoro architecture, CPU-capable, ships its own Egyptian G2P (required, the weights were trained on its phonemes), 510-token context, diacritised input strongly preferred. Card: "This voice is modelled on a real person" with no consent statement.
+- Changes: added to the survey and the licence review as the first commercially usable Egyptian base; the voice-rights caveat recorded separately from the weights licence.
+- Source: https://huggingface.co/Rabe3/kemetone
+
+## 2026-12-20 — SILMA has one TTS artefact, not a small and a large
+
+- Checked: `https://huggingface.co/api/models?author=silma-ai`, SILMA TTS card.
+- Said: only `silma-ai/silma-tts` (150M, `apache-2.0`); the leaderboard's "v1 Small" and "v1 Large" are variants of that one release. Card supports cloning from under 8 s and requires documented consent.
+- Changes: no separate "small" artefact to licence-check.
+- Source: https://huggingface.co/silma-ai/silma-tts
+
+## 2026-12-20 — Arabic-Speech-Handbook is an index, not a licence authority
+
+- Checked: `h9-tec/Arabic-Speech-Handbook` README (447 lines).
+- Said: dataset tables with access/licence columns, a licensing chapter, SADA/Mixat propagation explained; also repeats Habibi's Apache-2.0 claim for ALG/EGY/IRQ/MAR/MSA, which the artefact field contradicts. Lists Common Voice (CC0), FLEURS (CC-BY) as the safe commercial data; MGB-3 and ArzEn as research; MAdel121/arabic-egy-cleaned ~72 h Egyptian ASR.
+- Changes: used as a source of leads only; every licence still checked on the artefact.
+- Source: https://github.com/h9-tec/Arabic-Speech-Handbook
+
+## 2026-12-20 — NAMAA-Egyptian-TTS does not exist where the handbook says
+
+- Checked: HF model search for `namaa`, `egyptian`, `egyptian tts`.
+- Said: no NAMAA-Egyptian-TTS artefact; the only Egyptian TTS model returned besides KemeTone is `Trelis/egyptian-arabic-tts-research` with no licence field.
+- Changes: not cited anywhere in the docs; logged as unverified.
+- Source: https://huggingface.co/api/models?search=egyptian
+
+## 2026-12-20 — No saved post contains a voice with consent to clone
+
+- Checked: the leads he flagged from his saved LinkedIn posts, and the model cards behind them.
+- Said: KemeTone's voice is "modelled on a real person"; no post states a speaker consented to being cloned.
+- Changes: the project never clones a stranger's voice; the reference stays a licensed corpus speaker or his own recording with permission.
+- Source: https://huggingface.co/Rabe3/kemetone
+
 ## 2026-12-20 — Habibi's artefact licence is CC-BY-NC-SA-4.0, not Apache-2.0
 
 - Checked: HF API for `SWivid/Habibi-TTS`, the repo's file list, and its README.

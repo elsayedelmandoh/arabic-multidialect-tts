@@ -18,6 +18,10 @@ Rules that apply to any personal recording:
 - published samples carry a synthetic-voice label;
 - if the speaker withdraws permission, the samples and the reference are removed from the repository.
 
+## Why the reference voice is never a stranger
+
+KemeTone, the best Egyptian open model found so far, ships one voice that its own card says is "modelled on a real person", with no consent statement attached. A public LinkedIn post is not a licence to copy a voice. Nothing in this project clones a voice whose speaker has not said yes in writing: the shipped reference is a corpus speaker under a stated licence, and a personal recording is used only with its owner's permission.
+
 ## What cloning does not prove
 
 - A high similarity score does not mean the clone is usable: artefacts, wrong prosody and mispronounced dialect words all survive a cosine score.

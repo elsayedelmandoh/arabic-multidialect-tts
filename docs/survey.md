@@ -72,3 +72,17 @@ NileTTS limitation: two speakers. A fine-tune on it adapts pronunciation and pro
 ## 5. Corrections to the previous revision
 
 An earlier version of this document reported the Habibi EGY, ALG, IRQ, MAR and MSA checkpoints as Apache-2.0. That was taken from the repository README and was wrong as a per-artefact claim: the Hugging Face licence field for `SWivid/Habibi-TTS` is `cc-by-nc-sa-4.0`, and no per-checkpoint licence file exists. The correction is applied here and in `licence-review.md`, and it changes the commercial verdict for every Habibi checkpoint, including the one this project fine-tunes.
+
+---
+
+## 6. Egyptian-specific models found after the first pass (verified 2026-12-20)
+
+| Model | What it is | HF `license` field | Notes | Source |
+|---|---|---|---|---|
+| **KemeTone** (`Rabe3/kemetone`) | 81.8M, 24 kHz, single female Cairene voice, CPU-friendly, StyleTTS2/Kokoro architecture; fine-tune of Nabra-82M, itself built on Kokoro-82M | **`apache-2.0`** | Egyptian G2P front-end ships with the weights and is required. Diacritised input strongly preferred. One voice only, no cloning. **The voice is modelled on a real person**; the card asks users not to impersonate, to disclose synthetic speech, and states downstream users are responsible for personality-rights law. Weights are commercially usable; the voice itself is a separate permission question. | https://huggingface.co/Rabe3/kemetone |
+| **Nabra-82M** (`oddadmix/Nabra-82M-v0.1`) | Kokoro-82M fine-tune, MSA, single female voice `af_msa` | **`apache-2.0`** | The base KemeTone was fine-tuned from. MSA, not Egyptian. | https://huggingface.co/oddadmix/Nabra-82M-v0.1 |
+| **NAMAA-Egyptian-TTS** | Cited by the Arabic-Speech-Handbook as "MIT weights" | **not found** | A Hugging Face model search on 2026-12-20 (`search=namaa`, `search=egyptian`) returned no such artefact. Unverified until a link exists; do not cite it. | Handbook section 7, https://github.com/h9-tec/Arabic-Speech-Handbook |
+
+**SILMA TTS "Small MSA":** the SILMA organisation publishes exactly one TTS artefact, `silma-ai/silma-tts` (150M, `apache-2.0`), so the leaderboard's "v1 Small / v1 Large" entries are variants of one released model, not separate artefacts. Voice cloning from under 8 seconds of reference audio is supported; the card requires documented consent from the speaker.
+
+**Arabic-Speech-Handbook** (`h9-tec/Arabic-Speech-Handbook`, 37 stars): a catalogue of Arabic speech datasets with an access/licence column and a licensing chapter. Useful as an index. It repeats the Habibi README claim that ALG/EGY/IRQ/MAR/MSA ship under Apache 2.0, which the artefact licence field contradicts, so it is a secondary source, not a licence authority. Its commercially safe list is Common Voice (CC0), FLEURS (CC-BY), self-collected data, and Apache/MIT weights trained on permissive data. Egyptian corpora it lists: MGB-3 (research), ArzEn (research), EYASE (free, unclear), MAdel121/arabic-egy-cleaned (~72 h Egyptian ASR), SawtArabi (benchmark).
