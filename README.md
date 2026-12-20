@@ -52,7 +52,7 @@ Key finding, verified per artefact: the commercially usable open models are SILM
 
 ## Benchmark
 
-- **Test set:** 84 lines, 12 per variety, from the open Habibi benchmark (Apache-2.0). Every line carries its source row and licence in `data/testset.jsonl`.
+- **Test set:** 84 lines, 12 per variety, from the open Habibi benchmark (Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0). Every line carries its source row and licence in `data/testset.jsonl`.
 - **Metrics:** CER and WER from a single ASR pass, RTF from wall clock, failures counted, everything reported per dialect.
 - **No pooled score.** The Arabic TTS Arena team showed in August 2026 that an overall Elo across dialects hid the differences that matter.
 
