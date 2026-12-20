@@ -9,7 +9,7 @@ Everything below is a plan, not a result. Dates are working estimates from 20 De
 | # | Step | Why it is needed | Risk | Estimate |
 |---|---|---|---|---|
 | 1 | **Evaluate untouched KemeTone on the 12 Egyptian lines** (`notebooks/04_kemetone_eval_colab.ipynb`) | Establishes the baseline CER and whether the model is worth fine-tuning at all | Low: inference only | 20-21 Dec, one Colab run |
-| 2 | **Confirm the training route** | KemeTone is StyleTTS2/Kokoro. The released `hexgrad/kokoro` package is inference-only; training code lives in the StyleTTS2 lineage and community fine-tune forks. Which fork, at which commit, with which config, has to be read from source, not assumed | **High**: this is the step that can invalidate the plan | 21-22 Dec |
+| 2 | ~~Confirm the training route~~ **DONE 20 Dec** | Route exists: `Jeevav62/tts-finetune-recipes` `kokoro-recipe` (MIT) on top of `semidark/kokoro-deutsch` (Apache-2.0), a StyleTTS2 fork for Kokoro fine-tuning with `train_first.py` / `train_second.py`, support models, two-stage training (~75 min stage 1, ~3 h stage 2 with GAN on a 4090), Python 3.12 + torch 2.8, 12 GB VRAM minimum. Two adaptations for KemeTone: swap in KemeTone's 178-symbol `config.json` vocab, and replace misaki with the Egyptian G2P in `01_prepare_dataset.py`. Base checkpoint = `kemetone.pth` with the `module.` prefix stripped into a `net` key, loaded `strict=False`. Remaining risk: no published Arabic Kokoro fine-tune uses this fork, and a vocab/G2P swap can break the text encoder shape | 20 Dec (done) |
 | 3 | **Diacritise the training transcripts** | KemeTone's weights were trained on phonemes from its own G2P, and that G2P needs diacritised text to place short vowels. NileTTS transcripts are undiacritised. Options: CAMeL Tools MLE disambiguator (`camel_data -i disambig-mle-calima-msa-r13`, the one Nabra's card uses), or a diacritisation model | **High**: an MSA diacritiser on Egyptian dialect text will get some vowels wrong, and wrong vowels are audible | 22-23 Dec |
 | 4 | **Pick the voice** | One NileTTS speaker becomes the product voice. Apache-2.0 audio, so the voice is licensed; the speaker is not named publicly | Low | 23 Dec |
 | 5 | **Build the Kokoro-format dataset** | Audio at 24 kHz, phoneme strings from the Egyptian G2P, voice embedding per speaker, train/val split | Medium | 23-24 Dec |
@@ -18,7 +18,7 @@ Everything below is a plan, not a result. Dates are working estimates from 20 De
 | 8 | **Licence pack for a client** | Chain: Kokoro-82M (Apache-2.0) → Nabra-82M (Apache-2.0) → KemeTone (Apache-2.0) → our fine-tune (Apache-2.0); data NileTTS (Apache-2.0); diacritiser licence to check | Low | 28 Dec |
 | 9 | **Publish** | Weights on Hugging Face under his account, README, samples in `docs/results/` | Low | 29-30 Dec |
 
-**Honest total:** 20 December to about 30 December, with two steps (2 and 3) that could each cost a day or fail outright. If step 2 fails, the fallback is to ship the untouched KemeTone with a licensed voice donor of our own recorded on NileTTS-style material, which is a different product.
+**Honest total:** 20 December to about 30 December. Step 2 is confirmed and no longer a blocker; step 3 (diacritisation) is now the one that can still cost a day or fail. If step 2 fails, the fallback is to ship the untouched KemeTone with a licensed voice donor of our own recorded on NileTTS-style material, which is a different product.
 
 ## What is explicitly not claimed
 

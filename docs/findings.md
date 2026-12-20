@@ -4,6 +4,13 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-20 — Kokoro fine-tuning route confirmed (step 2)
+
+- Checked: Jeevav62/tts-finetune-recipes kokoro recipe, semidark/kokoro-deutsch, yl4579/StyleTTS2, hexgrad/kokoro.
+- Said: hexgrad/kokoro is inference-only; training uses the StyleTTS2 fork semidark/kokoro-deutsch (Apache-2.0) with train_first.py / train_second.py; recipe needs Python 3.12, torch 2.8, 12 GB VRAM minimum, and a converted base checkpoint (module. prefix stripped into a net key, loaded with strict=False). Vocab comes from config.json; G2P is misaki (English).
+- Changes: for KemeTone the route is that fork plus two swaps (KemeTone's 178-symbol vocab/config, and the Egyptian G2P instead of misaki). Step 2 marked done in docs/kemetone-plan.md; remaining risk is that no published Arabic fine-tune uses this fork.
+- Sources: https://github.com/Jeevav62/tts-finetune-recipes/tree/main/kokoro-recipe , https://github.com/semidark/kokoro-deutsch
+
 ## 2026-12-20 — KemeTone added to the harness; its fine-tune route is Kokoro, not F5-TTS
 
 - Checked: KemeTone `example.py` and quick start.
