@@ -1,0 +1,217 @@
+"""Engine adapters: one class per model, one uniform synth() call.
+
+Every adapter declares its licence and whether commercial use is allowed, so the
+results table can never present a non-commercial model as a client-ready option.
+
+Nothing heavy is imported at module import time; each engine imports its stack in
+load(), which keeps a broken install from taking the whole benchmark down.
+"""
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+@dataclass
+class EngineInfo:
+    name: str
+    model: str
+    licence: str
+    commercial_ok: bool
+    dialects: str
+    source: str
+
+
+@dataclass
+class Result:
+    engine: str
+    variety: str
+    item_id: str
+    text: str
+    wav: str
+    seconds_audio: float
+    seconds_compute: float
+    error: str | None = None
+    extra: dict = field(default_factory=dict)
+
+
+class Engine:
+    info: EngineInfo
+
+    def load(self) -> None:  # pragma: no cover - heavy
+        raise NotImplementedError
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        raise NotImplementedError
+
+    # -- helpers ---------------------------------------------------------
+    @staticmethod
+    def _timed(fn):
+        started = time.time()
+        fn()
+        return time.time() - started
+
+
+class HabibiEngine(Engine):
+    """Habibi checkpoints (F5-TTS architecture). EGY/MSA/ALG/IRQ/MAR are Apache-2.0."""
+
+    def __init__(self, dialect: str = "EGY"):
+        dialect = dialect.upper()
+        commercial = dialect in {"EGY", "MSA", "ALG", "IRQ", "MAR"}
+        self.info = EngineInfo(
+            name=f"habibi_{dialect.lower()}",
+            model=f"SWivid/Habibi-TTS Specialized/{dialect}/model_100000.safetensors",
+            licence="Apache-2.0" if commercial else "CC-BY-NC-SA-4.0",
+            commercial_ok=commercial,
+            dialects=dialect,
+            source="https://huggingface.co/SWivid/Habibi-TTS",
+        )
+        self.dialect = dialect
+        self.tts = None
+
+    def load(self) -> None:
+        from huggingface_hub import hf_hub_download
+        from f5_tts.api import F5TTS
+
+        if self.dialect == "UNIFIED":
+            folder = "Unified"
+            ckpt_name = "model_200000.safetensors"
+        elif self.dialect == "MSA":
+            folder = "Specialized/MSA"
+            ckpt_name = "model_200000.safetensors"
+        else:
+            folder = f"Specialized/{self.dialect}"
+            ckpt_name = "model_100000.safetensors"
+        vocab_name = "vocab.txt"
+        ckpt = hf_hub_download("SWivid/Habibi-TTS", f"{folder}/{ckpt_name}", local_dir="/content/habibi")
+        vocab = hf_hub_download("SWivid/Habibi-TTS", f"{folder}/{vocab_name}", local_dir="/content/habibi")
+        self.tts = F5TTS(model="F5TTS_v1_Base", ckpt_file=ckpt, vocab_file=vocab, device="cuda")
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        self.tts.infer(
+            ref_file=ref_audio,
+            ref_text=ref_text,
+            gen_text=text,
+            file_wave=out_path,
+            show_info=lambda *a, **k: None,
+            seed=1234,
+        )
+
+
+class SilmaEngine(Engine):
+    def __init__(self):
+        self.info = EngineInfo(
+            name="silma_v1",
+            model="silma-ai/silma-tts",
+            licence="Apache-2.0",
+            commercial_ok=True,
+            dialects="MSA",
+            source="https://huggingface.co/silma-ai/silma-tts",
+        )
+        self.tts = None
+
+    def load(self) -> None:
+        from silma_tts.api import SilmaTTS
+
+        self.tts = SilmaTTS()
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        self.tts.infer(
+            ref_file=ref_audio,
+            ref_text=ref_text,
+            gen_text=text,
+            file_wave=out_path,
+            seed=1234,
+        )
+
+
+class ChatterboxEngine(Engine):
+    def __init__(self):
+        self.info = EngineInfo(
+            name="chatterbox_v3",
+            model="ResembleAI/chatterbox (Multilingual V3)",
+            licence="MIT",
+            commercial_ok=True,
+            dialects="Arabic, no dialect control",
+            source="https://huggingface.co/ResembleAI/chatterbox",
+        )
+        self.model = None
+
+    def load(self) -> None:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+        self.model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import torchaudio
+
+        wav = self.model.generate(text, language_id="ar", audio_prompt_path=ref_audio)
+        torchaudio.save(out_path, wav.cpu(), self.model.sr)
+
+
+class XttsEngine(Engine):
+    def __init__(self):
+        self.info = EngineInfo(
+            name="xtts_v2",
+            model="coqui/XTTS-v2",
+            licence="CPML 1.0.0 (non-commercial)",
+            commercial_ok=False,
+            dialects="Arabic (MSA in practice)",
+            source="https://huggingface.co/coqui/XTTS-v2",
+        )
+        self.tts = None
+
+    def load(self) -> None:
+        from TTS.api import TTS
+
+        self.tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cuda")
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        self.tts.tts_to_file(text=text, language="ar", speaker_wav=ref_audio, file_path=out_path)
+
+
+class MmsEngine(Engine):
+    def __init__(self):
+        self.info = EngineInfo(
+            name="mms_tts_ara",
+            model="facebook/mms-tts-ara",
+            licence="CC-BY-NC-4.0",
+            commercial_ok=False,
+            dialects="MSA, single speaker",
+            source="https://huggingface.co/facebook/mms-tts-ara",
+        )
+        self.model = None
+        self.tokenizer = None
+
+    def load(self) -> None:
+        from transformers import VitsModel, AutoTokenizer
+
+        self.model = VitsModel.from_pretrained("facebook/mms-tts-ara").to("cuda")
+        self.tokenizer = AutoTokenizer.from_pretrained("facebook/mms-tts-ara")
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import torch
+        import soundfile as sf
+
+        inputs = self.tokenizer(text, return_tensors="pt").to("cuda")
+        with torch.no_grad():
+            output = self.model(**inputs).waveform
+        sf.write(out_path, output.cpu().numpy().squeeze(), self.model.config.sampling_rate)
+
+
+def build(name: str) -> Engine:
+    if name.startswith("habibi_"):
+        return HabibiEngine(name.split("_", 1)[1])
+    if name == "silma_v1":
+        return SilmaEngine()
+    if name == "chatterbox_v3":
+        return ChatterboxEngine()
+    if name == "xtts_v2":
+        return XttsEngine()
+    if name == "mms_tts_ara":
+        return MmsEngine()
+    raise SystemExit(f"unknown engine: {name}")
+
+
+ENGINE_NAMES = ["habibi_egy", "habibi_msa", "silma_v1", "chatterbox_v3", "xtts_v2", "mms_tts_ara"]

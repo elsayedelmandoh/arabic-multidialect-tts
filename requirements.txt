@@ -1,0 +1,7 @@
+# Core benchmark harness (CPU-only until an engine is loaded)
+soundfile>=0.12
+numpy>=1.24
+# Engines and scoring (install on the GPU box / Colab)
+f5-tts @ git+https://github.com/SWivid/F5-TTS.git@main
+faster-whisper>=1.0
+huggingface_hub>=0.23
