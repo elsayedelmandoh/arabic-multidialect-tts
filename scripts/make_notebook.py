@@ -44,8 +44,7 @@ Run order: `Runtime -> Run all`. If Colab asks to restart the runtime after the 
 
 md("## 1. Settings\nChange only if you know why.")
 code(
-    '''TARGET_UPDATES = 3000        # training updates. 1000 updates is roughly 15-25 min on a free T4
-SUBSET_CLIPS   = 1200        # NileTTS clips used for the fine-tune (about 1.5-2 h of audio)
+    '''SUBSET_CLIPS   = 1200        # NileTTS clips used for the fine-tune (about 1.5-2 h of audio)
 MAX_TRAIN_MIN  = 100         # hard stop so the session never dies mid-training
 BATCH_FRAMES   = 2400        # frames per batch; lower to 1600 if you hit CUDA out of memory
 GRAD_ACCUM     = 2
@@ -171,8 +170,10 @@ say("baseline samples done")'''
 
 md("## 9. Fine-tune\nBounded: it stops at `MAX_TRAIN_MIN` and keeps the last checkpoint. If the session dies, re-running this cell resumes from the latest checkpoint.")
 code(
-    '''epochs = max(1, round(TARGET_UPDATES / 70))   # ~70 updates per epoch at these settings
-say(f"training for {epochs} epochs (target ~{TARGET_UPDATES} updates)")
+    '''# The wall-clock budget is the real limit: epochs is set high so training never runs
+# out of epochs before the budget runs out. Checkpoints land every 500 updates.
+epochs = 100
+say(f"training up to {MAX_TRAIN_MIN} minutes, checkpoint every {SAVE_EVERY} updates")
 
 cmd = [
     "accelerate", "launch", "--num_processes", "1", "--mixed_precision", "fp16",
