@@ -4,6 +4,13 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-20 — No Egyptian diacritiser exists, and accuracy cannot be measured
+
+- Checked: CAMeL Tools repo licence, CATT, Shakkelha; NileTTS metadata for gold diacritics.
+- Said: CAMeL Tools MIT, CATT Apache-2.0, Shakkelha MIT, all MSA-trained; NileTTS transcripts are undiacritised with no gold diacritic layer, so diacritisation accuracy on this corpus cannot be scored.
+- Changes: step 3 in docs/kemetone-plan.md rewritten; new docs/diacritisation.md records that the only defensible test is end-to-end CER with and without diacritisation, plus the unverified diacritiser training-corpus licence.
+- Sources: https://github.com/CAMeL-Lab/camel_tools , https://github.com/abjadai/catt
+
 ## 2026-12-20 — Kokoro fine-tuning route confirmed (step 2)
 
 - Checked: Jeevav62/tts-finetune-recipes kokoro recipe, semidark/kokoro-deutsch, yl4579/StyleTTS2, hexgrad/kokoro.
