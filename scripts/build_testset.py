@@ -42,6 +42,7 @@ ARABIC = re.compile(r"[\u0600-\u06FF]")
 LATIN = re.compile(r"[A-Za-z]")
 DIGITS = re.compile(r"[0-9\u0660-\u0669\u06F0-\u06F9]")
 ALLOWED = re.compile(r"^[\u0600-\u06FF\s،؟!.:؛\-]+$")
+STUTTER = re.compile(r"\b(\S+)\s+\1\b")  # same word twice in a row, an ASR stutter
 
 
 def normalise(text: str) -> str:
@@ -65,6 +66,18 @@ def usable(text: str) -> bool:
         return False
     # ASR-style stutter: same character three or more times in a row.
     if re.search(r"(.)\1{2,}", text):
+        return False
+    # Same word repeated immediately ("ايه ايه", "و و"), a stutter or a false start.
+    if STUTTER.search(text):
+        return False
+    # Filler markers and cut-off words (tatweel) that the ASR left behind.
+    if "آآ" in text or "ـ" in text:
+        return False
+    # A lone letter other than the conjunction waw usually means a truncated word.
+    if any(len(word) == 1 and word not in {"و", "ف", "ب", "ل"} for word in words):
+        return False
+    # Dangling endings: a line that stops on a connector is a cut-off transcript.
+    if text.rstrip(".!؟، ").split()[-1] in {"اللي", "و", "في", "من", "على", "إلى", "أن", "ال", "عن", "مع"}:
         return False
     # One token dominating the line (e.g. "ااا ااا ااا").
     if len(set(words)) <= max(2, len(words) // 3):
@@ -95,6 +108,7 @@ def main() -> None:
     parser.add_argument("--per-variety", type=int, default=12)
     parser.add_argument("--out", default="data/testset.jsonl")
     parser.add_argument("--raw-dir", default="data/raw", help="cache raw API pages here")
+    parser.add_argument("--offline", action="store_true", help="rebuild from the cached raw rows, no network")
     args = parser.parse_args()
 
     raw_dir = Path(args.raw_dir)
@@ -104,11 +118,21 @@ def main() -> None:
 
     items: list[dict] = []
     for config, (name, licence) in VARIETIES.items():
-        rows = fetch_rows(config, want=args.per_variety * 20)
-        (raw_dir / f"habibi_{config}.json").write_text(
-            json.dumps(rows, ensure_ascii=False), encoding="utf-8"
-        )
+        cache = raw_dir / f"habibi_{config}.json"
+        if args.offline and cache.exists():
+            rows = json.loads(cache.read_text(encoding="utf-8"))
+        else:
+            try:
+                rows = fetch_rows(config, want=args.per_variety * 20)
+            except Exception as exc:  # rate limits, transient network errors
+                if not cache.exists():
+                    raise
+                print(f"{config}: fetch failed ({exc}); using cached rows")
+                rows = json.loads(cache.read_text(encoding="utf-8"))
+            cache.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
         seen: set[str] = set()
+        seen_prefixes: set[tuple[str, ...]] = set()
+        seen_token_sets: list[set[str]] = []
         picked = 0
         for row in rows:
             record = row.get("row", {})
@@ -116,9 +140,16 @@ def main() -> None:
             if not usable(text):
                 continue
             key = re.sub(r"[^\u0600-\u06FF ]", "", text)
-            if key in seen:
+            prefix = tuple(key.split()[:3])
+            tokens = set(key.split())
+            near_duplicate = any(
+                len(tokens & other) / max(len(tokens | other), 1) > 0.7 for other in seen_token_sets
+            )
+            if key in seen or prefix in seen_prefixes or near_duplicate:
                 continue
             seen.add(key)
+            seen_prefixes.add(prefix)
+            seen_token_sets.append(tokens)
             picked += 1
             items.append(
                 {

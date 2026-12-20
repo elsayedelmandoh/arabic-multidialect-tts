@@ -8,6 +8,12 @@ One fixed test set, every engine, identical lines and identical reference voice.
 
 **Why not 21 dialects.** No open corpus today provides redistributable, dialect-authentic text for all 21 Arabic varieties. Habibi's open benchmark covers 7; the 17-dialect VoxCPM2 manifest is gated and CC-BY-NC-SA; MADAR's 25-city corpus needs a research agreement. Inventing dialect text would invalidate the benchmark, so the set covers what can be cited and the gap is stated rather than filled with guesses. Expanding it is a data-licensing task, not a coding task.
 
+**Source caveats, stated rather than hidden.**
+- The Habibi ALG subset is built from broadcast material and includes segments by Levantine speakers (for example a Syrian TV interview); the dialect label follows the source corpus, not a per-line verification.
+- The SAU subset is conversational and keeps fillers and false starts that survived filtering.
+- Short fragments are allowed: TTS is often asked to read a phrase, not a paragraph.
+- Filtering removed ASR stutters, filler markers, cut-off words, dangling connectors and near-duplicates (token Jaccard above 0.7 within a variety).
+
 **Reference voice.** One Egyptian speaker from the Habibi benchmark, held out from training, Apache-2.0. Same clip for every engine so differences come from the model.
 
 ## Objective metrics
