@@ -1,0 +1,103 @@
+# Findings log
+
+Running log of what was checked and what it said. Newest first. One entry per finding: date, what was checked, what it said, what it changes, source link. Kept in the same commit as the change it causes.
+
+---
+
+## 2026-12-20 — Habibi's artefact licence is CC-BY-NC-SA-4.0, not Apache-2.0
+
+- Checked: HF API for `SWivid/Habibi-TTS`, the repo's file list, and its README.
+- Said: `cardData.license = cc-by-nc-sa-4.0`; no per-checkpoint LICENSE file exists anywhere in the repo; the README says "the rest specialized models (ALG, EGY, IRQ, MAR, MSA) are released under Apache 2.0 license".
+- Changes: every Habibi checkpoint is treated as non-commercial; the fine-tuned weights are CC-BY-NC-SA-4.0; the survey, licence review, README and finetune doc corrected.
+- Source: https://huggingface.co/api/models/SWivid/Habibi-TTS
+
+## 2026-12-20 — KaniTTS Arabic declares `other`, its card says Apache 2.0
+
+- Checked: HF API for `nineninesix/kani-tts-400m-ar`; repo file list (no LICENSE file); the GitHub code repo `nineninesix-ai/kani-tts` does ship an Apache-2.0 LICENSE.
+- Said: weights licence field `other`; card body "License: Apache 2.0"; no licence file on the weights repo.
+- Changes: commercial use unconfirmed until the publisher states it on the weights artefact.
+- Source: https://huggingface.co/api/models/nineninesix/kani-tts-400m-ar
+
+## 2026-12-20 — VoxCPM2 Arabic adapters: permissive field, non-commercial reality
+
+- Checked: HF API for `VoxCPM-Kernel/VoxCPM2-Arabic-Dialects` (gated: manual), the wrapper `kadirnar/voxcpm2-arabic-dialects-turbo`, and the training set card.
+- Said: field `apache-2.0`; wrapper states "Non-commercial license: commercial use needs the author's permission"; training set is CC BY-NC-SA 4.0 and gated.
+- Changes: adapters treated as non-commercial; the 17-dialect text is not usable without accepting the gate.
+- Source: https://github.com/kadirnar/voxcpm2-arabic-dialects-turbo
+
+## 2026-12-20 — Licence fields that check out
+
+- Checked: HF API for SILMA, Chatterbox, MOSS-TTS v1.5, VoxCPM2 base, XTTS-v2, MMS-TTS-ara, Arabic-F5-TTS-v2, Audar, Lahgtna.
+- Said: `silma-ai/silma-tts` apache-2.0; `ResembleAI/chatterbox` mit; `OpenMOSS-Team/MOSS-TTS-v1.5` apache-2.0; `openbmb/VoxCPM2` apache-2.0; `coqui/XTTS-v2` other (CPML, non-commercial); `facebook/mms-tts-ara` cc-by-nc-4.0; `IbrahimSalah/Arabic-F5-TTS-v2` fair-noncommercial-research-license; `audarai/Audar-TTS-V1-Flash` other (AudarAI Open v1.0, commercial claimed, 371-line licence); `oddadmix/lahgtna-omnivoice-v2` none.
+- Changes: verdict table in `docs/licence-review.md`.
+- Sources: https://huggingface.co/api/models/silma-ai/silma-tts , https://huggingface.co/api/models/ResembleAI/chatterbox , https://huggingface.co/api/models/OpenMOSS-Team/MOSS-TTS-v1.5 , https://huggingface.co/api/models/coqui/XTTS-v2 , https://huggingface.co/api/models/facebook/mms-tts-ara , https://huggingface.co/api/models/IbrahimSalah/Arabic-F5-TTS-v2 , https://huggingface.co/api/models/audarai/Audar-TTS-V1-Flash
+
+## 2026-12-20 — Habibi benchmark data: Apache-2.0 except SAU
+
+- Checked: dataset card and file tree of `SWivid/Habibi`, plus the datasets-server `splits` endpoint.
+- Said: 7 configs (MSA, EGY, SAU, UAE, ALG, IRQ, MAR), split `test`, 2.78 GB total; card: "Most subsets are licensed under Apache 2.0, except for SAU sourced from the CC-BY-NC-SA-4.0 SADA".
+- Changes: test set keeps 84 lines with a per-line licence field; SAU rows are NC-SA.
+- Source: https://huggingface.co/datasets/SWivid/Habibi
+
+## 2026-12-20 — Habibi's ALG subset contains Levantine material
+
+- Checked: sampled ALG lines from the dataset.
+- Said: several lines are from a Syrian TV interview ("إتفضلوا على الشام… في سوريا الحبيبة"), labelled ALG by the source corpus.
+- Changes: stated as a caveat in `docs/benchmark.md`; dialect labels are the source corpus's, not per-line verified.
+- Source: https://huggingface.co/datasets/SWivid/Habibi (config ALG)
+
+## 2026-12-20 — VoxCPM2 Arabic 17-dialect set is gated
+
+- Checked: HF API for `VoxCPM-Kernel/VoxCPM2-Arabic-Train-v2`; `stats.json` fetch.
+- Said: gated (manual approval); 135.3 h, 47,574 segments, 17 dialects, CC BY-NC-SA 4.0.
+- Changes: cannot be used as test text without his HF account accepting the gate, and even then it is non-commercial. Test set stays at 7 varieties.
+- Source: https://huggingface.co/datasets/VoxCPM-Kernel/VoxCPM2-Arabic-Train-v2
+
+## 2026-12-20 — Lahgtna v2 has no licence
+
+- Checked: HF API and card for `oddadmix/dialectal-arabic-lahgtna-v2`.
+- Said: 611K utterances, 3,000+ h, 13 dialects, dialectal transcripts; `license` field absent.
+- Changes: cannot be used for training or redistribution. Excluded from the data plan.
+- Source: https://huggingface.co/datasets/oddadmix/dialectal-arabic-lahgtna-v2
+
+## 2026-12-20 — NileTTS is the only clean Egyptian TTS corpus
+
+- Checked: `KickItLikeShika/NileTTS-dataset` metadata and card; compared with Dahab, Rabe3, masri 100h.
+- Said: NileTTS 38.1 h, 8,571 train clips, columns `audio_file|text|speaker_name`, **2 speakers**, Apache-2.0. Dahab 134.7 h has no licence; Rabe3 ~334 h is mixed with CC-BY-NC masri rows; masri 100h is CC-BY-NC-4.0.
+- Changes: NileTTS chosen for the fine-tune; the two-speaker limitation documented.
+- Source: https://huggingface.co/datasets/KickItLikeShika/NileTTS-dataset
+
+## 2026-12-20 — F5-TTS finetune paths and checkpoint handling
+
+- Checked: F5-TTS source (`finetune_cli.py`, `trainer.py`, `model/dataset.py`, `infer/utils_infer.py`).
+- Said: custom datasets load from `data/<dataset_name>_<tokenizer>`; checkpoints go to `ckpts/<dataset_name>`; a `.safetensors` pretrained file is wrapped as `ema_model_state_dict` on load; `use_ema=False` loads the online weights; `epochs` × batches drives total updates, so a wall-clock cap is the practical control.
+- Changes: notebook uses `--tokenizer custom --tokenizer_path <EGY vocab>`, `--dataset_name nile_egy` → `data/nile_egy_custom`, 500-update checkpoints, 100-minute cap.
+- Source: https://github.com/SWivid/F5-TTS/blob/main/src/f5_tts/train/finetune_cli.py
+
+## 2026-12-20 — Habibi's own finetune recipe
+
+- Checked: `SWivid/Habibi-TTS` issue #2 (author reply).
+- Said: use the F5-TTS training framework, "char" tokenizer for Arabic, learning rate 7.5e-5, replace vocab with the pretrained one, place the checkpoint under `ckpts/<model>_<mel>_<tokenizer>_<dataset>`.
+- Changes: recipe in `docs/finetune.md` and the notebook's settings.
+- Source: https://github.com/SWivid/Habibi-TTS/issues/2
+
+## 2026-12-20 — Arabic TTS Arena pools dialects and its own team said so
+
+- Checked: Benchmark Almanac leaderboard page and the Navid AI integrity post.
+- Said: 31 models, 8,793 blind votes, per-dialect Elo; August 2026 post: an overall Elo across dialects hid real differences, one model looked unbeatable because most prompts were Gulf.
+- Changes: this benchmark reports per dialect only, never pooled.
+- Sources: https://www.benchmarkalmanac.com/benchmarks/arabic-tts-arena/ , https://huggingface.co/blog/Navid-AI/arena-integrity
+
+## 2026-12-20 — datasets-server gives one Habibi clip without the 2.78 GB download
+
+- Checked: `datasets-server/rows` for `SWivid/Habibi` config EGY.
+- Said: each row carries a signed `audio.src` URL plus text, duration, speaker id.
+- Changes: the notebook pulls a single held-out reference clip this way instead of downloading the dataset.
+- Source: https://datasets-server.huggingface.co/rows?dataset=SWivid%2FHabibi&config=EGY&split=test&offset=0&length=1
+
+## 2026-12-20 — Pushing from the sandbox: repo deploy key, push by URL
+
+- Checked: workspace git configuration and SSH reachability to github.com.
+- Said: the workspace git remote is managed and cannot be changed; `ssh -T git@github.com` reaches GitHub; a write-enabled deploy key added to the repo lets `git push <ssh-url> main:main` work.
+- Changes: deploy key installed on `arabic-multidialect-tts` only; pushes done by URL.
+- Source: repo Settings → Deploy keys

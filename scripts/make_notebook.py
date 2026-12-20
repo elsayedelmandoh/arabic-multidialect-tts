@@ -38,6 +38,8 @@ md(
 
 **What to send back.** When the last cell finishes it downloads `egyptian_finetune_outputs.zip`. Send that file back in the chat. It contains the audio, the scores and the training log.
 
+The four demo lines come from NileTTS (Apache-2.0), are held out of the fine-tuning subset, and are not part of the Habibi test split, so the demo does not leak benchmark data.
+
 Run order: `Runtime -> Run all`. If Colab asks to restart the runtime after the install cell, do that and run all again.
 """
 )
@@ -102,7 +104,19 @@ def usable(row):
         return False
     return len(t.split()) >= 8
 
+# Four demo lines, taken from NileTTS itself and held out of training below.
+# They are not in the Habibi test split, so the demo cannot leak benchmark data.
+DEMO_TEXTS = [
+    "مين هو العميل المثالي بتاعك ده؟ سنه فين؟ مكانه فين؟ اهتماماته إيه؟",
+    "التحديات اللي وجهتها. الطموحات اللي عندك. القصة دي بتخلق تواصل إنساني حقيقي. و بتخلي البراند أقرب للناس.",
+    "المصدر بيقول حلل فين الغلط بالزبط؟ هل كان فيه دراسة سوق؟ المنتج نفسه كان فيه مشكلة؟ التسويق كان ضعيف؟",
+    "دي لفتة حلوة. أيوة شركاء. نسمع لهم بجد. نحاول نفهم مشاكلهم و احتياجاتهم من وجهة نظرهم هما.",
+]
+
 rows = [r for r in rows if usable(r)]
+held_out = [r for r in rows if r["text"].strip() in DEMO_TEXTS]
+rows = [r for r in rows if r["text"].strip() not in DEMO_TEXTS]
+say(f"demo lines held out of training: {len(held_out)}")
 random.Random(0).shuffle(rows)
 rows = rows[:SUBSET_CLIPS]
 say(f"selected clips: {len(rows)}")
@@ -132,12 +146,7 @@ md("## 7. The four Egyptian test lines and a held-out reference voice\nSame four
 code(
     '''import urllib.request
 
-LINES = [
-    "لو حد بص على الترجمة بتاعتها في القاموس حيلاقي عدم اليقين بس ده ترجمة مش دقيقة برضه، هو يقين ناقص",
-    "بتلف حوالين الشمس كل قد إيه تقول له كل تلتمية أربعة وستين يوم ونص قصدي وربع",
-    "وعشان يعملوا كده جاء الإنجاز التاني العظيم لحضارة البشرية إن همّ غيروا الطريقة اللي كانوا بيعلموا بيها تلامذتهم",
-    "أتينا الجاحدة، الجاحدة حكمت على الراجل العظيم ده، لفقت له تهمة اسمها إفساد عقول الشباب",
-]
+LINES = DEMO_TEXTS
 
 API = "https://datasets-server.huggingface.co/rows?dataset=SWivid%2FHabibi&config=EGY&split=test&offset=0&length=40"
 payload = json.load(urllib.request.urlopen(API, timeout=60))

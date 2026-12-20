@@ -1,99 +1,75 @@
 # Licence review: what can be shipped to a paying client
 
-This is an engineering review of the licences attached to Arabic TTS models and datasets, written so a client project can be scoped without legal surprises. It is not legal advice; for a contract above a few thousand dollars, a lawyer reads the primary texts linked here.
+Written for scoping client work, not as legal advice. Every verdict rests on the licence field the artefact itself declares on Hugging Face (`/api/models/<repo>` → `cardData.license`), cross-checked against the card and, where they disagree, resolved to the more restrictive reading.
 
-Checked 20 December 2026.
-
----
-
-## 1. The short version
-
-| Question | Answer |
-|---|---|
-| Can we ship a voice product built on **XTTS-v2**? | **No.** The Coqui Public Model License 1.0.0 restricts the model *and its outputs* to non-commercial use. Code licence (MPL-2.0) does not remove the weights restriction. |
-| On **Habibi**? | **Yes for the EGY, ALG, IRQ, MAR and MSA checkpoints** (Apache-2.0). **No for the Unified, SAU and UAE checkpoints** (CC-BY-NC-SA-4.0, because of SADA and Mixat data). |
-| On **Chatterbox Multilingual V3**? | **Yes** (MIT), with attribution. |
-| On **SILMA TTS v1**? | **Yes** (weights Apache-2.0, code MIT). |
-| On **VoxCPM2 base**? | **Yes** (Apache-2.0). **No** for the VoxCPM2 Arabic dialect adapters (non-commercial, permission required). |
-| On **KaniTTS Arabic**? | **Yes** (Apache-2.0). |
-| On **MOSS-TTS v1.5**? | **Yes** (Apache-2.0). |
-| On **Audar-TTS-V1-Flash**? | **Yes**, under the AudarAI Open License v1.0, which the publisher describes as free for commercial use, redistribution and modification. Read the terms before shipping. |
-| On **MMS-TTS-ara**, **Fish Speech S1**, **Arabic-F5-TTS-v2**, **Lahgtna**? | **No.** CC-BY-NC-4.0, CC-BY-NC-SA-4.0, an explicit non-commercial licence, and no licence declared, respectively. |
-| Can we ship **our own fine-tune** of Habibi-EGY trained on NileTTS? | **Yes.** Base checkpoint Apache-2.0, training data Apache-2.0, our weights released Apache-2.0. |
+Checked 20 December 2026. Revised after a correction: an earlier version treated Habibi's specialised checkpoints as Apache-2.0 on the strength of README prose. The artefact licence field says otherwise. See section 5.
 
 ---
 
-## 2. Model licences in detail
+## 1. Verdict table
 
-### Apache-2.0 (commercial use allowed)
-Applies to: Habibi EGY / ALG / IRQ / MAR / MSA checkpoints; SILMA TTS v1 weights; VoxCPM2 base; KaniTTS Arabic; MOSS-TTS v1.5; our fine-tuned weights.
-
-Obligations that matter in a client delivery:
-- keep the copyright and licence notice, and ship the NOTICE file if the model provides one;
-- state what you changed (a fine-tune is a modified work);
-- the patent grant is one-way: if the client sues over patents in the model, the grant ends.
-
-### MIT (commercial use allowed)
-Applies to: Chatterbox Multilingual V3 weights; Habibi's training and inference code; SILMA's code.
-
-Obligation: include the copyright notice and permission text. Chatterbox embeds a PerTh watermark in generated audio; it is part of the model's behaviour and should be disclosed to a client rather than removed.
-
-### Coqui Public Model License 1.0.0 (non-commercial)
-Applies to: XTTS-v2 weights. "This license allows only non-commercial use of a machine learning model and its outputs" ([licence text](https://huggingface.co/coqui/XTTS-v2/raw/main/LICENSE.txt)). Client work, paid demos, or a product that earns money are out. Research, internal evaluation and non-commercial portfolio samples are in.
-
-### CC-BY-NC-SA-4.0 (non-commercial, share-alike)
-Applies to: Habibi Unified / SAU / UAE checkpoints; VoxCPM2 Arabic dialect adapters and their training set; Fish Speech S1-mini.
-
-Two traps: **SA** means a derivative model must carry the same licence, so a fine-tune of the SAU checkpoint cannot be relicensed Apache-2.0; **NC** covers the model and, conservatively, its outputs. Anything a client pays for is out.
-
-### CC-BY-NC-4.0
-Applies to: MMS-TTS-ara, several Egyptian datasets. Non-commercial only; no share-alike.
-
-### No licence declared
-Applies to: Lahgtna (model and v2 dataset), Dahab dataset, Rabeh's 334h Egyptian corpus as a whole. No licence means all rights reserved by default. These cannot be used in anything shipped, and should not be used to train weights we then publish as open.
-
----
-
-## 3. Dataset licences that flow into the weights
-
-A model fine-tuned on a dataset inherits the dataset's restrictions in practice, even when the base checkpoint is permissive.
-
-| Dataset | Licence | Effect on a fine-tuned model |
+| Model | Licence field | Can a paying client use it? |
 |---|---|---|
-| NileTTS (38.1h Egyptian) | Apache-2.0 | Fine-tuned weights can be released Apache-2.0 and used commercially. |
-| Common Voice Arabic | CC0 | No restrictions; attribution is polite, not required. |
-| MASC | CC-BY-4.0 | Attribution required; commercial use allowed. |
-| SADA | CC-BY-NC-SA-4.0 | Anything trained on it is non-commercial and share-alike. This is why Habibi's SAU model is NC. |
-| Lahgtna v2, Dahab, masri 100h (NC), Rabe3 mixed | none / NC | Cannot be used for shipped or openly relicensed weights. |
-
-**Our project's chain:** Habibi-EGY (Apache-2.0) + NileTTS (Apache-2.0) → fine-tuned weights released **Apache-2.0**, code **MIT**. That is the cleanest chain available today for Egyptian Arabic and it is the one documented in `docs/finetune.md`.
-
----
-
-## 4. Voice cloning: separate from the model licence
-
-A permissive model licence says nothing about the voice you clone.
-
-- **Consent:** only clone a voice with written permission from the speaker, or use a voice that is explicitly licensed for synthesis. This repository uses a speaker from the Habibi benchmark corpus (Apache-2.0) for the cloning test, never a private recording.
-- **Disclosure:** state that the audio is synthetic wherever it is published or delivered. Chatterbox's PerTh watermark and similar provenance tools should stay in place.
-- **Local rules:** Egypt has no dedicated voice-cloning statute yet, but personality rights and the general anti-fraud provisions apply. For EU clients, the AI Act requires disclosure of synthetic audio. For US clients, state-level right-of-publicity laws and the FTC's impersonation rule are the relevant ones.
-- **Client contracts:** put the voice licence, the disclosure duty and the model's own licence into the statement of work. A client who asks for an unlicensed celebrity voice is asking for a lawsuit, not a feature.
+| **Habibi-TTS**, every checkpoint (Unified, SAU, UAE, ALG, EGY, IRQ, MAR, MSA) | `cc-by-nc-sa-4.0` | **No**, not without written confirmation from the authors. The README claims Apache-2.0 for ALG/EGY/IRQ/MAR/MSA, but no per-checkpoint licence file exists and the repository licence is CC-BY-NC-SA-4.0. |
+| **SILMA TTS v1** (`silma-ai/silma-tts`) | `apache-2.0` | **Yes** |
+| **Chatterbox Multilingual V3** (`ResembleAI/chatterbox`) | `mit` | **Yes** |
+| **VoxCPM2 base** (`openbmb/VoxCPM2`) | `apache-2.0` | **Yes** |
+| **MOSS-TTS v1.5** (`OpenMOSS-Team/MOSS-TTS-v1.5`) | `apache-2.0` | **Yes** |
+| **KaniTTS Arabic** (`nineninesix/kani-tts-400m-ar`) | `other` | **Not confirmed.** Card says Apache 2.0; the weights artefact says `other`. Confirm with the publisher first. |
+| **Audar-TTS-V1-Flash** (`audarai/Audar-TTS-V1-Flash`) | `other` (AudarAI Open License v1.0) | **Yes under its custom licence**, which the publisher describes as free for commercial use. Redistribution is conditional; read the 371-line licence before shipping. |
+| **VoxCPM2 Arabic dialect adapters** (`VoxCPM-Kernel/VoxCPM2-Arabic-Dialects`) | `apache-2.0`, but trained on CC-BY-NC-SA data and the serving wrapper says non-commercial | **No** |
+| **XTTS-v2** (`coqui/XTTS-v2`) | `other` = CPML 1.0.0 | **No**: "allows only non-commercial use of a machine learning model and its outputs" |
+| **MMS-TTS-ara** (`facebook/mms-tts-ara`) | `cc-by-nc-4.0` | **No** |
+| **Fish Speech S1-mini** (`fishaudio/openaudio-s1-mini`) | `cc-by-nc-sa-4.0` | **No** |
+| **Arabic-F5-TTS-v2** (`IbrahimSalah/Arabic-F5-TTS-v2`) | `fair-noncommercial-research-license` | **No** |
+| **Lahgtna** (`oddadmix/lahgtna-omnivoice-v2`) | none declared | **No.** No licence means all rights reserved. |
 
 ---
 
-## 5. Checklist before any paid delivery
+## 2. What this project's fine-tune inherits
 
-1. Which checkpoint exactly? Name the file and the licence attached to *that* checkpoint, not the repository's headline licence.
-2. Which data trained it? If the answer is "not disclosed", treat the model as non-commercial until proven otherwise.
-3. Does the output need to be commercially usable? If yes, XTTS-v2, MMS, Fish S1, Arabic-F5-TTS-v2, VoxCPM2 Arabic adapters and Lahgtna are out.
-4. Who owns the cloned voice, and where is the written permission?
-5. Are notices and attributions in the delivered package (Apache NOTICE, MIT text, dataset citations)?
-6. Is the synthetic-audio disclosure in the product UI or the delivered files?
+The Egyptian fine-tune starts from `SWivid/Habibi-TTS` `Specialized/EGY`, whose artefact licence is **CC-BY-NC-SA-4.0**. Data is NileTTS (Apache-2.0). The restrictive side wins:
+
+- **The fine-tuned weights are non-commercial and share-alike.** They may be released under CC-BY-NC-SA-4.0 for research and portfolio use. They may not be published as Apache-2.0 and may not be sold or shipped to a client as things stand.
+- Every document in this repository says that, and the README does not claim a commercial licence for the weights.
+
+Two routes to a commercially shippable Egyptian voice, both honest:
+
+1. **Ask the Habibi authors** to confirm in writing that `Specialized/EGY` is Apache-2.0 as their README states, and to attach a licence file to the checkpoint. If they do, the chain becomes clean.
+2. **Fine-tune a base whose artefact licence is permissive** — SILMA v1 (Apache-2.0), VoxCPM2 base (Apache-2.0), MOSS-TTS v1.5 (Apache-2.0), Chatterbox (MIT) — on Apache-2.0/CC0 Egyptian data (NileTTS, Common Voice). None of these ships an Egyptian checkpoint, so the fine-tune would be doing more work (MSA to Egyptian adaptation), but the licence chain would be clean from end to end.
 
 ---
 
-## 6. What we will not claim
+## 3. Why the field beats the prose
 
-- That any open model here covers 21 Arabic dialects. The honest count is 12 dialect IDs (Habibi), 17 in a non-commercial adapter set, MSA everywhere else.
-- That we trained a TTS model from scratch. This project fine-tunes an existing Apache-2.0 checkpoint on Apache-2.0 Egyptian data, and every document says so.
-- That a non-commercial checkpoint can be used for client work, even if the demo sounds better.
+Three of the models above have a licence field that contradicts a friendlier claim somewhere else in the same repository:
+
+- Habibi: field `cc-by-nc-sa-4.0`, README says five checkpoints are Apache-2.0.
+- KaniTTS Arabic: field `other`, card body says "License: Apache 2.0".
+- VoxCPM2 Arabic adapters: field `apache-2.0`, wrapper repo says non-commercial and the training set is CC-BY-NC-SA.
+
+A client contract will be read against the licence attached to the artefact that was delivered. A README sentence is not a licence grant, and a permissive field on a derivative trained on NC data does not launder the data's terms. Hence the rule at the top of the survey: when field and prose disagree, take the restrictive reading until the publisher confirms.
+
+---
+
+## 4. Dataset licences that flow into the weights
+
+| Dataset | Licence | Effect |
+|---|---|---|
+| NileTTS (38.1h Egyptian) | Apache-2.0 | Clean |
+| Common Voice Arabic | CC0 | Clean |
+| MASC | CC-BY-4.0 | Attribution |
+| SADA | CC-BY-NC-SA-4.0 | Non-commercial, share-alike |
+| Lahgtna v2, Dahab, Rabe3 (mixed) | none / NC | Cannot be used for shipped or openly relicensed weights |
+
+---
+
+## 5. Correction record
+
+**20 December 2026.** The first version of this document, and of `survey.md`, listed Habibi EGY/ALG/IRQ/MAR/MSA as Apache-2.0 and therefore commercially usable. That came from the repository README. The Hugging Face licence field for `SWivid/Habibi-TTS` is `cc-by-nc-sa-4.0`, and there is no per-checkpoint licence file. All Habibi verdicts are corrected to non-commercial, and the fine-tune's own licence with them. The error leaned permissive, which is the direction that creates liability; it is corrected before anything reached a client.
+
+---
+
+## 6. Voice cloning is a separate permission
+
+A model licence never grants the right to clone a person's voice. Written consent from the speaker, disclosure that the audio is synthetic, and the client's local rules (EU AI Act transparency, US right-of-publicity and FTC impersonation rules) apply on top of whatever the model allows.

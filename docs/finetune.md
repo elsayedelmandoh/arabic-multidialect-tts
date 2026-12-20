@@ -2,11 +2,11 @@
 
 ## What is trained
 
-**Base:** `SWivid/Habibi-TTS`, `Specialized/EGY/model_100000.safetensors` (Apache-2.0), an F5-TTS-architecture checkpoint specialised for Egyptian Arabic.
+**Base:** `SWivid/Habibi-TTS`, `Specialized/EGY/model_100000.safetensors`, an F5-TTS-architecture checkpoint specialised for Egyptian Arabic. Its Hugging Face licence field is **CC-BY-NC-SA-4.0**; the README's Apache-2.0 claim for this checkpoint is not backed by a per-checkpoint licence file (see `docs/licence-review.md`).
 
 **Data:** NileTTS (`KickItLikeShika/NileTTS-dataset`, Apache-2.0), 38.1 h of Egyptian Cairene speech, 8,571 training clips, 2 speakers, 24 kHz. A filtered subset (40-200 characters per clip, no digits, at least 8 words) is used so a free Colab session can finish a meaningful number of updates.
 
-**Output:** weights derived from an Apache-2.0 checkpoint on Apache-2.0 data, released under **Apache-2.0**.
+**Output licence:** the base is CC-BY-NC-SA-4.0 and the data is Apache-2.0, so the fine-tuned weights are **CC-BY-NC-SA-4.0: non-commercial and share-alike**. They are published for research and portfolio use. They are not a client-shippable model unless the Habibi authors confirm Apache-2.0 in writing, or a permissive base (SILMA, VoxCPM2, MOSS-TTS, Chatterbox) is fine-tuned on licensed Egyptian data instead.
 
 This is a fine-tune, not a model trained from scratch, and no document in this repository says otherwise.
 
@@ -18,7 +18,7 @@ This is a fine-tune, not a model trained from scratch, and no document in this r
 | VoxCPM2 + Arabic dialect adapters | Better dialect routing (17 dialects), but the adapters are non-commercial and the training set is CC-BY-NC-SA and gated. |
 | Arabic-F5-TTS-v2 | 300 h of MSA, non-commercial licence. |
 | SILMA TTS v1 | Apache-2.0, but MSA-focused and no Egyptian checkpoint. Still benchmarked for reference. |
-| **Habibi-EGY** | **Apache-2.0, already Egyptian, F5-TTS architecture with a documented finetune path.** |
+| **Habibi-EGY** | Already Egyptian, with a documented finetune path, but **CC-BY-NC-SA-4.0** at the artefact level. Good for research and a portfolio demo; not shippable to a client as things stand. |
 
 ## Recipe
 
@@ -48,6 +48,8 @@ Everything is bounded: if the session dies, re-running resumes from the last che
 - **Listening** is still required: CER can improve while prosody gets worse. The samples in `docs/results/` are there to be heard, not just counted.
 
 ## Known limitations
+
+0. **Demo lines.** They come from NileTTS, are held out of the fine-tuning subset, and are not in the Habibi test split, so the demo cannot leak benchmark data.
 
 1. **Two speakers in NileTTS.** The fine-tune pulls the model toward those voices; zero-shot cloning of other voices can degrade. A second data source with more speakers (all Apache-2.0 or CC0) would fix this and is the next data task.
 2. **Domain.** NileTTS is podcast-style speech; read-aloud style and short commands may drift.

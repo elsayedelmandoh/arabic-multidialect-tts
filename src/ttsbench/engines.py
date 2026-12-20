@@ -58,11 +58,13 @@ class HabibiEngine(Engine):
 
     def __init__(self, dialect: str = "EGY"):
         dialect = dialect.upper()
-        commercial = dialect in {"EGY", "MSA", "ALG", "IRQ", "MAR"}
+        # The HF licence field for SWivid/Habibi-TTS is cc-by-nc-sa-4.0 for every checkpoint,
+        # despite README prose claiming Apache-2.0 for some. Safe reading: non-commercial.
+        commercial = False
         self.info = EngineInfo(
             name=f"habibi_{dialect.lower()}",
             model=f"SWivid/Habibi-TTS Specialized/{dialect}/model_100000.safetensors",
-            licence="Apache-2.0" if commercial else "CC-BY-NC-SA-4.0",
+            licence="CC-BY-NC-SA-4.0",
             commercial_ok=commercial,
             dialects=dialect,
             source="https://huggingface.co/SWivid/Habibi-TTS",
