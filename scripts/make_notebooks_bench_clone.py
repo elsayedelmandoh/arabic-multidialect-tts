@@ -43,7 +43,7 @@ Runs every engine over the fixed test set (84 lines, 7 varieties: MSA, EGY, SAU,
 
 **Before you run:** `Runtime > Change runtime type > T4 GPU`, then `Runtime > Run all`. Expect 60-120 minutes depending on how many engines finish. Results are appended after every clip, so a disconnect does not lose completed work.
 
-Engines: Habibi EGY and MSA (Apache-2.0), Chatterbox V3 (MIT), SILMA v1 (Apache-2.0), XTTS-v2 (non-commercial, included for comparison only), MMS-TTS Arabic (non-commercial)."""
+Engines: Habibi EGY and MSA (CC-BY-NC-SA-4.0 per the artefact licence), Chatterbox V3 (MIT), SILMA v1 (Apache-2.0), XTTS-v2 (non-commercial, included for comparison only), MMS-TTS Arabic (non-commercial)."""
     ),
     md("## 1. Setup"),
     code(
@@ -53,7 +53,7 @@ Engines: Habibi EGY and MSA (Apache-2.0), Chatterbox V3 (MIT), SILMA v1 (Apache-
 !pip -q install faster-whisper soundfile 2>&1 | tail -2
 import torch; print(torch.__version__, torch.cuda.get_device_name(0) if torch.cuda.is_available() else "no GPU")'''
     ),
-    md("## 2. Reference voice (held-out Egyptian speaker, Apache-2.0)"),
+    md("## 2. Reference voice (held-out Egyptian speaker from the Habibi corpus, CC-BY-NC-SA-4.0 like the rest of that dataset)"),
     code(
         '''import json, urllib.request, pathlib
 
