@@ -100,6 +100,16 @@ One reference voice, several engines, four Egyptian lines, speaker-embedding sim
     └── testset.py             # test-set loader
 ```
 
+## Run it on Colab
+
+| Notebook | What it does |
+|---|---|
+| [01 Egyptian fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/01_egyptian_finetune_colab.ipynb) | fine-tunes Habibi-EGY on NileTTS, generates before/after samples, scores both |
+| [02 Benchmark](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/02_benchmark_colab.ipynb) | runs every engine over the fixed test set and builds the per-dialect table |
+| [03 Voice cloning](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/03_voice_cloning_colab.ipynb) | clones one reference voice across engines and scores speaker similarity |
+
+Pick a T4 GPU runtime, then `Runtime > Run all`.
+
 ## Quick start
 
 ```bash
