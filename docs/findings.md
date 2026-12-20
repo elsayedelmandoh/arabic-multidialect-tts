@@ -4,6 +4,13 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-20 — KemeTone added to the harness; its fine-tune route is Kokoro, not F5-TTS
+
+- Checked: KemeTone `example.py` and quick start.
+- Said: inference is KModel(repo_id, config, model) + EgyptianG2P()(text) + model(ipa, voice[len(ipa)-1]) at 24 kHz; install needs the repo requirements.txt plus system espeak-ng.
+- Changes: KemeToneEngine added to src/ttsbench/engines.py (Apache-2.0, commercial flag true); notebook 04 evaluates the untouched model on the 12 EGY lines; docs/kemetone-plan.md sets out the commercial fine-tune with the diacritiser and the Kokoro training route as the two risky steps.
+- Source: https://huggingface.co/Rabe3/kemetone/raw/main/example.py
+
 ## 2026-12-20 — KemeTone is a real Apache-2.0 Egyptian Cairene model
 
 - Checked: HF API and README for `Rabe3/kemetone`; the base `oddadmix/Nabra-82M-v0.1`; the grandparent `hexgrad/Kokoro-82M`.

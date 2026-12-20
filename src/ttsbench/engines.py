@@ -202,6 +202,55 @@ class MmsEngine(Engine):
         sf.write(out_path, output.cpu().numpy().squeeze(), self.model.config.sampling_rate)
 
 
+class KemeToneEngine(Engine):
+    """KemeTone: Apache-2.0 Egyptian Cairene, Kokoro architecture, single voice.
+
+    The voice is modelled on a real person; the weights licence and the voice rights
+    are separate questions (see docs/licence-review.md).
+    """
+
+    def __init__(self):
+        self.info = EngineInfo(
+            name="kemetone",
+            model="Rabe3/kemetone",
+            licence="Apache-2.0",
+            commercial_ok=True,
+            dialects="Egyptian (Cairene)",
+            source="https://huggingface.co/Rabe3/kemetone",
+        )
+        self.model = None
+        self.voice = None
+        self.g2p = None
+        self.repo_dir = "/content/kemetone"
+
+    def load(self) -> None:
+        import sys
+
+        from huggingface_hub import snapshot_download
+
+        snapshot_download("Rabe3/kemetone", local_dir=self.repo_dir)
+        if self.repo_dir not in sys.path:
+            sys.path.insert(0, self.repo_dir)
+        import torch
+        from kokoro import KModel
+        from kemetone import EgyptianG2P
+
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = KModel(repo_id="Rabe3/kemetone", config="config.json", model="kemetone.pth").to(device).eval()
+        self.voice = torch.load(f"{self.repo_dir}/voices/kemetone.pt", map_location=device)
+        self.g2p = EgyptianG2P()
+        self.device = device
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import soundfile as sf
+        import torch
+
+        ipa = self.g2p(text)
+        with torch.no_grad():
+            audio = self.model(ipa, self.voice[len(ipa) - 1])
+        sf.write(out_path, audio.cpu().numpy(), 24000)
+
+
 class DummyEngine(Engine):
     """Test double: writes a short tone. Used by the smoke test, never in results."""
 
@@ -239,6 +288,8 @@ def build(name: str) -> Engine:
         return DummyEngine()
     if name.startswith("habibi_"):
         return HabibiEngine(name.split("_", 1)[1])
+    if name == "kemetone":
+        return KemeToneEngine()
     if name == "silma_v1":
         return SilmaEngine()
     if name == "chatterbox_v3":
@@ -250,4 +301,4 @@ def build(name: str) -> Engine:
     raise SystemExit(f"unknown engine: {name}")
 
 
-ENGINE_NAMES = ["habibi_egy", "habibi_msa", "silma_v1", "chatterbox_v3", "xtts_v2", "mms_tts_ara"]
+ENGINE_NAMES = ["kemetone", "habibi_egy", "habibi_msa", "silma_v1", "chatterbox_v3", "xtts_v2", "mms_tts_ara"]

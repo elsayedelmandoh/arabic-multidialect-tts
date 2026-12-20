@@ -1,0 +1,31 @@
+# Commercial path: an Egyptian voice we can actually sell
+
+The problem this solves: the Habibi fine-tune is CC-BY-NC-SA-4.0, so it can never be delivered to a client. KemeTone is Apache-2.0, but its single voice is modelled on a real person, so *that voice* cannot be sold either. The sellable thing is a model whose voice comes from data we are allowed to use: **KemeTone's architecture, fine-tuned on NileTTS speakers (Apache-2.0), so the resulting voice is one of those speakers, not the unnamed person.**
+
+Everything below is a plan, not a result. Dates are working estimates from 20 December 2026.
+
+## What the build needs, in order
+
+| # | Step | Why it is needed | Risk | Estimate |
+|---|---|---|---|---|
+| 1 | **Evaluate untouched KemeTone on the 12 Egyptian lines** (`notebooks/04_kemetone_eval_colab.ipynb`) | Establishes the baseline CER and whether the model is worth fine-tuning at all | Low: inference only | 20-21 Dec, one Colab run |
+| 2 | **Confirm the training route** | KemeTone is StyleTTS2/Kokoro. The released `hexgrad/kokoro` package is inference-only; training code lives in the StyleTTS2 lineage and community fine-tune forks. Which fork, at which commit, with which config, has to be read from source, not assumed | **High**: this is the step that can invalidate the plan | 21-22 Dec |
+| 3 | **Diacritise the training transcripts** | KemeTone's weights were trained on phonemes from its own G2P, and that G2P needs diacritised text to place short vowels. NileTTS transcripts are undiacritised. Options: CAMeL Tools MLE disambiguator (`camel_data -i disambig-mle-calima-msa-r13`, the one Nabra's card uses), or a diacritisation model | **High**: an MSA diacritiser on Egyptian dialect text will get some vowels wrong, and wrong vowels are audible | 22-23 Dec |
+| 4 | **Pick the voice** | One NileTTS speaker becomes the product voice. Apache-2.0 audio, so the voice is licensed; the speaker is not named publicly | Low | 23 Dec |
+| 5 | **Build the Kokoro-format dataset** | Audio at 24 kHz, phoneme strings from the Egyptian G2P, voice embedding per speaker, train/val split | Medium | 23-24 Dec |
+| 6 | **Fine-tune on a Colab T4, bounded** | Same discipline as the Habibi run: wall-clock cap, checkpoints every N steps, resume | Medium: Kokoro training is heavier per step than F5-TTS at this size, but the model is 82M | 24-27 Dec, 2-4 sessions |
+| 7 | **Evaluate: CER, listening, speaker check** | Same 12 Egyptian lines, same ASR, plus a blind listen against untouched KemeTone | Low | 27-28 Dec |
+| 8 | **Licence pack for a client** | Chain: Kokoro-82M (Apache-2.0) → Nabra-82M (Apache-2.0) → KemeTone (Apache-2.0) → our fine-tune (Apache-2.0); data NileTTS (Apache-2.0); diacritiser licence to check | Low | 28 Dec |
+| 9 | **Publish** | Weights on Hugging Face under his account, README, samples in `docs/results/` | Low | 29-30 Dec |
+
+**Honest total:** 20 December to about 30 December, with two steps (2 and 3) that could each cost a day or fail outright. If step 2 fails, the fallback is to ship the untouched KemeTone with a licensed voice donor of our own recorded on NileTTS-style material, which is a different product.
+
+## What is explicitly not claimed
+
+- That a KemeTone fine-tune will sound better than KemeTone. It may not; single-voice models resist re-voicing.
+- That the diacritiser will be accurate on Egyptian. It is the weakest link and it is measurable: diacritise a held-out set, compare against the NileTTS transcripts.
+- That this replaces the Habibi work. Habibi stays as the research demo, labelled non-commercial everywhere.
+
+## Decision needed
+
+Whether to spend the days on steps 2-7 now, or to stop at step 1 (a real CER number for the untouched Apache-2.0 Egyptian model) and take the commercial question to the client with that number in hand.

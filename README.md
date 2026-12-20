@@ -67,6 +67,10 @@ Results table lands in `results/results.md` after the first full run.
 
 Samples land in `docs/results/` after the first run, with the CER of base versus fine-tuned on the same four lines.
 
+## Commercial path
+
+KemeTone (`Rabe3/kemetone`, Apache-2.0) is the only Egyptian Cairene base that can be sold, but its single voice is modelled on a real person. The sellable version is KemeTone fine-tuned on NileTTS speakers, whose audio is Apache-2.0. What that build needs, in order, with the two risky steps named: [docs/kemetone-plan.md](docs/kemetone-plan.md).
+
 ## Voice cloning
 
 One reference voice, several engines, four Egyptian lines, speaker-embedding similarity plus a listening check: [docs/voice-cloning.md](docs/voice-cloning.md). The reference is a licensed corpus speaker by default; a personal recording can be swapped in with one argument.
@@ -113,6 +117,7 @@ Every verified fact lands in [docs/findings.md](docs/findings.md) as it is found
 | [01 Egyptian fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/01_egyptian_finetune_colab.ipynb) | fine-tunes Habibi-EGY on NileTTS, generates before/after samples, scores both |
 | [02 Benchmark](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/02_benchmark_colab.ipynb) | runs every engine over the fixed test set and builds the per-dialect table |
 | [03 Voice cloning](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/03_voice_cloning_colab.ipynb) | clones one reference voice across engines and scores speaker similarity |
+| [04 KemeTone eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/04_kemetone_eval_colab.ipynb) | the untouched Apache-2.0 Egyptian model on our Egyptian lines |
 
 Pick a T4 GPU runtime, then `Runtime > Run all`.
 
