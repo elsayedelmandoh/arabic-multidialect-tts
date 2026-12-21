@@ -21,7 +21,7 @@ Edge `ar-EG` beats the open Apache CPU model on the 12 Egyptian lines, 6.4% and 
 - Fixed test set, `data/testset.jsonl`: 84 lines, 12 each for MSA, Egyptian, Saudi, Emirati, Algerian, Iraqi and Moroccan, with the licence of every line recorded.
 - Harness in `src/ttsbench/`: engine adapters that each declare a licence and a commercial-use flag, a runner that appends after every clip and resumes, and a scorer that uses one `faster-whisper small` pass for every engine.
 - Model sweep of 30+ artefacts, licence read from the weights artefact's own field: `docs/model-sweep.md`.
-- Habibi licence corrected everywhere: the weights artefact declares `cc-by-nc-sa-4.0` for every checkpoint, including `Specialized/EGY`, so it is not usable for paid work until the authors confirm otherwise in writing.
+- Habibi licence corrected: the card declares Apache-2.0 for ALG, EGY, IRQ, MAR and MSA, and CC-BY-NC-SA-4.0 for unified, SAU and UAE; the repo field is a blanket `cc-by-nc-sa-4.0` and no per-checkpoint licence file exists. Recorded as declared Apache-2.0 for EGY and MSA, gated on written confirmation and on the EGY data chain.
 - Egyptian fine-tune run and scored: CER got worse, 8.8% against 5.6% for the base, on four lines. Reported as it came out.
 - Measured on the 12 Egyptian lines, one ASR pass: Edge `ar-EG` 6.4% (male) and 8.3% (female) CER as a free baseline; tiny-voca Egyptian 11.7% (female) and 11.9% (male). The free baseline currently wins.
 - Levantine gap closed with a model rather than cloning: `oddadmix/tiny-voca-neural-levantine-code-switching`, Apache-2.0, CPU, synthetic voices only.
@@ -42,7 +42,7 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 ## Blocked
 
 - `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1` are now scored, but through a graft: their own `from_local` fails against the installed S3Gen, so each was loaded onto stock `ResembleAI/chatterbox` with one s3gen tensor falling back to the stock value. That is why the row carries the caveat. Pinning `chatterbox-tts` to the version each fine-tune was trained against would give their real pipelines and could change the numbers.
-- Habibi per-checkpoint Apache claim: a question for the authors. Treated as non-commercial until they answer in writing.
+- Habibi per-checkpoint licence: written confirmation from the authors, plus the client's position on MASC-EGY and MGB-3 in the EGY training data.
 
 ## Not measured, and why
 
