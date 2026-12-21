@@ -9,7 +9,7 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 - Checked: `MuntasirElagami/sudanese-chatterbox` generated through the harness as engine `sudanese_chatterbox` and scored with the same `faster-whisper small` pass as every other row.
 - Said: every generated file decoded end to end, mean CER 0.153, per line .111 / .146 / .157 / .097 / .114 / .290. The 0.290 line is close to unusable and the mean is over six demo lines rather than a fixed set, so this is evidence that the model works, not a ranking.
 - Changes: the Sudanese row moves from "Partial, in test" to **Covered**, the headline count moves from five covered dialects to six, and the section at the bottom of `docs/dialect-coverage.md` records a finished test with its per-line numbers instead of a queued one. Caveat kept in the row: weakest of the covered dialects on CER, single T3 checkpoint on stock chatterbox, no cloned reference voice.
-- Open point: the run scored six beats, and `data/testset_sudanese.jsonl` in the repo holds four. The other two need to land in the same file before the number is reproducible.
+- Corrected the same day: the six lines scored are the Sudanese **business** set (`SUD-B01` to `SUD-B06`, written for the sample pack), not the four conversational lines in `data/testset_sudanese.jsonl`. The 0.153 belongs to the business set and is labelled that way everywhere; the conversational four remain unscored. `data/testset_sudanese_business.jsonl` is being added with the exact six lines the run used, so the number becomes reproducible from the repo.
 - Source: GPU run of engine `sudanese_chatterbox`, reported 21 December 2026
 
 ---

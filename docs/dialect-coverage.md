@@ -23,7 +23,7 @@ Checked 21 December 2026.
 | Palestinian | Levant | the Levantine mix | Apache-2.0 | Yes | **Partial** | Mix only. |
 | Iraqi | Mesopotamia | `oddadmix/lahgtna-chatterbox-v1` | MIT | Yes | **Partial** | A cloning model that lists Iraqi among its dialects. Needs a reference clip whose own rights are separate, and it is not yet scored. |
 | Moroccan (Darija) | Maghreb | `oddadmix/lahgtna-chatterbox-v1` | MIT | Yes | **Partial** | Same cloning caveat. No Moroccan-only checkpoint is public. |
-| Sudanese | Sudan | `MuntasirElagami/sudanese-chatterbox` | MIT | Yes | **Covered** | Measured: mean CER **0.153** over six hand-written Khartoum beats (.111 / .146 / .157 / .097 / .114 / .290), every file decoded end to end. The weakest of the covered dialects on CER, one line at 0.290, a single T3 checkpoint on stock chatterbox with no cloned reference voice. The author's own figure on 50 held-out sentences is 0.264, against 0.126 for real Sudanese speech. |
+| Sudanese | Sudan | `MuntasirElagami/sudanese-chatterbox` | MIT | Yes | **Covered** | Measured: mean CER **0.153** over the six-line Sudanese **business** set (SUD-B01 to SUD-B06, written for the sample pack), per line .111 / .146 / .157 / .097 / .114 / .290, every file decoded end to end. The conversational four in `data/sentences/sudanese.txt` are a different set and remain unscored. The weakest of the covered dialects on CER, one line at 0.290, a single T3 checkpoint on stock chatterbox with no cloned reference voice. The author's own figure on 50 held-out sentences is 0.264, against 0.126 for real Sudanese speech. |
 | Algerian | Maghreb | none | - | - | **Not covered** | The only Algerian checkpoint is Habibi `Specialized/ALG`, and its weights artefact is `cc-by-nc-sa-4.0`. |
 | Tunisian | Maghreb | `amenIKh/Tunisian_TTS` | **no licence field** | No | **Not covered** | A model with no declared licence cannot be sold, whatever it does. |
 | Libyan | Maghreb | none found | - | - | **Not covered** | No TTS artefact for Libyan Arabic was found in the sweep. |
@@ -67,22 +67,22 @@ The family we already had a foothold in. Every Arabic checkpoint in it declares 
 
 Sudanese was the weakest row in the first version of this document: one MIT fine-tune, no usage record. It has now been tested, and it is the row that moved on evidence rather than on a card claim.
 
-**The result.** Six hand-written Khartoum Arabic beats, every generated file decoded end to end, mean CER **0.153**, scored with the same `faster-whisper small` pass as every other row:
+**The result belongs to the business set, not to the conversational four.** The six lines scored are the Sudanese business set written for the sample pack, `SUD-B01` to `SUD-B06`. They are not the four conversational Khartoum lines in `data/sentences/sudanese.txt`, which are a separate set and remain unscored. Mean CER **0.153**, every generated file decoded end to end, scored with the same `faster-whisper small` pass as every other row:
 
-| Line | 1 | 2 | 3 | 4 | 5 | 6 | Mean |
+| Line | B01 | B02 | B03 | B04 | B05 | B06 | Mean |
 |---|---|---|---|---|---|---|---|
 | CER | 0.111 | 0.146 | 0.157 | 0.097 | 0.114 | 0.290 | **0.153** |
 
 **What it is.** `MuntasirElagami/sudanese-chatterbox`, MIT from the weights artefact, a fine-tune of `lahgtna-chatterbox-v1` on 4.7 h of openly licensed Sudanese speech. The repo ships only `t3_mtl23ls_v2.safetensors`, and the card's own usage loads stock `ChatterboxMultilingualTTS.from_pretrained` and replaces `model.t3`, so it does not inherit the S3Gen version conflict that blocks `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1`.
 
-**What it is not.** It is the weakest of the six covered dialects on CER, and one line at 0.290 is close to unusable. It is a single T3 checkpoint on stock chatterbox with no cloned reference voice, so the voice is the base model's own. And it is six demo lines, not a fixed benchmark set: one unusual line moves a mean like this by several points, so 0.153 is evidence that it works, not a ranking.
+**What it is not.** It is the weakest of the six covered dialects on CER, and one line at 0.290 is close to unusable. It is a single T3 checkpoint on stock chatterbox with no cloned reference voice, so the voice is the base model's own. And it is six lines written for a sample pack, not a fixed benchmark set: one unusual line moves a mean like this by several points, so 0.153 is evidence that the model works, not a ranking.
 
-**Reproduction.** `data/testset_sudanese.jsonl` carries the sentence set in the harness record shape:
+**Reproduction.** The run scored `data/testset_sudanese_business.jsonl`, records `SUD-B01` to `SUD-B06`, each carrying the line "written for this evaluation, no corpus text":
 
 ```bash
 PYTHONPATH=src python -m ttsbench.run --engine sudanese_chatterbox \
-  --testset data/testset_sudanese.jsonl --out runs/sudanese_chatterbox
+  --testset data/testset_sudanese_business.jsonl --out runs/sudanese_chatterbox
 PYTHONPATH=src python -m ttsbench.report --runs runs --out results --asr small
 ```
 
-The sentence set in the repository currently holds four of the six beats the run scored. The other two belong in the same file before anyone reproduces the 0.153, and that is recorded here rather than smoothed over.
+That file is being added with the exact six lines the GPU run used. Until it is in the repo, 0.153 is a measured result without a committed reproduction, and that is recorded here rather than smoothed over. Pointing the command at the conversational four would produce a different number, which is why it does not.
