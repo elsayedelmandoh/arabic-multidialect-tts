@@ -25,7 +25,7 @@ Edge `ar-EG` beats the open Apache CPU model on the 12 Egyptian lines, 6.4% and 
 - Egyptian fine-tune run and scored: CER got worse, 8.8% against 5.6% for the base, on four lines. Reported as it came out.
 - Measured on the 12 Egyptian lines, one ASR pass: Edge `ar-EG` 6.4% (male) and 8.3% (female) CER as a free baseline; tiny-voca Egyptian 11.7% (female) and 11.9% (male). The free baseline currently wins.
 - Levantine gap closed with a model rather than cloning: `oddadmix/tiny-voca-neural-levantine-code-switching`, Apache-2.0, CPU, synthetic voices only.
-- Six audio samples in `docs/results/`, all transcribed back to confirm they are intelligible: three Levantine, one Saudi, one Egyptian KemeTone, one MSA SILMA. Three more results exist with audio not yet transferred: Saudi NAMAA 0.082, Sudanese 0.153, Egyptian AliAbdallah 0.199, all in `docs/results/README.md`, which is now the single inventory of every measured number.
+- Six audio samples in `docs/results/`, all transcribed back to confirm they are intelligible: three Levantine, one Saudi, one Egyptian KemeTone, one MSA SILMA. Three more results are now committed with their audio: Saudi NAMAA 0.082, Sudanese 0.153, Egyptian AliAbdallah 0.199, all in `docs/results/README.md`, which is the single inventory of every measured number and its set.
 - `AGENTS.md`: rules for anyone working in the repo. `docs/STATUS.md`: this file.
 
 ## Coverage

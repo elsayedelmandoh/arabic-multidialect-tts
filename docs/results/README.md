@@ -14,13 +14,13 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 | Egyptian | Microsoft Edge `ar-EG-SalmaNeural` | service terms, baseline only | fixed 12 lines | **8.3%** | 24.0% | - | Free baseline. |
 | Egyptian | `oddadmix/tiny-voca-neural-egyptian-code-switching`, female | Apache-2.0 | fixed 12 lines | **11.7%** | 32.7% | - | 5.73M parameters, CPU, 0.03 real time. |
 | Egyptian | the same, male | Apache-2.0 | fixed 12 lines | **11.9%** | 31.7% | - | The open CPU model does not beat the free baseline. |
-| Egyptian | `AliAbdallah/egyptian-arabic-tts-chatterbox` | Apache-2.0 (weights) | 6 business beats | **0.199** | - | `egyptian_ali.mp3` (pending) | Per line .205 / .234 / .265 / .207 / .086 / .200. Voice cloned from the reference clip in that repo, which states no consent for the voice, so voice rights are unresolved. Second Egyptian option, not a KemeTone replacement. |
+| Egyptian | `AliAbdallah/egyptian-arabic-tts-chatterbox` | Apache-2.0 (weights) | 6 business beats | **0.199** | - | `egyptian_ali.mp3` | Per line .205 / .234 / .265 / .207 / .086 / .200. **The set behind these six lines is unconfirmed** and is being checked with the run that produced them. Voice cloned from the reference clip in that repo, which states no consent for the voice, so voice rights are unresolved. Second Egyptian option, not a KemeTone replacement. |
 | Egyptian | `Rabe3/kemetone` | Apache-2.0 | not scored yet | - | - | `egyptian_kemetone.mp3` | 20.4 s sample transcribes near verbatim on a GPU run; the 12-line CER still has to come from notebook 04. Voice modelled on a real person, consent confirmed by the repository owner. |
 | Saudi | `oddadmix/tiny-voca-neural-saudi-code-switching`, female / male | Apache-2.0 | 1 demo line | **2.9%** / **4.3%** | - | `saudi_female_line1.wav` | Demo line, not a benchmark row. |
-| Saudi | `NAMAA-Space/NAMAA-Saudi-TTS` | MIT | 6 business beats | **0.082** | - | `saudi6.mp3` (pending) | Per line .049 / .043 / .244 / .061 / .031 / .067. Its voice is stock chatterbox's Arabic conditionals with one s3gen tensor fallen back to stock, so it is **not a Gulf speaker voice**. |
+| Saudi | `NAMAA-Space/NAMAA-Saudi-TTS` | MIT | 6 business beats | **0.082** | - | `saudi6.mp3` | Per line .049 / .043 / .244 / .061 / .031 / .067. Its voice is stock chatterbox's Arabic conditionals with one s3gen tensor fallen back to stock, so it is **not a Gulf speaker voice**. |
 | Levantine | `oddadmix/tiny-voca-neural-levantine-code-switching`, female | Apache-2.0 | 3 demo lines | **7.2%** mean | - | `levantine_female_line1.wav` | Per line 1.8% / 13.5% / 6.2%. A four-country mix, not a per-country voice. |
 | Levantine | the same, male | Apache-2.0 | 3 demo lines | **5.4%** mean | - | `levantine_male_line1.wav`, `levantine_male_line3.wav` | Per line 0.0% / 11.5% / 4.6%. |
-| Sudanese | `MuntasirElagami/sudanese-chatterbox` | MIT | `SUD-B01` to `SUD-B06` | **0.153** | - | `sudanese6.mp3` (pending) | Per line .111 / .146 / .157 / .097 / .114 / .290. One line at 0.290 is close to unusable. No cloned reference voice. |
+| Sudanese | `MuntasirElagami/sudanese-chatterbox` | MIT | `SUD-B01` to `SUD-B06` | **0.153** | - | `sudanese6.mp3` | Per line .111 / .146 / .157 / .097 / .114 / .290. One line at 0.290 is close to unusable. No cloned reference voice. |
 | MSA | `silma-ai/silma-tts` | Apache-2.0 | not scored | - | - | `msa_silma.mp3` | 23.4 s sample transcribes cleanly and fluently. No CER: the MSA lines of the fixed set have not been run. |
 | Emirati | `vadimbelsky/arabic-emirati-female-piper` and others | MIT | not scored | - | - | - | Models exist with permissive licences; nothing has been generated or scored. |
 | Iraqi, Moroccan | `oddadmix/lahgtna-chatterbox-v1` | MIT | not scored | - | - | - | Blocked on the chatterbox S3Gen version conflict before scoring. |
@@ -40,7 +40,7 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 | `sudanese6.mp3` | Sudanese | sudanese-chatterbox, MIT | 21.62 s |
 | `egyptian_ali.mp3` | Egyptian | AliAbdallah Chatterbox, Apache-2.0 | 23.82 s |
 
-The last three rows are **not in the repository yet**: they were produced and delivered but not transferred here. They are listed so the gap is visible, and they will be committed the moment the files arrive. Every other file was transcribed back with the same ASR to confirm it is intelligible speech before it was committed, and none of them was re-encoded.
+All nine files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
 
 ## The sets
 
