@@ -8,7 +8,7 @@ Coordination between the two agents for this project moved into the repository o
 
 **1. Measured numbers for the commercial models - Partial.**
 Done: Edge `ar-EG-ShakirNeural` 6.4% CER, Edge `ar-EG-SalmaNeural` 8.3%, tiny-voca Egyptian male 11.9% and female 11.7%, all on the 12 Egyptian lines in one ASR pass; and the Saudi Apache checkpoint on one demo line, 2.9% female and 4.3% male.
-Not done: KemeTone, `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1` have **no number at all** yet. KemeTone needs a GPU for a valid 12-line run, because the CPU attempt produced no intelligible speech through the local phonemiser, and the two Chatterbox fine-tunes are blocked on the S3Gen version conflict below.
+Not done: `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1` have **no number at all** yet, blocked on the S3Gen version conflict below. KemeTone now has one: **0.1398** from a Colab pass on the twelve EGY lines, with an unresolved rescore at 0.1428 and 0.1110 on diacritised input; notebook 04 on Kaggle settles it.
 
 **2. The Levantine gap - Done.**
 Closed with a shippable model rather than by cloning: `oddadmix/tiny-voca-neural-levantine-code-switching`, Apache-2.0 with a `LICENSE` file in the repo, 5.73M parameters, CPU, two synthetic voices, trained from scratch on synthetic speech so no real person's voice is in the chain. The cloning route was investigated and rejected: no human Levantine reference exists under a licence that permits cloning into a paid deliverable. SYRA is research-only, the Syrian podcast collection declares no terms, `lahgtna-levantine-tts` is synthetic from a model that declares no licence, SpeechDataAI sells a commercial licence, `auros-ai` is evaluation-only, `usermma` is text only, and Common Voice has no Levantine locale. Detail in `docs/findings.md`.
@@ -44,7 +44,7 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 
 ## Not measured, and why
 
-- KemeTone on the 12 Egyptian lines: needs a GPU. A CPU attempt produced no intelligible speech through the local phonemiser, which is an environment fault; the GPU sample in `docs/results/` proves the model itself works.
+- KemeTone's twelve-line number is not final: 0.1398 from one Colab pass, 0.1428 on a rescore of the same audio, 0.1110 on diacritised input. Notebook 04 on Kaggle is the pass that settles which is right.
 - Every dialect except Egyptian on the fixed set: no engine has been run over the MSA, Saudi, Emirati, Algerian, Iraqi or Moroccan lines yet.
 - Human listening round 1: not started. CER is currently the only evidence, and it measures intelligibility as heard by an ASR model, not quality or dialect authenticity.
 

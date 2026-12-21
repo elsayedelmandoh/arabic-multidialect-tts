@@ -110,7 +110,7 @@ Same fixed Egyptian lines, same harness, one ASR pass (`faster-whisper small`, i
 
 Read it plainly. On Egyptian, the free Microsoft baseline is more intelligible than the open CPU model, and neither reaches the 5.6% that base Habibi scored, though that figure came from four lines and these come from twelve, so the two are not directly comparable. The tiny-voca model is a 5.73M-parameter model that runs at 0.03 real time on one CPU thread; the baseline is a Microsoft service and cannot be shipped as a product voice. Both facts are in the table because both matter.
 
-Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone and the two MIT Chatterbox fine-tunes need a GPU and are not measured yet. KemeTone is scripted in `notebooks/04_kemetone_eval_colab.ipynb` and the two MIT Chatterbox fine-tunes in `notebooks/08_chatterbox_egyptian_colab.ipynb`; KemeTone was tried on a CPU here and produced no intelligible speech through the local espeak-ng build, so it has no row rather than a wrong one.
+Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone measured **13.98%** CER on the same twelve lines in a Colab pass, with an unresolved rescore at 14.28% and 11.10% on diacritised input; notebook 04 on Kaggle is the pass that settles it. The two MIT Chatterbox fine-tunes are still unmeasured, blocked on a chatterbox S3Gen version conflict; notebook 08 is written for them. A full inventory of every measured number, with its set and its audio, is in [docs/results/README.md](docs/results/README.md).
 
 ### Levantine
 
@@ -133,7 +133,7 @@ Every file was transcribed back with `faster-whisper small` to confirm it is int
 
 Two models are generated but not scored: `oddadmix/chatterbox-egyptian-v0` and `oddadmix/lahgtna-chatterbox-v1`. Their audio was produced on a GPU but the clips could not be extracted for scoring, because the `chatterbox` 0.1.7 wheel ships an older S3Gen than those two fine-tunes, and loading their `s3gen` weights raises a `state_dict` mismatch. That is a version conflict in the runtime, not a fault in the models. The fix direction is to pin `chatterbox-tts` to the version each fine-tune was trained against, or load the S3Gen weights through a matching module map, then run `notebooks/08_chatterbox_egyptian_colab.ipynb`.
 
-KemeTone has no row for a second reason. It was run on a CPU here and produced no intelligible speech: every line, including a diacritised sentence from the model's own example script, came back from the ASR as an empty transcript. The cause was the local espeak-ng and phonemiser path, not the weights, and the GPU run settles it: the 20.4 s Egyptian sample above transcribes almost verbatim. Its 12-line number still has to come from `notebooks/04_kemetone_eval_colab.ipynb`.
+KemeTone was also run on a CPU here and produced no intelligible speech: every line, including a diacritised sentence from the model's own example script, came back from the ASR as an empty transcript. The cause was the local espeak-ng and phonemiser path, not the weights, and the GPU run settles it: the 20.4 s Egyptian sample above transcribes almost verbatim, and the twelve-line Colab pass gives 13.98% CER.
 
 ## Status
 

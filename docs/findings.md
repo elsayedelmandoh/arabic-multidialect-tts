@@ -4,6 +4,16 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, KemeTone has a twelve-line number, and it is not final
+
+- Checked: KemeTone (`Rabe3/kemetone`, Apache-2.0) generated in a Colab pass over the twelve Egyptian lines of `data/testset.jsonl` and scored with the benchmark ASR.
+- Said: CER **0.1398** on that pass. A rescore of the same audio gave **0.1428**, and that discrepancy was never resolved. Diacritised input gave **0.1110**, which fits the model card's own statement that it wants vowelled text.
+- Changes: the KemeTone row is no longer "not scored", which had become false. `docs/results/README.md`, `docs/dialect-coverage.md`, the README results section and `docs/STATUS.md` all state 0.1398 with the unresolved 0.1428 and the 0.1110 diacritised figure beside it, and name notebook 04 on Kaggle as the pass that settles it. Nothing presents 0.1398 as final.
+- Also in this commit: the six Egyptian business beats (`EGY-B01` to `EGY-B06`) that produced the AliAbdallah 0.199 are committed with their text and per-line CER, so that number now reproduces.
+- Sources: Colab GPU pass, 21 December 2026; `data/testset_egyptian_business.jsonl`
+
+---
+
 ## 2026-12-21, Three six-line business results: Saudi 0.082, Sudanese 0.153, Egyptian AliAbdallah 0.199
 
 - Checked: three models generated on the GPU side over six-line business sets, every file decoded end to end with ffmpeg, scored with the same `faster-whisper small` pass as the other rows.

@@ -1,0 +1,6 @@
+{"id": "EGY-B01", "variety": "EGY", "text": "أهلاً بيك، نورت المكان. إحنا مبسوطين إنك معانا النهاردة.", "license": "written for this evaluation, no corpus text", "source": "data/sentences/egyptian_business.txt", "measured_cer": 0.205}
+{"id": "EGY-B02", "variety": "EGY", "text": "عندنا عرض النهاردة: اتنين بواحد على كل المشروبات الساقعة.", "license": "written for this evaluation, no corpus text", "source": "data/sentences/egyptian_business.txt", "measured_cer": 0.234}
+{"id": "EGY-B03", "variety": "EGY", "text": "تحب تجرب حاجة من المنيو الجديد، ولا أعملك اللي بتطلبه على طول؟", "license": "written for this evaluation, no corpus text", "source": "data/sentences/egyptian_business.txt", "measured_cer": 0.265}
+{"id": "EGY-B04", "variety": "EGY", "text": "شكراً لزيارتك، ونورتنا تاني في أي وقت.", "license": "written for this evaluation, no corpus text", "source": "data/sentences/egyptian_business.txt", "measured_cer": 0.207}
+{"id": "EGY-B05", "variety": "EGY", "text": "وإذا محتاج أي حاجة تانية، أنا موجود في أي وقت.", "license": "written for this evaluation, no corpus text", "source": "data/sentences/egyptian_business.txt", "measured_cer": 0.086}
+{"id": "EGY-B06", "variety": "EGY", "text": "اتفضل، طلبك جاهز. بالهنا والشفا، ونشوفك قريب.", "license": "written for this evaluation, no corpus text", "source": "data/sentences/egyptian_business.txt", "measured_cer": 0.2}
