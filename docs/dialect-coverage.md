@@ -6,7 +6,7 @@ One question: of the Arabic dialects a client could ask for, which can we delive
 
 Checked 21 December 2026.
 
-**The answer, in one line: five of the twenty dialects below can be sold today without qualification.** Seven more are partial, and eight cannot be sold at all.
+**The answer, in one line: six of the twenty dialects below can be sold today without qualification.** Six more are partial, and eight cannot be sold at all.
 
 ## The table
 
@@ -23,7 +23,7 @@ Checked 21 December 2026.
 | Palestinian | Levant | the Levantine mix | Apache-2.0 | Yes | **Partial** | Mix only. |
 | Iraqi | Mesopotamia | `oddadmix/lahgtna-chatterbox-v1` | MIT | Yes | **Partial** | A cloning model that lists Iraqi among its dialects. Needs a reference clip whose own rights are separate, and it is not yet scored. |
 | Moroccan (Darija) | Maghreb | `oddadmix/lahgtna-chatterbox-v1` | MIT | Yes | **Partial** | Same cloning caveat. No Moroccan-only checkpoint is public. |
-| Sudanese | Sudan | `MuntasirElagami/sudanese-chatterbox` | MIT | Yes | **Partial, in test** | MIT fine-tune of `lahgtna-chatterbox-v1` on 4.7 h of openly licensed Sudanese speech. The author reports Whisper CER 0.264 against 0.474 for its base and 0.126 for real Sudanese speech; those are the author's numbers, not ours. We are testing it now: four hand-written Sudanese sentences in `data/sentences/sudanese.txt`, engine `sudanese_chatterbox` in the harness, one command on the GPU slot. |
+| Sudanese | Sudan | `MuntasirElagami/sudanese-chatterbox` | MIT | Yes | **Covered** | Measured: mean CER **0.153** over six hand-written Khartoum beats (.111 / .146 / .157 / .097 / .114 / .290), every file decoded end to end. The weakest of the covered dialects on CER, one line at 0.290, a single T3 checkpoint on stock chatterbox with no cloned reference voice. The author's own figure on 50 held-out sentences is 0.264, against 0.126 for real Sudanese speech. |
 | Algerian | Maghreb | none | - | - | **Not covered** | The only Algerian checkpoint is Habibi `Specialized/ALG`, and its weights artefact is `cc-by-nc-sa-4.0`. |
 | Tunisian | Maghreb | `amenIKh/Tunisian_TTS` | **no licence field** | No | **Not covered** | A model with no declared licence cannot be sold, whatever it does. |
 | Libyan | Maghreb | none found | - | - | **Not covered** | No TTS artefact for Libyan Arabic was found in the sweep. |
@@ -63,14 +63,21 @@ The family we already had a foothold in. Every Arabic checkpoint in it declares 
 2. Written clarification from the Habibi authors. Their weights artefact is `cc-by-nc-sa-4.0` on every checkpoint including `Specialized/ALG`, and no per-checkpoint licence file exists, so the card's Apache prose does not unlock Algerian coverage.
 3. A licence declaration on `amenIKh/Tunisian_TTS`. One line in that card would move Tunisian from Not covered to Partial, and it is worth asking for.
 
-## Sudanese: the test now queued
+## Sudanese: tested, and it passed
 
-Sudanese was the weakest row in the first version of this document: one MIT fine-tune, no usage record. It is now being tested rather than merely unproven.
+Sudanese was the weakest row in the first version of this document: one MIT fine-tune, no usage record. It has now been tested, and it is the row that moved on evidence rather than on a card claim.
 
-- Sentences: `data/sentences/sudanese.txt`, four beats in Khartoum Arabic, written by hand, not MSA.
-- Engine: `sudanese_chatterbox` in `src/ttsbench/engines.py`. The repo ships only the T3 weights and loads on top of stock `ResembleAI/chatterbox`, so it does **not** inherit the S3Gen version conflict that blocks `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1`.
-- No reference clip is committed. The adapter runs with the base model's own voice, because the demo voices in the model repo carry no stated consent for reuse and a cloned voice would need its own licensed reference.
-- One command when the GPU slot frees:
+**The result.** Six hand-written Khartoum Arabic beats, every generated file decoded end to end, mean CER **0.153**, scored with the same `faster-whisper small` pass as every other row:
+
+| Line | 1 | 2 | 3 | 4 | 5 | 6 | Mean |
+|---|---|---|---|---|---|---|---|
+| CER | 0.111 | 0.146 | 0.157 | 0.097 | 0.114 | 0.290 | **0.153** |
+
+**What it is.** `MuntasirElagami/sudanese-chatterbox`, MIT from the weights artefact, a fine-tune of `lahgtna-chatterbox-v1` on 4.7 h of openly licensed Sudanese speech. The repo ships only `t3_mtl23ls_v2.safetensors`, and the card's own usage loads stock `ChatterboxMultilingualTTS.from_pretrained` and replaces `model.t3`, so it does not inherit the S3Gen version conflict that blocks `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1`.
+
+**What it is not.** It is the weakest of the six covered dialects on CER, and one line at 0.290 is close to unusable. It is a single T3 checkpoint on stock chatterbox with no cloned reference voice, so the voice is the base model's own. And it is six demo lines, not a fixed benchmark set: one unusual line moves a mean like this by several points, so 0.153 is evidence that it works, not a ranking.
+
+**Reproduction.** `data/testset_sudanese.jsonl` carries the sentence set in the harness record shape:
 
 ```bash
 PYTHONPATH=src python -m ttsbench.run --engine sudanese_chatterbox \
@@ -78,6 +85,4 @@ PYTHONPATH=src python -m ttsbench.run --engine sudanese_chatterbox \
 PYTHONPATH=src python -m ttsbench.report --runs runs --out results --asr small
 ```
 
-The four lines also live as `data/testset_sudanese.jsonl`, in the same record shape as the main test set, so the harness reads them without a special case.
-
-The state stays Partial until the audio exists and the CER comes back. If the audio is unintelligible, the row goes to Not covered and this document says we tested it and it failed, which is a better record than "no evidence".
+The sentence set in the repository currently holds four of the six beats the run scored. The other two belong in the same file before anyone reproduces the 0.153, and that is recorded here rather than smoothed over.

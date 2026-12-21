@@ -4,6 +4,16 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Sudanese passed: mean CER 0.153 over six Khartoum beats
+
+- Checked: `MuntasirElagami/sudanese-chatterbox` generated through the harness as engine `sudanese_chatterbox` and scored with the same `faster-whisper small` pass as every other row.
+- Said: every generated file decoded end to end, mean CER 0.153, per line .111 / .146 / .157 / .097 / .114 / .290. The 0.290 line is close to unusable and the mean is over six demo lines rather than a fixed set, so this is evidence that the model works, not a ranking.
+- Changes: the Sudanese row moves from "Partial, in test" to **Covered**, the headline count moves from five covered dialects to six, and the section at the bottom of `docs/dialect-coverage.md` records a finished test with its per-line numbers instead of a queued one. Caveat kept in the row: weakest of the covered dialects on CER, single T3 checkpoint on stock chatterbox, no cloned reference voice.
+- Open point: the run scored six beats, and `data/testset_sudanese.jsonl` in the repo holds four. The other two need to land in the same file before the number is reproducible.
+- Source: GPU run of engine `sudanese_chatterbox`, reported 21 December 2026
+
+---
+
 ## 2026-12-21, Sudanese Chatterbox: the card reports numbers, we have not verified them yet
 
 - Checked: `MuntasirElagami/sudanese-chatterbox`, the only Sudanese TTS artefact found in the sweep. Licence field, file list and card read at the HF API.

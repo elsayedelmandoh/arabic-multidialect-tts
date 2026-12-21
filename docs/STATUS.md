@@ -30,12 +30,12 @@ Edge `ar-EG` beats the open Apache CPU model on the 12 Egyptian lines, 6.4% and 
 
 ## Coverage
 
-Which dialects can be sold today, with the licence and the blocker on each: [dialect-coverage.md](dialect-coverage.md). Five of twenty without qualification, seven partial, eight not covered.
+Which dialects can be sold today, with the licence and the blocker on each: [dialect-coverage.md](dialect-coverage.md). Six of twenty without qualification, six partial, eight not covered. Sudanese moved to Covered on a measured mean CER of 0.153.
 
 ## In flight
 
 - Notebook 08, the two MIT Chatterbox fine-tunes scored on the 12 Egyptian lines. Written, not yet run to completion.
-- Sudanese: the MIT `sudanese-chatterbox` fine-tune is wired as engine `sudanese_chatterbox`, with four hand-written Khartoum sentences in `data/sentences/sudanese.txt`. One command on the GPU slot, then the coverage row takes whatever the evidence says.
+- Sudanese: measured and passed, mean CER 0.153 over six Khartoum beats, coverage row now Covered. Two of the six beats still need to be added to `data/testset_sudanese.jsonl` so the run is reproducible from the repo.
 
 ## Blocked
 
