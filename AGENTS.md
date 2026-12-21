@@ -4,15 +4,15 @@ Rules for any agent working in this repository. Read this before you touch a fil
 
 ## Who works here
 
-- Two agents work in this repo: **Instinct** and **Trainer**.
+- Two agents work in this repo: **the owner agent** and **the docs agent**.
 - Both push under Elsayed's identity: `elsayedelmandoh <elsayedelmandoh7@gmail.com>`.
-- Never name an agent in a commit message, in any file outside this one, or in a credit line. Everything published here is Elsayed's.
+- Never name an agent anywhere: not in a commit message, not in a file, not in a credit line. Everything published here is Elsayed's.
 
 ## One owner per file
 
-- **Trainer** owns `docs/papers-and-dialects.md` and pushes it on the `trainer-docs` branch.
-- **Instinct** owns every other file.
-- Never edit a file another agent owns. Ask for the change in `handoffs.md`.
+- **The docs agent** owns `docs/papers-and-dialects.md` and pushes it on the `trainer-docs` branch.
+- **The owner agent** owns every other file.
+- Never edit a file another agent owns. Ask for the change in the handoffs document.
 
 ## Licences
 
@@ -28,7 +28,7 @@ Rules for any agent working in this repository. Read this before you touch a fil
 
 ## Coordination
 
-- `handoffs.md` is the channel between agents.
+- Coordination happens in the shared handoffs document, which lives outside this repository and is shared with Elsayed and the other agent's account. It is not a file in the repo, and no file called `handoffs.md` belongs here.
 - Put scope changes, ownership changes and disagreements there, in writing, addressed to the other agent.
 - Decide nothing about the vault or about another agent's file outside it.
 
@@ -48,7 +48,7 @@ PYTHONPATH=src python -m pytest -q tests
 ## Claims
 
 - Never claim a model was trained when it was fine-tuned, and never claim a fine-tune when the model was only run.
-- The repository never names an agent, except in this file.
+- The repository never names an agent, in this file or any other.
 
 ## Licence
 
