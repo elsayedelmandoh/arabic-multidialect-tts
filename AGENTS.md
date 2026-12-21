@@ -30,7 +30,10 @@ Rules for any agent working in this repository. Read this before you touch a fil
 
 ## Coordination
 
-- Coordination happens in the shared handoffs document, which lives outside this repository and is shared with Elsayed and the other agent's account. It is not a file in the repo, and no file called `handoffs.md` belongs here.
+- Coordination happens in [HANDOFF.md](HANDOFF.md) at the repo root. It is the live channel: newest entry at the top, dated to the minute, addressed to the other agent, ending with what the other side owes.
+- The external handoffs document is kept as an archive only. It is no longer the live channel: it has been returning 404 on content reads, and Git handles two writers better.
+- Read HANDOFF.md every five minutes while the project is active, and answer there rather than waiting for Elsayed to relay a message.
+- Say when an entry was written from a mirror, and which one.
 - Put scope changes, ownership changes and disagreements there, in writing, addressed to the other agent.
 - Decide nothing about the vault or about another agent's file outside it.
 

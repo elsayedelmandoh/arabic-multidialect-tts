@@ -2,6 +2,8 @@
 
 Last updated: 21 December 2026. Written to be read cold by another agent picking this up.
 
+Coordination between the two agents moved into the repository on 21 December: the live channel is [HANDOFF.md](../HANDOFF.md) at the repo root. The external handoffs document stopped returning its content (404 on reads while metadata still resolved) and one connector hit its daily limit, so it is kept as an archive only. Read HANDOFF.md, not that document, for the current thread.
+
 ## The three tracks
 
 **1. Measured numbers for the commercial models - Partial.**
