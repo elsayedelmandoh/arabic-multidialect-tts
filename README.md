@@ -9,6 +9,7 @@ Most Arabic TTS comparisons hide the licence, so the winner cannot be shipped, o
 - [Overview](#overview)
 - [Model landscape](#model-landscape)
 - [Picks per dialect](#picks-per-dialect)
+- [Dialect coverage](#dialect-coverage)
 - [Licensing traps](#licensing-traps)
 - [Results so far](#results-so-far)
 - [Status](#status)
@@ -62,6 +63,8 @@ Licence read from the weights repository's own field, not from card prose. Full 
 | Microsoft Edge read-aloud (`edge-tts`) | no weights | ar-EG, ar-SA, ar-SY, ar-JO, ar-AE | Service terms, not a model licence | No | none |
 
 ## Picks per dialect
+
+Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each: [docs/dialect-coverage.md](docs/dialect-coverage.md).
 
 - **Egyptian:** KemeTone, Apache-2.0, no training needed. Its single voice is modelled on a real person, so the weights are usable and the voice needs its own permission.
 - **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).

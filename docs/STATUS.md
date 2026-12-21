@@ -28,6 +28,10 @@ Edge `ar-EG` beats the open Apache CPU model on the 12 Egyptian lines, 6.4% and 
 - Six audio samples in `docs/results/`, all transcribed back to confirm they are intelligible: three Levantine, one Saudi, one Egyptian KemeTone, one MSA SILMA.
 - `AGENTS.md`: rules for anyone working in the repo. `docs/STATUS.md`: this file.
 
+## Coverage
+
+Which dialects can be sold today, with the licence and the blocker on each: [dialect-coverage.md](dialect-coverage.md). Five of twenty without qualification, seven partial, eight not covered.
+
 ## In flight
 
 - Notebook 08, the two MIT Chatterbox fine-tunes scored on the 12 Egyptian lines. Written, not yet run to completion.
