@@ -104,7 +104,7 @@ Same fixed Egyptian lines, same harness, one ASR pass (`faster-whisper small`, i
 
 Read it plainly. On Egyptian, the free Microsoft baseline is more intelligible than the open CPU model, and neither reaches the 5.6% that base Habibi scored, though that figure came from four lines and these come from twelve, so the two are not directly comparable. The tiny-voca model is a 5.73M-parameter model that runs at 0.03 real time on one CPU thread; the baseline is a Microsoft service and cannot be shipped as a product voice. Both facts are in the table because both matter.
 
-Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone and the two MIT Chatterbox fine-tunes need a GPU and are not measured yet; the harness and the notebook are in the repository.
+Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone and the two MIT Chatterbox fine-tunes need a GPU and are not measured yet. KemeTone is scripted in `notebooks/04_kemetone_eval_colab.ipynb` and the two MIT Chatterbox fine-tunes in `notebooks/08_chatterbox_egyptian_colab.ipynb`; KemeTone was tried on a CPU here and produced no intelligible speech through the local espeak-ng build, so it has no row rather than a wrong one.
 
 ### Levantine
 

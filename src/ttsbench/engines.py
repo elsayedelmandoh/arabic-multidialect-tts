@@ -209,6 +209,11 @@ class KemeToneEngine(Engine):
 
     The voice is modelled on a real person; the weights licence and the voice rights
     are separate questions (see docs/licence-review.md).
+
+    KemeTone phonemises through espeak-ng, so a build with the Arabic data must be on the
+    path: set KEMETONE_ESPEAK_LIB to libespeak-ng.so and KEMETONE_ESPEAK_DATA to its
+    espeak-ng-data directory. The text it wants is diacritised; undiacritised text still
+    synthesises, with the vowels guessed from MSA patterns.
     """
 
     def __init__(self):
@@ -223,7 +228,7 @@ class KemeToneEngine(Engine):
         self.model = None
         self.voice = None
         self.g2p = None
-        self.repo_dir = "/content/kemetone"
+        self.repo_dir = os.environ.get("KEMETONE_ROOT", "/content/kemetone")
 
     def load(self) -> None:
         import sys
@@ -238,7 +243,11 @@ class KemeToneEngine(Engine):
         from kemetone import EgyptianG2P
 
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.model = KModel(repo_id="Rabe3/kemetone", config="config.json", model="kemetone.pth").to(device).eval()
+        self.model = KModel(
+            repo_id="Rabe3/kemetone",
+            config=f"{self.repo_dir}/config.json",
+            model=f"{self.repo_dir}/kemetone.pth",
+        ).to(device).eval()
         self.voice = torch.load(f"{self.repo_dir}/voices/kemetone.pt", map_location=device)
         self.g2p = EgyptianG2P()
         self.device = device

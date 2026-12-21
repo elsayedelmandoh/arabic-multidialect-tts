@@ -4,6 +4,15 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, KemeTone produced no intelligible speech in this CPU environment, so it is not in the table
+
+- Checked: KemeTone (`Rabe3/kemetone`, Apache-2.0) on the 12 Egyptian lines, run on a CPU box with a locally built espeak-ng shared library, then transcribed with the same `faster-whisper small` pass used for every other row.
+- Said: every clip came back with an empty transcript, including a short diacritised sentence taken from the model's own example script. The audio has energy but is not intelligible speech, so the run says nothing about the model. The likely cause is the local espeak-ng build and the phonemiser path, not the weights.
+- Changes: KemeTone is left out of the measured table rather than reported as 100% CER. A wrong number is worse than a missing row. Notebook 04 already scripts KemeTone for a GPU run, and notebook 08 covers the two MIT Chatterbox fine-tunes.
+- Source: harness run in this environment, 12 clips, empty transcripts from `faster-whisper small` int8
+
+---
+
 ## 2026-12-21, A shippable Levantine model exists, and the sweep had missed it
 
 - Checked: every Levantine and Syrian speech artefact reachable from the HF search API (models and datasets), licence read from the artefact's own field, plus a generation test on the strongest candidate.
