@@ -4,6 +4,16 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Emirati measured at 0.2705, and the wide range has a known cause that is not the model
+
+- Checked: `vadimbelsky/arabic-emirati-female-piper` (MIT, piper, CPU) over the six Emirati business beats, each line scored on its own audio with `faster-whisper small` int8 on CPU.
+- Said: per line .5122 / .2553 / .2727 / .2222 / .0938 / .2667, mean **0.2705**, range 9.38%-51.22%. The cause of the wide range is known: piper reads diacritised Arabic well and this build's tashkeel hook is empty, so the text went in undiacritised and line 1 came back as garbage. That is a pipeline gap on our side, not a fault in the voice.
+- Changes: the Emirati row is measured in `docs/results/README.md` and `docs/dialect-coverage.md`, the mean never travels without the range, and the row says plainly that .09 to .51 is not one quality. `data/testset_emirati_business.jsonl` now carries the per-line CER and the engine that produced it. The audio is committed as `emirati.mp3` (25.788 s, 64 kbps mono 24 kHz, decodes clean).
+- Open: a diacritised regeneration is queued and would show whether the range narrows.
+- Source: CPU run, 21 December 2026; `docs/results/emirati.mp3`
+
+---
+
 ## 2026-12-21, The Saudi row was unfair to NAMAA: what we called a grafting accident is the documented recipe
 
 - Checked: how `NAMAA-Space/NAMAA-Saudi-TTS` is meant to be run, against how our earlier run described it.

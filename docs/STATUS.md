@@ -34,6 +34,8 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 
 ## In flight
 
+- Sample pack: six dialects, six beats each, 20-30 s mp3. Emirati is in and measured at 0.2705 with a 9%-51% range; MSA and Levantine sets are committed and awaiting their audio.
+
 - Notebook 08, the two MIT Chatterbox fine-tunes scored on the 12 Egyptian lines. Written, not yet run to completion.
 - Sudanese: measured and passed, mean CER 0.153 over the six-line business set (`SUD-B01` to `SUD-B06`), coverage row now Covered. The conversational four are a separate, unscored set. The six lines are committed in `data/testset_sudanese_business.jsonl` with their per-line CER, so the number reproduces from the repo.
 

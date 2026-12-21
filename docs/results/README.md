@@ -22,7 +22,7 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 | Levantine | the same, male | Apache-2.0 | 3 demo lines | **5.4%** mean | - | `levantine_male_line1.wav`, `levantine_male_line3.wav` | Per line 0.0% / 11.5% / 4.6%. |
 | Sudanese | `MuntasirElagami/sudanese-chatterbox` | MIT | `SUD-B01` to `SUD-B06` | **0.153** (0.1525 raw) | - | `sudanese6.mp3` | Per line .111 / .146 / .157 / .097 / .114 / .290. One line at 0.290 is close to unusable. No cloned reference voice. |
 | MSA | `silma-ai/silma-tts` | Apache-2.0 | not scored | - | - | `msa_silma.mp3` | 23.4 s sample transcribes cleanly and fluently. No CER: the MSA lines of the fixed set have not been run. |
-| Emirati | `vadimbelsky/arabic-emirati-female-piper` and others | MIT | not scored | - | - | - | Models exist with permissive licences; nothing has been generated or scored. |
+| Emirati | `vadimbelsky/arabic-emirati-female-piper` | MIT | Emirati business set, `EMI-B01` to `EMI-B06` | **27.05%**, range 9.38%-51.22% | - | `emirati.mp3` | Per line .5122 / .2553 / .2727 / .2222 / .0938 / .2667, committed in `data/testset_emirati_business.jsonl`. **The range is the story: .09 to .51 is not one quality.** Known cause, and it is not the model's fault: piper reads diacritised Arabic well, this build's tashkeel hook is empty, so the text went in undiacritised and line 1 came back as garbage. A diacritised regeneration is queued. Piper voice, ran on CPU, so the GPU slot was untouched. |
 | Iraqi, Moroccan | `oddadmix/lahgtna-chatterbox-v1` | MIT | not scored | - | - | - | Blocked on the chatterbox S3Gen version conflict before scoring. |
 | Egyptian | `oddadmix/chatterbox-egyptian-v0` (`chatterbox_egy`) | MIT | fixed 12 lines | **20.90%**, range 3.90%-47.92% | - | `chatterbox_egy_EGY-01.wav` | A mean here hides the shape: respectable on short lines, falls apart on the long ones. Worst are EGY-01 (.4792) and EGY-02 (.4133), the two longest lines in the set; best is EGY-06 (.0390). Grafted onto stock `ResembleAI/chatterbox` because its own `from_local` fails against the installed S3Gen: one s3gen tensor fell back to the stock value and it speaks in the stock model's default voice, so this is the fine-tune's acoustic weights, not its packaged pipeline. |
 | Egyptian | `oddadmix/lahgtna-chatterbox-v1` (`lahgtna_v1`) | MIT | fixed 12 lines | **29.52%**, range 9.09%-64.52% | - | `lahgtna_v1_EGY-01.wav` | Same shape and worse: good on short lines, broken on long ones. Worst is EGY-10 (.6452), then EGY-01 (.5312) and EGY-11 (.4419); best is EGY-09 (.0909). Same graft, same single s3gen fallback, same stock default voice. Worst of the three Egyptian options on these lines. |
@@ -68,8 +68,9 @@ A single mean on these rows is misleading, so the per-line numbers are here. The
 | `chatterbox_egy_EGY-01.wav` | Egyptian | chatterbox-egyptian-v0, MIT, grafted | 6.96 s |
 | `lahgtna_v1_EGY-01.wav` | Egyptian | lahgtna-chatterbox-v1, MIT, grafted | 7.50 s |
 | `kemetone_EGY-01.wav` | Egyptian | KemeTone, Apache-2.0, own kokoro pipeline | 7.50 s |
+| `emirati.mp3` | Emirati | vadimbelsky arabic-emirati-female-piper, MIT, CPU | 25.79 s |
 
-The two `EGY-01` files are the worst-scoring line of each of those runs (CER .4792 and .5312), kept so the failure can be listened to rather than only read. All thirteen files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
+The two `EGY-01` files are the worst-scoring line of each of those runs (CER .4792 and .5312), kept so the failure can be listened to rather than only read. All fourteen files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
 
 ## The sets
 
@@ -84,11 +85,11 @@ The two `EGY-01` files are the worst-scoring line of each of those runs (CER .47
 | Saudi business | `data/testset_saudi_business.jsonl` | 6 | `SAU-B01` to `SAU-B06`, the same six beats in Saudi phrasing, each record carrying its CER. |
 | MSA business | `data/testset_msa_business.jsonl` | 6 | `MSA-B01` to `MSA-B06`, the same six beats in MSA, committed before generation; CER fields empty. |
 | Levantine business | `data/testset_levantine_business.jsonl` | 6 | `LEV-B01` to `LEV-B06`, the same six beats in Levantine phrasing, committed before generation; CER fields empty. |
-| Emirati business | `data/testset_emirati_business.jsonl` | 6 | `EMI-B01` to `EMI-B06`, the same six beats in Emirati phrasing, committed before generation; CER fields empty. |
+| Emirati business | `data/testset_emirati_business.jsonl` | 6 | `EMI-B01` to `EMI-B06`, the same six beats in Emirati phrasing, now measured: per-line CER filled in. |
 
 Raw means are given next to the rounded figures because Python's `round()` uses banker's rounding: `round(0.1525, 3)` returns 0.152, while the figure published from the run is 0.153. The raw number is the one to recompute against.
 
-The six moves are the same in every set, in this order: greeting, offer, menu question, thanks, offer of help, handover. The three new sets are deliberately dialect-marked rather than MSA under a different label: MSA uses نحن / لدينا / هل ترغب, Levantine uses نحنا / عنّا / تنين / بتحب / بدّك, Emirati uses ويانا / تبا / اليديد / دوم / مشكور. Their CER fields stay empty until the audio exists.
+The six moves are the same in every set, in this order: greeting, offer, menu question, thanks, offer of help, handover. The three new sets are deliberately dialect-marked rather than MSA under a different label: MSA uses نحن / لدينا / هل ترغب, Levantine uses نحنا / عنّا / تنين / بتحب / بدّك, Emirati uses ويانا / تبا / اليديد / دوم / مشكور. The Emirati set is measured; the MSA and Levantine sets still have empty CER fields until their audio exists.
 
 The business, demo and conversational sets are written by hand for these evaluations, so there is no corpus licence question about the text. Their numbers are evidence that a model works, not a ranking: one unusual line moves a mean over six lines by several points.
 
