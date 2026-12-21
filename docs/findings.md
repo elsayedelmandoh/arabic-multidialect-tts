@@ -4,6 +4,13 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21 — A sellable Egyptian voice may not need training at all
+
+- Checked: which permissive engines can clone, and what audio is licensed to clone from.
+- Said: Chatterbox V3 is MIT and clones from a reference clip; NileTTS audio is Apache-2.0, so a NileTTS speaker is the strongest licensed reference available without recording a donor. That produces Egyptian speech whose whole chain (weights + reference audio + test text) is licensed for commercial use, with no training run.
+- Changes: notebook 07 runs KemeTone and Chatterbox-with-NileTTS-reference on the same 12 Egyptian lines, scores both with the benchmark ASR, and prints the licence chain for each. It is the fallback if the KemeTone fine-tune does not land by morning.
+- Source: https://huggingface.co/ResembleAI/chatterbox , https://huggingface.co/datasets/KickItLikeShika/NileTTS-dataset
+
 ## 2026-12-21 — KemeTone fine-tune notebook written, with assertions at every swap
 
 - Checked: kokoro-deutsch and tts-finetune-recipes structure, KemeTone config.json vocab, example.py inference signature.
