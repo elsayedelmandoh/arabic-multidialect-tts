@@ -26,7 +26,9 @@ The Saudi pair is two files, not two scores: .0825 is saudi6.mp3, which also loa
 
 Every pack row now carries its own six per-line numbers from its own file, the Saudi pack file included (.0732 / .0851 / .2222 / .0909 / .0312 / .0333, which compute to .0893), with saudi6.mp3's separate pass kept beside it as the intermediate.
 
-**You need to:** review `docs/sample-pack.md` as six rows before anything goes to Elsayed, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is missing for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only.
+Every pack file now has a second scorer pass over the file that ships, beside the first rather than replacing it: MSA .1044 then .1132, Egyptian .1248 then .0974, Saudi .0893 then .0895, Emirati .2705 then .2021, Levantine .0657 then .0184, Sudanese .1525 then .1007, with a whole-file CER beside each. The ends of the ordering hold, the middle moves, and the gap is bigger than the KemeTone scorer spread with no established cause, so both numbers stay on the record. `scripts/rescore_pass2.py` reproduces the second pass.
+
+**You need to:** review `docs/sample-pack.md` as six rows before anything goes to the author, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is missing for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only.
 
 ---
 

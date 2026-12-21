@@ -4,6 +4,18 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, A second scorer pass over the six pack files, kept beside the first and not on top of it
+
+- Checked: the six files that ship in the pack, transcribed again with `faster-whisper small` in Arabic, beam 5, int8 on CPU. This pass took each concatenated file once, recovered the six beats by a best-fit contiguous split of the transcript against the six reference lines, and also computed a whole-file CER that needs no split. `scripts/rescore_pass2.py` reproduces it.
+- Said, pass 1 mean then pass 2 mean, with the whole-file figure in brackets: MSA .1044 then **.1132** (.1088); Egyptian .1248 then **.0974** (.1004); Saudi .0893 then **.0895** (.0913); Emirati .2705 then **.2021** (.2130); Levantine .0657 then **.0184** (.0219); Sudanese .1525 then **.1007** (.1037).
+- What holds across both: the ordering at the ends. Levantine is the best file and Emirati the worst in both passes, Saudi is unchanged to three places, and the Emirati first line is the worst line in both (.5122 and .4878). The per-line shape of the failures is the same shape in both passes, which is the useful corroboration.
+- What does not hold: the middle of the table. Egyptian and Sudanese sit above MSA in the first pass and below it in the second, and Levantine's mean falls by two thirds. **The gap is larger than KemeTone's scorer spread and the cause is not established.** The two passes ran in different environments and transcribed the same audio differently; nothing here says which is closer to the truth.
+- How it is recorded: both numbers sit side by side per row in `docs/sample-pack.md` and `docs/results/README.md`, the per-line pass 2 values are `cer_pass2` in each set, and neither is averaged with the other or substituted for it.
+- Open: a third pass in the first pass's exact environment would separate environment from scorer. Until then the pack carries two numbers and says so.
+- Source: `scripts/rescore_pass2.py`; the six files in `docs/results/`; run of 21 December 2026
+
+---
+
 ## 2026-12-21, KemeTone's licence read at the source, and its voice section quoted rather than paraphrased
 
 - Checked: the KemeTone model card at https://huggingface.co/Rabe3/kemetone and its weights artefact's metadata, for the licence string and for any consent or commercial-use statement in the card itself.
