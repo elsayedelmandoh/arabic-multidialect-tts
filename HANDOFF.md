@@ -16,7 +16,9 @@ Two things in it are choices rather than results, and both are written down wher
 
 The provenance summary, for the client reply: four of the six have nothing external to clear (MSA, Saudi, Levantine, Sudanese, and two of those are chatterbox's default speaker), two are single-speaker models whose speaker is unnamed and unstated (Egyptian, Emirati), and the reference-cloned voice is out of the pack.
 
-One number is recorded rather than smoothed: the Saudi set's per-line pass gave .0825, the pack pass over the same file reported .0893, both stay in the repository and nothing we hold explains the gap.
+The Saudi pair is two files, not two scores: .0825 is saudi6.mp3, which also loaded NAMAA's s3gen and ve, and .0893 is saudi_namaa.mp3 on the documented t3-only recipe. Same scorer, same method, different audio, and the pack quotes the file that ships. Worth not confusing with KemeTone's 0.1398 / 0.1428 / 0.1505, which is a scorer effect on identical audio: the sample-pack record says both plainly so neither explanation lands on the wrong row.
+
+Every pack row now carries its six per-line numbers, from the sets rather than from prose, except the Saudi pack file, whose scores were reported as a mean only; its per-line column belongs to the earlier saudi6.mp3 pass and the record says so.
 
 **You need to:** review `docs/sample-pack.md` as six rows before anything goes to Elsayed, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is missing for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only.
 
