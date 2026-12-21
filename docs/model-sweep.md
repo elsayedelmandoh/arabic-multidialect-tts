@@ -2,16 +2,17 @@
 
 A systematic sweep, not a keyword search. Every artefact below was queried directly at `https://huggingface.co/api/models/<id>` on 21 December 2026; the licence column is the `cardData.license` field of the weights repo, with `license_name` where the field is `other`. Dialect claims come from the model card. "GPU" means whether a run needs a CUDA device.
 
-Rule: when the licence field and the card prose disagree, the field wins and the artefact is treated as the more restrictive of the two.
+Rule: when the licence field and the card prose disagree, read which of the two is the specific statement. A publisher's explicit grant for a named checkpoint governs that checkpoint, and a blanket metadata default does not erase it; where the publisher has said nothing specific, the field is all there is. Either way the artefact is treated as unconfirmed until the publisher says it in writing, and the training data is read alongside the licence.
 
 ## A. Arabic-first models, by dialect
 
 | Model id | Checkpoint | Dialects claimed | Weights licence | Commercial | GPU |
 |---|---|---|---|---|---|
-| `SWivid/Habibi-TTS` | `Specialized/EGY/model_100000.safetensors` | Egyptian | `cc-by-nc-sa-4.0` (repo field; README claims Apache-2.0, **no per-checkpoint licence file exists**) | **No** | yes |
-| `SWivid/Habibi-TTS` | `Specialized/ALG`, `IRQ`, `MAR` | Algerian, Iraqi, Moroccan | same repo field | **No** | yes |
-| `SWivid/Habibi-TTS` | `Specialized/MSA`, `SAU`, `UAE` | MSA, Saudi, Emirati | same repo field | **No** | yes |
-| `SWivid/Habibi-TTS` | `Unified/model_200000.safetensors` | 12 dialect IDs | same repo field | **No** | yes |
+| `SWivid/Habibi-TTS` | `Specialized/EGY/model_100000.safetensors` | Egyptian | Repo field `cc-by-nc-sa-4.0`; card declares **Apache-2.0**; no per-checkpoint licence file | **Declared yes**; written confirmation and a data-chain check needed | yes |
+| `SWivid/Habibi-TTS` | `Specialized/ALG`, `IRQ`, `MAR` | Algerian, Iraqi, Moroccan | Same: blanket field `cc-by-nc-sa-4.0`, card declares Apache-2.0 | **Declared yes**; confirmation needed | yes |
+| `SWivid/Habibi-TTS` | `Specialized/MSA` | MSA | Same: blanket field `cc-by-nc-sa-4.0`, card declares Apache-2.0 | **Declared yes**; confirmation needed | yes |
+| `SWivid/Habibi-TTS` | `Specialized/SAU`, `UAE` | Saudi, Emirati | `cc-by-nc-sa-4.0` (card and field agree) | **No** | yes |
+| `SWivid/Habibi-TTS` | `Unified/model_200000.safetensors` | 12 dialect IDs | `cc-by-nc-sa-4.0` (card and field agree; the author cites SADA) | **No** | yes |
 | `Rabe3/kemetone` | `kemetone.pth` (81.8M) | Egyptian Cairene | `apache-2.0` | **Yes** (voice modelled on a real person: voice rights separate) | CPU ok |
 | `oddadmix/Nabra-82M-v0.1` | `kokoro_arabic.pth` | MSA | `apache-2.0` | Yes | CPU ok |
 | `NAMAA-Space/NAMAA-Saudi-TTS` | Chatterbox-based | Saudi | `mit` | Yes | yes |
@@ -57,16 +58,16 @@ Edge TTS is the baseline we should have measured first: free, instant, no hostin
 | Dialect | Pick | Why |
 |---|---|---|
 | Egyptian | **KemeTone** (`Rabe3/kemetone`, Apache-2.0) | The only Egyptian model with a permissive weights licence and no training needed. Voice rights are a separate conversation. |
-| Egyptian, if the voice must come from licensed audio | **`oddadmix/chatterbox-egyptian-v0`** (MIT) or **`AliAbdallah/egyptian-arabic-tts-chatterbox`** (Apache-2.0) cloning a NileTTS speaker | MIT/Apache weights + Apache-2.0 reference audio = a chain a client can accept. |
+| Egyptian, if the voice must come from licensed audio | **KemeTone** (`Rabe3/kemetone`, Apache-2.0), or a fine-tune of it on licensed recordings | Chain is Apache end to end: KemeTone to `oddadmix/Nabra-82M-v0.1` to `hexgrad/Kokoro-82M`. The earlier advice here, cloning a NileTTS speaker, is withdrawn: NileTTS audio is synthesised with NotebookLM, so its `apache-2.0` tag is not a grant from the rights holder of that audio. |
 | Egyptian, CPU-only | **`oddadmix/tiny-voca-neural-egyptian-code-switching`** (Apache-2.0, 5.73M) | The same architecture the Egyptian CPU package `egyptian-tts-tiny-voca` already uses. Measured at 11.7% CER on 12 Egyptian lines, behind the free Edge baseline; see the README. |
 | Saudi | **`NAMAA-Space/NAMAA-Saudi-TTS`** (MIT), or **`oddadmix/tiny-voca-neural-saudi-code-switching`** (Apache-2.0, CPU) | V2 is NC. The tiny-voca Saudi checkpoint runs on a CPU thread and needs no GPU. |
 | Levantine / Syrian | **`oddadmix/tiny-voca-neural-levantine-code-switching`** (Apache-2.0, 5.73M, CPU) | Corrected 21 Dec 2026: the earlier sweep missed this sibling of the Egyptian checkpoint. Both voices are synthetic, so no real person's voice is involved, and the licence file is in the repo. `tokenaii/Replica-Harf-SY` remains research-only. |
 | MSA | **`silma-ai/silma-tts`** or **`openbmb/VoxCPM2`** (both Apache-2.0) | Permissive and multilingual. |
-| Iraqi / Moroccan / Algerian | nothing shippable today | Habibi's checkpoints are NC at the artefact level. |
+| Iraqi / Moroccan / Algerian | Habibi `Specialized/ALG`, `IRQ`, `MAR` | The authors declare Apache-2.0 for these; the blocker is the missing per-checkpoint licence file plus the data chain, not the grant. |
 
 ## E. Could not verify
 
-- **Habibi per-dialect licences.** The parent's correction says the EGY checkpoint is Apache-2.0 per the model card. The card does say that in prose. The weights artefact still declares `cc-by-nc-sa-4.0`, and there is no per-checkpoint LICENSE file anywhere in the repo, so the Apache claim is not attached to anything a client could point at. Until the authors publish a licence file on the checkpoint or confirm in writing, the safe verdict is non-commercial. This is a question for the authors, not something a table can settle.
+- **Habibi per-dialect licences.** The card states that the unified, SAU and UAE checkpoints are CC-BY-NC-SA-4.0 and that ALG, EGY, IRQ, MAR and MSA are released under Apache 2.0; the repo metadata field is a blanket `cc-by-nc-sa-4.0` and there is no licence file inside any checkpoint folder; the author confirms in [discussion #1](https://huggingface.co/SWivid/Habibi-TTS/discussions/1) that the specialised checkpoints permit commercial use. The grant is therefore as declared, and what is unresolved is the paperwork (written confirmation) and the EGY data chain (MASC-EGY `cc-by-nc-4.0`, MGB-3 YouTube rights unstated). Sources: https://huggingface.co/api/models/SWivid/Habibi-TTS and https://huggingface.co/SWivid/Habibi-TTS/raw/main/README.md .
 - **`gijl/level-tts-ar`**, no licence field, so it cannot be assessed at all.
 - **`k2-fsa/OmniVoice`**, no licence field on the base model, which makes every fine-tune built on it questionable regardless of the fine-tune's own label.
 - **`tokenaii/Replica-Harf-*`**, the custom licence has no link and no text on the repo; the name says non-commercial and that is all there is to go on.
