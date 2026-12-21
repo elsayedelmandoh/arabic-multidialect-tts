@@ -4,6 +4,16 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, KemeTone settles the Cairene row at 0.1505, and the ASR spread is not a disagreement about the model
+
+- Checked: KemeTone on the twelve EGY lines of `data/testset.jsonl`, raw testset text, no diacritisation, its own kokoro pipeline with no chatterbox and nothing grafted, scored on a Kaggle cuda float16 pass.
+- Said: mean CER **0.1505**, per line .0833 / .2800 / .1277 / .1182 / .2830 / .0649 / .1068 / .2857 / .0808 / .1613 / .1395 / .0750; best EGY-06, worst EGY-08. Three passes now exist on the same model and the same clips: 0.1398 (Colab, CPU int8), 0.1428 (a rescore of that audio) and 0.1505 (Kaggle, cuda float16). The spread is the ASR pass, not the audio.
+- Changes: the Cairene row quotes **0.1505**, because that is the pass anyone can re-run, and says plainly that it is better documented rather than more correct than 0.1398. The row also states that KemeTone ran on its own pipeline and is comparable to the benchmark's other rows, while the two MIT fine-tunes at 0.2090 and 0.2952 ran grafted and are not strictly comparable to it. The per-line table in `docs/results/README.md` now carries all three engines side by side.
+- Open: the diacritised pass at 0.1110 is still pending. It is a bigger effect than the ASR spread, so it is the more interesting number and the row says it is not settled.
+- Source: Kaggle cuda float16 pass, 21 December 2026; `docs/results/kemetone_EGY-01.wav`
+
+---
+
 ## 2026-12-21, Both MIT Egyptian fine-tunes are worse than KemeTone on the same twelve lines
 
 - Checked: `oddadmix/chatterbox-egyptian-v0` and `oddadmix/lahgtna-chatterbox-v1` over the twelve EGY lines of `data/testset.jsonl`, scored with `faster-whisper small` on cuda float16, diacritics and punctuation normalised, no reference clip.
