@@ -8,7 +8,7 @@ Zero-shot voice cloning means the model copies a voice from a short reference cl
 
 ## Reference voice
 
-**Default (shipped):** a speaker from the Habibi benchmark corpus, Apache-2.0. Used so the repository is reproducible without anyone's personal recording.
+**Default (shipped):** a speaker from the Habibi benchmark dataset (Apache-2.0 for the Egyptian subset; the dataset is separate from the Habibi model weights, which are non-commercial). Used so the repository is reproducible without anyone's personal recording.
 
 **Personal recording:** supported by design. `src/ttsbench/cloning.py` takes `--ref-audio` and an optional `--ref-text`; if the transcript is missing, the recording is transcribed with Whisper and the transcript is written next to the audio for a human to check. Swapping the reference is one argument, and the samples regenerate from it.
 

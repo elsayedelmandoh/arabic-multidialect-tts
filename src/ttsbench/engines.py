@@ -54,7 +54,8 @@ class Engine:
 
 
 class HabibiEngine(Engine):
-    """Habibi checkpoints (F5-TTS architecture). EGY/MSA/ALG/IRQ/MAR are Apache-2.0."""
+    """Habibi checkpoints (F5-TTS architecture). Every checkpoint declares CC-BY-NC-SA-4.0
+    on the weights artefact, despite README prose claiming Apache-2.0 for some."""
 
     def __init__(self, dialect: str = "EGY"):
         dialect = dialect.upper()

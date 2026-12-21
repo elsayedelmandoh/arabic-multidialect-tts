@@ -4,6 +4,15 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Habibi licence corrected across the whole repository
+
+- Checked: every file in the repo for Habibi plus apache/licence/commercial, including notebook markdown cells and generator scripts.
+- Said: three stale claims survived the earlier correction. Notebook 01 called the Habibi-EGY checkpoint Apache-2.0 in its header and its download cell; docs/benchmark.md and docs/voice-cloning.md described the Habibi dataset licence in a way that could be read as the weights licence.
+- Changes: notebook 01 header and section title now state CC-BY-NC-SA-4.0 and that nothing it produces may be sold; the dataset claims are marked dataset-only; the earlier "commercial path" wording is superseded by the sweep entry, which puts the commercial path on the MIT and Apache models. Generator scripts patched too, so regenerating cannot reintroduce the claim.
+- Source: repository grep, same commit
+
+---
+
 ## 2026-12-21, Systematic sweep replaces the keyword search
 
 - Checked: 30+ artefacts queried individually at the HF API (Arabic-first per dialect, multilingual with Arabic, and non-weight baselines).
@@ -116,11 +125,11 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 - Changes: verdict table in `docs/licence-review.md`.
 - Sources: https://huggingface.co/api/models/silma-ai/silma-tts , https://huggingface.co/api/models/ResembleAI/chatterbox , https://huggingface.co/api/models/OpenMOSS-Team/MOSS-TTS-v1.5 , https://huggingface.co/api/models/coqui/XTTS-v2 , https://huggingface.co/api/models/facebook/mms-tts-ara , https://huggingface.co/api/models/IbrahimSalah/Arabic-F5-TTS-v2 , https://huggingface.co/api/models/audarai/Audar-TTS-V1-Flash
 
-## 2026-12-20, Habibi benchmark data: Apache-2.0 except SAU
+## 2026-12-20, Habibi benchmark dataset: Apache-2.0 except SAU (dataset, not weights)
 
 - Checked: dataset card and file tree of `SWivid/Habibi`, plus the datasets-server `splits` endpoint.
 - Said: 7 configs (MSA, EGY, SAU, UAE, ALG, IRQ, MAR), split `test`, 2.78 GB total; card: "Most subsets are licensed under Apache 2.0, except for SAU sourced from the CC-BY-NC-SA-4.0 SADA".
-- Changes: test set keeps 84 lines with a per-line licence field; SAU rows are NC-SA.
+- Changes: test set keeps 84 lines with a per-line licence field; SAU rows are NC-SA. This is the **dataset** licence; the Habibi **weights** declare cc-by-nc-sa-4.0 for every checkpoint, so the two must never be conflated.
 - Source: https://huggingface.co/datasets/SWivid/Habibi
 
 ## 2026-12-20, Habibi's ALG subset contains Levantine material

@@ -27,7 +27,7 @@ md(
 
 **What this notebook does, in plain words**
 
-1. Loads the open **Habibi-EGY** checkpoint (Apache-2.0, F5-TTS architecture) and generates a few Egyptian sentences with it, untouched. That is the *baseline*.
+1. Loads the **Habibi-EGY** checkpoint (F5-TTS architecture; its weights artefact declares **CC-BY-NC-SA-4.0**, so this notebook is research work and nothing it produces may be sold) and generates a few Egyptian sentences with it, untouched. That is the *baseline*.
 2. Downloads a subset of **NileTTS** (38.1 h of Egyptian Cairene speech, Apache-2.0) and fine-tunes the checkpoint on it for a bounded number of updates.
 3. Generates the **same sentences** with the fine-tuned checkpoint, so the two sets of audio can be compared directly.
 4. Scores both sets with an ASR model (CER) and packages everything into one zip.
@@ -81,7 +81,7 @@ def say(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)'''
 )
 
-md("## 4. Download the Habibi-EGY checkpoint (Apache-2.0)")
+md("## 4. Download the Habibi-EGY checkpoint (weights: CC-BY-NC-SA-4.0, non-commercial)")
 code(
     '''from huggingface_hub import hf_hub_download
 
@@ -142,7 +142,7 @@ code(
 say("dataset files: " + str(sorted(os.listdir(DATA_DIR))))'''
 )
 
-md("## 7. The four Egyptian test lines and a held-out reference voice\nSame four lines before and after training, so the comparison is like for like. The lines are Egyptian sentences from the open Habibi benchmark (SWivid/Habibi, Apache-2.0). The reference voice is an Egyptian speaker from that same benchmark who is **not** in the NileTTS fine-tuning data, so neither the base model nor the fine-tune has heard that voice.")
+md("## 7. The four Egyptian test lines and a held-out reference voice\nSame four lines before and after training, so the comparison is like for like. The lines are Egyptian sentences from the open Habibi benchmark dataset (SWivid/Habibi, Apache-2.0 for the Egyptian subset; the Habibi model weights themselves are CC-BY-NC-SA-4.0). The reference voice is an Egyptian speaker from that same benchmark who is **not** in the NileTTS fine-tuning data, so neither the base model nor the fine-tune has heard that voice.")
 code(
     '''import urllib.request
 

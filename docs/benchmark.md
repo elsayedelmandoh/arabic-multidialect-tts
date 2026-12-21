@@ -4,7 +4,7 @@
 
 One fixed test set, every engine, identical lines and identical reference voice. Per dialect, not pooled: an overall average hides exactly the differences this benchmark exists to show (the Arabic TTS Arena team documented that failure in their own leaderboard in August 2026, https://huggingface.co/blog/Navid-AI/arena-integrity).
 
-**Test set.** `data/testset.jsonl`, 84 lines: 12 per variety for MSA, EGY, SAU, UAE, ALG, IRQ, MAR. Text comes from the open Habibi benchmark (`SWivid/Habibi`, Apache-2.0; the SAU subset is CC-BY-NC-SA-4.0 because it derives from SADA). Lines were filtered for TTS suitability: Arabic script only, no digits or Latin, 5-20 words, no ASR stutter, de-duplicated. Every record carries its source row and licence, so the data can be audited line by line.
+**Test set.** `data/testset.jsonl`, 84 lines: 12 per variety for MSA, EGY, SAU, UAE, ALG, IRQ, MAR. Text comes from the open Habibi benchmark **dataset** (`SWivid/Habibi`: Apache-2.0 except the SAU subset, which is CC-BY-NC-SA-4.0 because it derives from SADA). That dataset licence is separate from the Habibi **model weights**, which declare CC-BY-NC-SA-4.0 for every checkpoint. Lines were filtered for TTS suitability: Arabic script only, no digits or Latin, 5-20 words, no ASR stutter, de-duplicated. Every record carries its source row and licence, so the data can be audited line by line.
 
 **Why not 21 dialects.** No open corpus today provides redistributable, dialect-authentic text for all 21 Arabic varieties. Habibi's open benchmark covers 7; the 17-dialect VoxCPM2 manifest is gated and CC-BY-NC-SA; MADAR's 25-city corpus needs a research agreement. Inventing dialect text would invalidate the benchmark, so the set covers what can be cited and the gap is stated rather than filled with guesses. Expanding it is a data-licensing task, not a coding task.
 
@@ -14,7 +14,7 @@ One fixed test set, every engine, identical lines and identical reference voice.
 - Short fragments are allowed: TTS is often asked to read a phrase, not a paragraph.
 - Filtering removed ASR stutters, filler markers, cut-off words, dangling connectors and near-duplicates (token Jaccard above 0.7 within a variety).
 
-**Reference voice.** One Egyptian speaker from the Habibi benchmark, held out from training, Apache-2.0. Same clip for every engine so differences come from the model.
+**Reference voice.** One Egyptian speaker from the Habibi benchmark dataset (Apache-2.0 for the Egyptian subset), held out from training. Same clip for every engine so differences come from the model.
 
 ## Objective metrics
 
