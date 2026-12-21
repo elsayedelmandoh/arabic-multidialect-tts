@@ -15,7 +15,7 @@ Rule: when the licence field and the card prose disagree, the field wins and the
 | `Rabe3/kemetone` | `kemetone.pth` (81.8M) | Egyptian Cairene | `apache-2.0` | **Yes** (voice modelled on a real person: voice rights separate) | CPU ok |
 | `oddadmix/Nabra-82M-v0.1` | `kokoro_arabic.pth` | MSA | `apache-2.0` | Yes | CPU ok |
 | `NAMAA-Space/NAMAA-Saudi-TTS` | Chatterbox-based | Saudi | `mit` | Yes | yes |
-| `NAMAA-Space/NAMAA-Saudi-TTS-V2` | — | Saudi | `cc-by-nc-sa-4.0` | No | yes |
+| `NAMAA-Space/NAMAA-Saudi-TTS-V2` |, | Saudi | `cc-by-nc-sa-4.0` | No | yes |
 | `tokenaii/Replica-Harf-EG` | OmniVoice-based | Egyptian | `other` → `tokenai-custom-non-commercial` | **No** | yes |
 | `tokenaii/Replica-Harf-SA` | OmniVoice-based | Saudi | same custom non-commercial | **No** | yes |
 | `tokenaii/Replica-Harf-SY` | OmniVoice-based | Syrian | same custom non-commercial | **No** | yes |
@@ -25,7 +25,7 @@ Rule: when the licence field and the card prose disagree, the field wins and the
 | `ehabnegm/lahgtna-omnivoice-egyptian` | OmniVoice fine-tune | Egyptian | `apache-2.0` | Yes | yes |
 | `AliAbdallah/egyptian-arabic-tts-chatterbox` | Chatterbox fine-tune | Egyptian | `apache-2.0` | Yes | yes |
 | `oddadmix/tiny-voca-neural-egyptian-code-switching` | 18M, ONNX-ready | Egyptian + code-switching | `apache-2.0` | Yes | **CPU** |
-| `gijl/level-tts-ar` | — | Arabic (unspecified) | **none declared** | No | yes |
+| `gijl/level-tts-ar` |, | Arabic (unspecified) | **none declared** | No | yes |
 
 ## B. Multilingual models that list Arabic
 
@@ -65,10 +65,10 @@ Edge TTS is the baseline we should have measured first: free, instant, no hostin
 ## E. Could not verify
 
 - **Habibi per-dialect licences.** The parent's correction says the EGY checkpoint is Apache-2.0 per the model card. The card does say that in prose. The weights artefact still declares `cc-by-nc-sa-4.0`, and there is no per-checkpoint LICENSE file anywhere in the repo, so the Apache claim is not attached to anything a client could point at. Until the authors publish a licence file on the checkpoint or confirm in writing, the safe verdict is non-commercial. This is a question for the authors, not something a table can settle.
-- **`gijl/level-tts-ar`** — no licence field, so it cannot be assessed at all.
-- **`k2-fsa/OmniVoice`** — no licence field on the base model, which makes every fine-tune built on it questionable regardless of the fine-tune's own label.
-- **`tokenaii/Replica-Harf-*`** — the custom licence has no link and no text on the repo; the name says non-commercial and that is all there is to go on.
-- **Edge TTS commercial terms** — the service terms were not read in full; the statement above is the conservative reading.
+- **`gijl/level-tts-ar`**, no licence field, so it cannot be assessed at all.
+- **`k2-fsa/OmniVoice`**, no licence field on the base model, which makes every fine-tune built on it questionable regardless of the fine-tune's own label.
+- **`tokenaii/Replica-Harf-*`**, the custom licence has no link and no text on the repo; the name says non-commercial and that is all there is to go on.
+- **Edge TTS commercial terms**, the service terms were not read in full; the statement above is the conservative reading.
 
 ## F. Measurement status
 

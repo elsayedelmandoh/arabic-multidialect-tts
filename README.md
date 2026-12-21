@@ -1,21 +1,20 @@
 # Arabic Multi-Dialect TTS
 
-An open, honest evaluation of Arabic text-to-speech: which models exist, which dialects they actually speak, what their licences allow, how they score on the same fixed test set, and what happens when you fine-tune one of them on Egyptian Cairene speech.
+An open, honest evaluation of Arabic text-to-speech: which models exist, which dialects they actually speak, what their licences allow, how they score on the same fixed test set, and what happened when one of them was fine-tuned on Egyptian Cairene speech.
 
-Most Arabic TTS comparisons either hide the licence (so the winner cannot be shipped) or average across dialects (so the dialect you care about disappears). This repository does neither.
+Most Arabic TTS comparisons hide the licence, so the winner cannot be shipped, or pool the dialects, so the one you care about disappears. This repository does neither.
 
 ## Table of contents
 
 - [Overview](#overview)
+- [Model landscape](#model-landscape)
+- [Picks per dialect](#picks-per-dialect)
+- [Licensing traps](#licensing-traps)
+- [Results so far](#results-so-far)
 - [What is in the repository](#what-is-in-the-repository)
-- [Model survey](#model-survey)
-- [Benchmark](#benchmark)
-- [Egyptian Cairene fine-tune](#egyptian-cairene-fine-tune)
-- [Voice cloning](#voice-cloning)
-- [Licence review](#licence-review)
-- [Findings log](#findings-log)
+- [Run it on Colab](#run-it-on-colab)
 - [Repository structure](#repository-structure)
-- [Quick start](#quick-start)
+- [Scope and what is not verified](#scope-and-what-is-not-verified)
 - [Licence](#licence)
 - [Author](#author)
 
@@ -23,93 +22,85 @@ Most Arabic TTS comparisons either hide the licence (so the winner cannot be shi
 
 Three questions, answered with sources instead of claims:
 
-1. **Which open Arabic TTS models exist today, and what dialect does each really cover?** Survey of 13 models with licences, weights, training data and citations: [docs/survey.md](docs/survey.md).
-2. **How do they compare on the same lines?** A fixed test set (84 lines across MSA, Egyptian, Saudi, Emirati, Algerian, Iraqi and Moroccan), the same reference voice for every engine, per-dialect CER/WER/RTF and a human listening protocol: [docs/benchmark.md](docs/benchmark.md).
-3. **Can a fine-tune actually improve Egyptian Arabic?** A documented fine-tune of the Habibi-EGY checkpoint (CC-BY-NC-SA-4.0) on the Apache-2.0 NileTTS corpus, with the licence consequence stated: [docs/finetune.md](docs/finetune.md).
+1. **Which models can speak Arabic, and what dialect does each really cover?** A systematic sweep of 30+ artefacts, licences read from the weights repository itself: [docs/model-sweep.md](docs/model-sweep.md).
+2. **How do they compare on the same lines?** A fixed test set of 84 lines across MSA, Egyptian, Saudi, Emirati, Algerian, Iraqi and Moroccan, one reference voice, per-dialect CER/WER/RTF: [docs/benchmark.md](docs/benchmark.md).
+3. **Can a fine-tune improve Egyptian Arabic?** One was run, documented and scored. It made things worse, and that result is below rather than buried: [docs/finetune.md](docs/finetune.md).
 
-The honest headline: **no open model covers all 21 Arabic varieties.** Habibi exposes 12 dialect IDs, the VoxCPM2 Arabic adapters cover 17 dialects under a non-commercial licence, and everything else treats Arabic as one language. That gap is the reason this project exists.
+The honest headline: **no open model covers all 21 Arabic varieties**, and the models with the best dialect coverage are the ones whose licences forbid client work.
+
+## Model landscape
+
+Licence read from the weights repository's own field, not from card prose. Full table, per checkpoint, with the "could not verify" column: [docs/model-sweep.md](docs/model-sweep.md).
+
+| Model | Checkpoint | Dialects claimed | Weights licence | Commercial | Runs on |
+|---|---|---|---|---|---|
+| KemeTone (`Rabe3/kemetone`) | `kemetone.pth`, 81.8M | Egyptian Cairene | Apache-2.0 | Yes (voice rights separate) | CPU or GPU |
+| Habibi-TTS (`SWivid/Habibi-TTS`) | `Specialized/EGY`, `ALG`, `IRQ`, `MAR`, `MSA`, `SAU`, `UAE`, `Unified` | 12 dialect IDs | CC-BY-NC-SA-4.0 | No | GPU |
+| `oddadmix/chatterbox-egyptian-v0` | Chatterbox fine-tune | Egyptian | MIT | Yes | GPU |
+| `oddadmix/lahgtna-chatterbox-v1` | Chatterbox fine-tune | EG, SA, MA, IQ | MIT | Yes | GPU |
+| `AliAbdallah/egyptian-arabic-tts-chatterbox` | Chatterbox fine-tune | Egyptian | Apache-2.0 | Yes | GPU |
+| `ehabnegm/lahgtna-omnivoice-egyptian` | OmniVoice fine-tune | Egyptian | Apache-2.0 | Yes | GPU |
+| `oddadmix/tiny-voca-neural-egyptian-code-switching` | 18M | Egyptian, code-switching | Apache-2.0 | Yes | CPU |
+| `oddadmix/Nabra-82M-v0.1` | `kokoro_arabic.pth` | MSA | Apache-2.0 | Yes | CPU or GPU |
+| `NAMAA-Space/NAMAA-Saudi-TTS` | Chatterbox-based | Saudi | MIT | Yes | GPU |
+| `NAMAA-Space/NAMAA-Saudi-TTS-V2` |, | Saudi | CC-BY-NC-SA-4.0 | No | GPU |
+| `tokenaii/Replica-Harf-EG`, `-SA`, `-SY` | OmniVoice-based | Egyptian, Saudi, Syrian | Custom, non-commercial | No | GPU |
+| `oddadmix/lahgtna-omnivoice-v2` | OmniVoice fine-tune | 13 dialects | None declared | No | GPU |
+| `gijl/level-tts-ar` |, | Arabic, unspecified | None declared | No | GPU |
+| SILMA (`silma-ai/silma-tts`) | 150M | MSA + English | Apache-2.0 | Yes | GPU |
+| VoxCPM2 (`openbmb/VoxCPM2`) | 2B | Arabic, 30 languages | Apache-2.0 | Yes | GPU |
+| MOSS-TTS v1.5 (`OpenMOSS-Team/MOSS-TTS-v1.5`) | 8B family | Arabic, 31 languages | Apache-2.0 | Yes | GPU |
+| Chatterbox Multilingual V3 (`ResembleAI/chatterbox`) | 0.5B | Arabic, 21 languages | MIT | Yes | GPU |
+| XTTS-v2 (`coqui/XTTS-v2`) | 0.5B | Arabic (MSA in practice) | CPML 1.0.0 | No (outputs included) | GPU |
+| MMS-TTS Arabic (`facebook/mms-tts-ara`) | VITS | MSA, one speaker | CC-BY-NC-4.0 | No | CPU or GPU |
+| Microsoft Edge read-aloud (`edge-tts`) | no weights | ar-EG, ar-SA, ar-SY, ar-JO, ar-AE | Service terms, not a model licence | No | none |
+
+## Picks per dialect
+
+- **Egyptian:** KemeTone, Apache-2.0, no training needed. Its single voice is modelled on a real person, so the weights are usable and the voice needs its own permission.
+- **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
+- **Saudi:** `NAMAA-Space/NAMAA-Saudi-TTS` v1 (MIT). Version 2 is non-commercial.
+- **MSA:** SILMA v1 or VoxCPM2, both Apache-2.0.
+- **Levantine: nothing shippable exists.** The Syrian model with real quality, `tokenaii/Replica-Harf-SY`, is explicitly non-commercial. That is a gap, not an oversight.
+- **Iraqi, Moroccan, Algerian:** nothing shippable. Habibi covers them, but every Habibi checkpoint is non-commercial at the artefact level.
+
+## Licensing traps
+
+The most useful part of the sweep, because each of these looks usable until the licence is read:
+
+- **`tokenaii/Replica-Harf` is non-commercial despite 481,000 downloads** on the Egyptian checkpoint alone. Its `license_name` is literally `tokenai-custom-non-commercial`.
+- **Habibi's card prose says Apache-2.0** for the specialised checkpoints, while the weights repository declares `cc-by-nc-sa-4.0` and carries **no per-checkpoint LICENSE file**. A README sentence is not a licence grant, so the safe reading is non-commercial until the authors confirm in writing.
+- **`oddadmix/lahgtna-omnivoice-v2` and `gijl/level-tts-ar` declare no licence at all**, which means all rights reserved, not "free".
+- **NAMAA Saudi TTS v1 is MIT, v2 is CC-BY-NC-SA.** Same family, opposite verdicts.
+- **An unlicensed base taints every fine-tune built on it.** `k2-fsa/OmniVoice` has no licence field, so the OmniVoice fine-tunes above cannot be assumed usable on the strength of their own label alone.
+- **A permissive field on non-commercial data is not permission.** The VoxCPM2 Arabic adapters declare Apache-2.0 while their training set is CC-BY-NC-SA and their own serving wrapper says non-commercial.
+
+## Results so far
+
+The Egyptian fine-tune ran on four Egyptian lines with a held-out reference voice, scored by the same ASR used across the benchmark. It made the model worse:
+
+| Model | CER on 4 Egyptian lines |
+|---|---|
+| Habibi-EGY, base | **5.6%** |
+| Habibi-EGY, fine-tuned on NileTTS | **8.8%** |
+
+![CER before and after the Egyptian fine-tune](docs/results/cer_finetune_vs_base.png)
+
+Two speakers in NileTTS, a small update budget on a free T4, and a model that already handled Egyptian are the likely reasons. The number is reported as it came out, and the commercial path moved to models that are both Egyptian and permissively licensed rather than to more Habibi training.
+
+The rest of the benchmark is not measured yet. Everything needed to measure it is in the repository; the numbers need a GPU.
 
 ## What is in the repository
 
 | Part | What it does | Status |
 |---|---|---|
-| Model survey | 13 models, licences, dialect coverage, training data, citations | complete, [docs/survey.md](docs/survey.md) |
+| Model sweep | 30+ Arabic-capable TTS artefacts, licence at the artefact level | complete, [docs/model-sweep.md](docs/model-sweep.md) |
+| Model survey | deeper notes on 16 models: data, coverage, sources | complete, [docs/survey.md](docs/survey.md) |
 | Licence review | what can be shipped to a paying client and what cannot | complete, [docs/licence-review.md](docs/licence-review.md) |
+| Benchmark harness | fixed test set, per-engine runners, CER/WER/RTF, per-dialect table | code complete, runs pending |
+| Egyptian fine-tune | Habibi-EGY on NileTTS, scored | run, did not help |
+| Voice cloning | one reference voice, several engines, speaker similarity | code complete, run pending |
 | Findings log | every verified fact with date, check and source | running, [docs/findings.md](docs/findings.md) |
-| Model sweep | every Arabic-capable TTS artefact, licence field, dialect claim, commercial verdict | 21 Dec, [docs/model-sweep.md](docs/model-sweep.md) |
-| Benchmark harness | fixed test set, per-engine runners, CER/WER/RTF, per-dialect table | code complete, runs in progress |
-| Egyptian fine-tune | Habibi-EGY + NileTTS, Colab notebook, samples | notebook ready, first run in progress |
-| Voice cloning check | one reference voice, several engines, speaker similarity | code complete, run in progress |
-
-Status labels are updated when results land. Nothing in the tables below is a claim until the run behind it is committed.
-
-## Model survey
-
-The survey covers Habibi-TTS, SILMA TTS v1, Chatterbox Multilingual V3, VoxCPM2 and its Arabic dialect adapters, KaniTTS Arabic, MOSS-TTS v1.5, Audar-TTS-V1-Flash, XTTS-v2, MMS-TTS-ara, Fish Speech S1-mini, Arabic-F5-TTS-v2 and Lahgtna.
-
-Each entry records: parameter count, real dialect coverage, weights licence, whether commercial use is allowed, training data as stated by the publisher, and a link to the source. Where a publisher does not disclose the training data, the survey says so.
-
-Key finding, verified per artefact: the commercially usable open models are SILMA v1 (Apache-2.0), Chatterbox V3 (MIT), VoxCPM2 base (Apache-2.0) and MOSS-TTS v1.5 (Apache-2.0), plus Audar under its custom licence. Every Habibi checkpoint declares **CC-BY-NC-SA-4.0** at the artefact level even though its README claims Apache-2.0 for five of them, and KaniTTS Arabic declares `other` while its card says Apache 2.0. Both are treated as non-commercial until the publishers confirm in writing.
-
-## Benchmark
-
-- **Test set:** 84 lines, 12 per variety, from the open Habibi benchmark (Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0). Every line carries its source row and licence in `data/testset.jsonl`.
-- **Metrics:** CER and WER from a single ASR pass, RTF from wall clock, failures counted, everything reported per dialect.
-- **No pooled score.** The Arabic TTS Arena team showed in August 2026 that an overall Elo across dialects hid the differences that matter.
-
-Results table lands in `results/results.md` after the first full run.
-
-## Egyptian Cairene fine-tune
-
-- **Base:** Habibi-EGY, CC-BY-NC-SA-4.0 at the artefact level (F5-TTS architecture).
-- **Data:** NileTTS, 38.1 h Egyptian Cairene, Apache-2.0.
-- **Recipe:** the Habibi authors' finetune path, learning rate 7.5e-5, bounded Colab runs with checkpoints, documented in [docs/finetune.md](docs/finetune.md).
-- **Output licence:** CC-BY-NC-SA-4.0, inherited from the base. Non-commercial and share-alike: research and portfolio work, not a client-shippable model.
-
-Samples land in `docs/results/` after the first run, with the CER of base versus fine-tuned on the same four lines.
-
-## Commercial path
-
-KemeTone (`Rabe3/kemetone`, Apache-2.0) is the only Egyptian Cairene base that can be sold, but its single voice is modelled on a real person. The sellable version is KemeTone fine-tuned on NileTTS speakers, whose audio is Apache-2.0. What that build needs, in order, with the two risky steps named: [docs/kemetone-plan.md](docs/kemetone-plan.md).
-
-## Voice cloning
-
-One reference voice, several engines, four Egyptian lines, speaker-embedding similarity plus a listening check: [docs/voice-cloning.md](docs/voice-cloning.md). The reference is a licensed corpus speaker by default; a personal recording can be swapped in with one argument.
-
-## Licence review
-
-[docs/licence-review.md](docs/licence-review.md) answers the question a client actually asks: can this be shipped? Short version: XTTS-v2, MMS-TTS, Fish Speech S1-mini, Arabic-F5-TTS-v2 and the VoxCPM2 Arabic adapters cannot be used for paid work; Habibi's Egyptian, Algerian, Iraqi, Moroccan and MSA checkpoints, SILMA v1, Chatterbox V3, VoxCPM2 base, KaniTTS and MOSS-TTS can.
-
-## Findings log
-
-Every verified fact lands in [docs/findings.md](docs/findings.md) as it is found: licences, dataset availability, model quirks, failed downloads. Newest first, with the source link.
-
-## Repository structure
-
-```
-├── data/
-│   └── testset.jsonl          # 84 fixed lines with source row and licence
-├── docs/
-│   ├── survey.md              # model survey, citations
-│   ├── licence-review.md      # commercial-use review
-│   ├── benchmark.md           # protocol and metrics
-│   ├── finetune.md            # Egyptian fine-tune recipe
-│   ├── voice-cloning.md       # cloning protocol and consent rules
-│   └── results/               # audio samples and charts
-├── notebooks/
-│   ├── 01_egyptian_finetune_colab.ipynb
-│   ├── 02_benchmark_colab.ipynb
-│   └── 03_voice_cloning_colab.ipynb
-├── scripts/
-│   └── build_testset.py       # rebuilds data/testset.jsonl from the source dataset
-└── src/ttsbench/
-    ├── engines.py             # one adapter per model, licence declared
-    ├── run.py                 # run one engine over the test set
-    ├── report.py              # CER/WER scoring and the results table
-    ├── cloning.py             # voice-cloning comparison
-    ├── metrics.py             # Arabic normalisation, CER/WER
-    └── testset.py             # test-set loader
-```
 
 ## Run it on Colab
 
@@ -119,31 +110,48 @@ Every verified fact lands in [docs/findings.md](docs/findings.md) as it is found
 | [02 Benchmark](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/02_benchmark_colab.ipynb) | runs every engine over the fixed test set and builds the per-dialect table |
 | [03 Voice cloning](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/03_voice_cloning_colab.ipynb) | clones one reference voice across engines and scores speaker similarity |
 | [04 KemeTone eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/04_kemetone_eval_colab.ipynb) | the untouched Apache-2.0 Egyptian model on our Egyptian lines |
-| [05 KemeTone fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/05_kemetone_finetune_colab.ipynb) | Kokoro/StyleTTS2 route: checkpoint conversion, G2P and vocab swaps with assertions, 50-clip dry run, then the full run |
+| [05 KemeTone fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/05_kemetone_finetune_colab.ipynb) | Kokoro/StyleTTS2 route with checkpoint, vocab and G2P assertions, then a bounded run |
 | [06 Habibi 12-line eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/06_habibi_12lines_colab.ipynb) | scores the Habibi fine-tune on the 12 Egyptian lines of the fixed test set |
-| [07 Commercial sample run](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/07_commercial_sample_run_colab.ipynb) | KemeTone vs a permissive model cloning a NileTTS speaker, with the licence chain printed |
+| [07 Commercial sample run](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/07_commercial_sample_run_colab.ipynb) | KemeTone against a permissive model cloning a NileTTS speaker, with licence chains printed |
 
 Pick a T4 GPU runtime, then `Runtime > Run all`.
 
-## Quick start
+## Repository structure
 
-```bash
-pip install -e .
-python scripts/build_testset.py --per-variety 12 --out data/testset.jsonl
-python -m ttsbench.run --engine habibi_egy --testset data/testset.jsonl \
-  --out runs/habibi_egy --ref-audio refs/ref_egy.wav --ref-text refs/ref_egy.txt
-python -m ttsbench.report --runs runs --out results
+```
+├── data/
+│   └── testset.jsonl          # 84 fixed lines with source row and licence
+├── docs/
+│   ├── model-sweep.md         # every Arabic-capable artefact, licence, verdict
+│   ├── survey.md              # deeper model notes with sources
+│   ├── licence-review.md      # commercial-use review
+│   ├── benchmark.md           # protocol and metrics
+│   ├── finetune.md            # Egyptian fine-tune recipe and result
+│   ├── kemetone-plan.md       # commercial path on KemeTone
+│   ├── diacritisation.md      # diacritiser options and limits
+│   ├── voice-cloning.md       # cloning protocol and consent rules
+│   ├── findings.md            # running log of verified facts
+│   └── results/               # audio samples and charts
+├── notebooks/                 # 01-07, Colab-ready
+├── scripts/                   # test-set builder, charts, listening sheet, ingest
+├── src/ttsbench/              # engines, runners, metrics, reporting
+└── tests/                     # unit and end-to-end smoke tests
 ```
 
-The engines need a GPU; the notebooks are set up for a free Colab T4.
+## Scope and what is not verified
+
+- 30+ artefacts checked directly at the Hugging Face API; licence read from the weights repository's field, with `license_name` where the field is `other`.
+- **Not verified:** Habibi's per-checkpoint licence (no artefact states it), the full text of the tokenaii custom licence (no link on the repo), Microsoft Edge TTS commercial terms (not read in full), and every number in this repository except the four Habibi lines above.
+- The test set covers 7 varieties, not 21. Redistributable dialect-authentic text exists for those seven; the rest would need gated or restricted corpora, and inventing dialect text would invalidate the benchmark.
+- No model in this repository is described as trained from scratch. The Egyptian work is a documented fine-tune of an existing checkpoint on licensed data.
 
 ## Licence
 
-Code: MIT. Test-set text: Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0 (they derive from SADA); the licence is recorded per line. Fine-tuned weights: CC-BY-NC-SA-4.0, inherited from the Habibi-EGY base.
+Code: MIT. Test-set text: Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0 (they derive from SADA); the licence is recorded per line. Fine-tuned weights: CC-BY-NC-SA-4.0, inherited from the Habibi-EGY checkpoint.
 
 ## Author
 
-**Elsayed Elmandoh** — NLP/LLM Engineer
+**Elsayed Elmandoh**, NLP/LLM Engineer
 
 - Website: https://elsayedelmandoh.github.io/
 - GitHub: https://github.com/elsayedelmandoh

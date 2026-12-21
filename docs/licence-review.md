@@ -38,7 +38,7 @@ The Egyptian fine-tune starts from `SWivid/Habibi-TTS` `Specialized/EGY`, whose 
 Two routes to a commercially shippable Egyptian voice, both honest:
 
 1. **Ask the Habibi authors** to confirm in writing that `Specialized/EGY` is Apache-2.0 as their README states, and to attach a licence file to the checkpoint. If they do, the chain becomes clean.
-2. **Fine-tune a base whose artefact licence is permissive** — SILMA v1 (Apache-2.0), VoxCPM2 base (Apache-2.0), MOSS-TTS v1.5 (Apache-2.0), Chatterbox (MIT) — on Apache-2.0/CC0 Egyptian data (NileTTS, Common Voice). None of these ships an Egyptian checkpoint, so the fine-tune would be doing more work (MSA to Egyptian adaptation), but the licence chain would be clean from end to end.
+2. **Fine-tune a base whose artefact licence is permissive**, SILMA v1 (Apache-2.0), VoxCPM2 base (Apache-2.0), MOSS-TTS v1.5 (Apache-2.0), Chatterbox (MIT), on Apache-2.0/CC0 Egyptian data (NileTTS, Common Voice). None of these ships an Egyptian checkpoint, so the fine-tune would be doing more work (MSA to Egyptian adaptation), but the licence chain would be clean from end to end.
 
 ---
 

@@ -62,7 +62,7 @@ Parameter counts, dialect coverage and training data are unchanged from the prev
 | MASC | 1M+ samples | many | CC-BY-4.0 | Usable; MSA read speech |
 | Dahab (Cairene, female) | 134.7h | 1 | none declared | Cannot ship |
 | Lahgtna v2 | 3,000h, 13 dialects | many | none declared | Cannot ship |
-| SADA (Saudi) | — | — | CC-BY-NC-SA-4.0 | Non-commercial; the reason Habibi's SAU model is NC |
+| SADA (Saudi) |, |, | CC-BY-NC-SA-4.0 | Non-commercial; the reason Habibi's SAU model is NC |
 | Rabe3 Egyptian corpus | ~334h | mixed | mixed, masri rows CC-BY-NC-4.0 | Non-commercial |
 
 NileTTS limitation: two speakers. A fine-tune on it adapts pronunciation and prosody but also pulls the model toward those two voices.
