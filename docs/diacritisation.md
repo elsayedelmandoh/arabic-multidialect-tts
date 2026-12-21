@@ -28,3 +28,31 @@ The second limitation is the one that matters more for planning: **the model wei
 4. Evaluate against a run on raw text with the same settings; keep whichever scores better, and say which was used.
 
 Step 4 is the only defensible comparison, and it costs one extra Colab run.
+
+## What a diacritising front end looks like inside a shipping engine
+
+One engine in the pack does not leave diacritisation to the caller. `oddadmix/tiny-voca-neural-levantine-code-switching` documents its front end: Levantine runs are vowelled by CATT (`abjadai/catt`, Apache-2.0, ONNX), then Arabic pronunciation rules with a Levantine layer on top, and its input section accepts Arabic "with or without vowel marks". It never sees undiacritised text, and it scored **0.0657** mean CER over the six Levantine business beats, against the Emirati piper's **0.2705** on the same six beats with the same harness, a build whose tashkeel hook is empty.
+
+## The controlled test: same voice, same lines, only the vowelling changed
+
+So the Emirati build was run again over the same six beats with the text vowelled first by `catt-tashkeel` 1.0.2 (Apache-2.0, ONNX Runtime, offline, no key, about 86 MB of models in the run environment). Same voice, same model, same harness, same ASR.
+
+| Line | As written | Vowelled first | Better? |
+|---|---|---|---|
+| EMI-B01 | .5122 | .2439 | yes, halved |
+| EMI-B02 | .2553 | .1277 | yes |
+| EMI-B03 | .2727 | .4091 | **no** |
+| EMI-B04 | .2222 | .1111 | yes |
+| EMI-B05 | .0938 | .0312 | yes |
+| EMI-B06 | .2667 | .0667 | yes |
+| **Mean** | **.2705** | **.1649** | a 39% cut |
+
+Five of six lines improved and the mean fell by 39%, so vowelling helps piper a great deal on this set.
+
+**The flaw is in the tool, not in the idea.** `catt-tashkeel` is trained on MSA and classical Arabic (Tashkeela plus pseudo-labelled samples, per the CATT paper), so vowelling Gulf text with it is a cross-dialect step. It imposes MSA case endings, and its own output shows them: عَرْضٌ خَاصٌّ for عرض خاص, بِوَاحِدٍ for بواحد, مَشْكُورٌ for مشكور. A dialect speaker does not pronounce those endings, so part of the gain is being given back, and line 3 is where it shows: it is the longest sentence and the one where an inserted ending changes the reading most.
+
+What the number therefore means: .1649 is a floor for this approach on Gulf text, not what a dialect-appropriate voweller would reach. **A Gulf-specific voweller is the obvious next step**, and the same before-and-after belongs on every other dialect set so the effect is measured where the voweller matches the dialect.
+
+## What this says about the plan above
+
+Step 4, synthesise the same lines twice and compare, is no longer a proposal: it produced the only controlled diacritisation number in this project. Keep it for every dialect. And the result sharpens the tool question, because the voweller has to match the dialect or the case endings it inserts are paid for in the score. The record is in `findings.md`.

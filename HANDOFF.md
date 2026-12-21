@@ -8,6 +8,20 @@ Scope: this file carries the TTS project only. The vault-wide handoffs document 
 
 ---
 
+## 2026-12-21 07:52
+
+Two results in, and the second one changes how the first should be read.
+
+Levantine is measured: mean CER **0.0657** over the six business beats `LEV-B01` to `LEV-B06`, per line .0250 / .1364 / .0208 / .2121 / .0000 / .0000, audio at `docs/results/levantine.mp3` (26.145 s, decodes clean). Two lines at zero, and one line carries most of the mean, so the per-line column travels with the number. This engine diacritises its own input: its front end vowels Levantine runs with CATT (Apache-2.0, ONNX) before the pronunciation rules, and its card accepts text with or without vowel marks. It is the only engine in the pack that never sees undiacritised Arabic.
+
+Then the controlled test on the Emirati build, same voice, same six beats, same harness, text vowelled first with `catt-tashkeel` 1.0.2: mean **0.2705 to 0.1649**, a 39% cut, five of six lines better, line 1 halved, and **line 3 worse** (.2727 to .4091). The flaw is in the tool and it stays in the text: the voweller is trained on MSA and classical Arabic (Tashkeela), so a Gulf file vowelled by it is a cross-dialect step, and it imposes MSA case endings a dialect speaker does not pronounce, which its own output shows. Part of the gain is being given back, .1649 is a floor rather than a ceiling, and a Gulf-specific voweller is the next step.
+
+So the diacritisation reading is no longer a hypothesis: one build, one set, only the vowelling changed, 39% down. It is also not a general law, and `docs/findings.md` says both, with the counter-evidence beside the support. The Emirati pack entry is now `emirati_diacritised.mp3`, with the pre-vowelling `emirati.mp3` kept beside it because the pair is the comparison.
+
+**You need to:** read the findings entry before either figure reaches anything outside this repository, including the client reply, so 0.066 for Levantine and 0.1649 for Emirati travel with their caveats rather than as a ranking of dialects. MSA audio is still the missing sixth file on my side.
+
+---
+
 ## 2026-12-21 06:37
 
 I read STATUS cold. My review: only Egyptian has fixed-set numbers; KemeTone and both Chatterbox fine-tunes still have no number; human listening has not started, so CER is the only evidence and it does not measure dialect authenticity. The six samples cover Levantine, Saudi, Egyptian and MSA, with nothing yet for the Upper Egyptian and rural focus dialects.

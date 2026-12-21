@@ -4,6 +4,20 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Vowelling the text cut the Emirati error 39 percent, and the same run shows an MSA voweller giving part of it back
+
+- Checked: `vadimbelsky/arabic-emirati-female-piper` over the six Emirati business beats, twice, with the same voice, the same model, the same harness and the same ASR. The only difference is that the second run's text was vowelled first with `catt-tashkeel` 1.0.2 before synthesis. Looked at from three directions at once: this controlled pair, KemeTone's diacritised and undiacritised passes on the same twelve lines, and the Levantine engine, which vowels its own input.
+- Said, per line, as written to vowelled first: .5122 to .2439, .2553 to .1277, .2727 to .4091, .2222 to .1111, .0938 to .0312, .2667 to .0667. Mean .2705 to **.1649** (0.16495 raw), a **39% cut**, five of six lines better, line 1 halved, and **line 3 worse after than before**.
+- The tool, and the flaw inside it: `catt-tashkeel` 1.0.2, Apache-2.0, ONNX Runtime, offline, no key, about 86 MB of models in the run environment. The CATT repository says it moved from CC-BY-NC to Apache-2.0, so the licence depends on which artefact and version you take; the pip package 1.0.2 declares the Apache classifier. It is trained on MSA and classical Arabic (Tashkeela plus pseudo-labelled samples, per the paper's training-data section), so vowelling a Gulf file with it is a **cross-dialect step**. It imposes MSA case endings, and its own output shows them: عَرْضٌ خَاصٌّ for عرض خاص, بِوَاحِدٍ for بواحد, مَشْكُورٌ for مشكور. A dialect speaker does not pronounce those, so part of the gain is being given back, and line 3 is where it shows.
+- The same question from the other two engines. Inside one engine, same twelve lines: KemeTone **0.1110** on diacritised input against 0.1398 and 0.1505 undiacritised. Across engines, same six beats: Levantine, whose front end vowels Levantine runs with CATT inside the model, **0.0657** against the Emirati piper's 0.2705 undiacritised.
+- The Levantine result that prompted the test, on its own terms: mean **0.0657**, per line .0250 / .1364 / .0208 / .2121 / .0000 / .0000, so two lines came back word perfect and one line at .2121 carries most of the mean. A Levantine mix over Syrian, Lebanese, Jordanian and Palestinian forms together, never one country's accent.
+- Counter-evidence, kept in the text rather than in a footnote: line 3 regressed, .2727 to .4091, so vowelling is not uniformly better; the voweller is MSA and classical while the text is Gulf, so .1649 is a floor for this approach rather than what a dialect-appropriate voweller would reach; and one six-line set on one voice is not a general law about Arabic TTS.
+- What it changes: the Emirati entry in the sample pack is now `emirati_diacritised.mp3`, and the pre-vowelling `emirati.mp3` stays beside it because the pair is the comparison. `data/testset_emirati_business.jsonl` carries both numbers per record, `docs/results/README.md` carries both rows, and `docs/dialect-coverage.md`, `docs/diacritisation.md` and `docs/STATUS.md` carry the result with the flaw attached.
+- Next: a Gulf-specific voweller, and the same before-and-after on the other dialect sets, so the effect is measured where the voweller matches the dialect.
+- Source: `catt-tashkeel` 1.0.2 (PyPI, Apache classifier); https://arxiv.org/abs/2407.03236 section 3.1 for the training data; `docs/results/emirati_diacritised.mp3` (26.125 s, 64 kbps mono 24 kHz, decodes clean, byte-identical to the run's output)
+
+---
+
 ## 2026-12-21, Emirati measured at 0.2705, and the wide range has a known cause that is not the model
 
 - Checked: `vadimbelsky/arabic-emirati-female-piper` (MIT, piper, CPU) over the six Emirati business beats, each line scored on its own audio with `faster-whisper small` int8 on CPU.

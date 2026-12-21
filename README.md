@@ -70,7 +70,7 @@ Which dialects can actually be delivered today, dialect by dialect, with the lic
 - **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
 - **Saudi:** `NAMAA-Space/NAMAA-Saudi-TTS` v1 (MIT). Version 2 is non-commercial.
 - **MSA:** SILMA v1 or VoxCPM2, both Apache-2.0.
-- **Levantine: nothing shippable exists.** The Syrian model with real quality, `tokenaii/Replica-Harf-SY`, is explicitly non-commercial. That is a gap, not an oversight.
+- **Levantine:** `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, CPU), a mix over Syrian, Lebanese, Jordanian and Palestinian forms together rather than one country's accent, measured at 0.0657 CER over the six business beats. The Syrian model with real quality, `tokenaii/Replica-Harf-SY`, stays out: it is explicitly non-commercial.
 - **Iraqi, Moroccan, Algerian:** nothing shippable. Habibi covers them, but every Habibi checkpoint is non-commercial at the artefact level.
 
 ## Licensing traps
@@ -114,7 +114,9 @@ Twelve lines is not a benchmark: one unusual line moves a row by a point or two.
 
 ### Levantine
 
-No Levantine lines exist in the fixed test set, so there is no benchmark number. Three Levantine sentences written for a demo scored 0.0% to 13.5% CER with the same ASR, which is a sanity check that the audio is intelligible, not a result. The same applies to the Saudi line below: demo lines, not benchmark rows. The model is `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, 5.73M parameters, CPU, two synthetic voices), and it is the first Levantine option in this sweep whose licence allows a paid deliverable. The Saudi sibling, `oddadmix/tiny-voca-neural-saudi-code-switching` (Apache-2.0, CPU), scored 2.9% and 4.3% CER on one Saudi demo line in its two voices.
+No Levantine lines exist in the fixed test set, so there is no benchmark number. The six-beat business set is the closest thing: mean CER **0.0657**, per line .0250 / .1364 / .0208 / .2121 / .0000 / .0000, so two lines came back word perfect and one line carries most of the mean. Three earlier Levantine sentences written for a demo scored 0.0% to 13.5% CER with the same ASR, which is a sanity check that the audio is intelligible, not a result.
+
+The reason that number is where it is matters more than the number. This engine diacritises its own input: its front end vowels Levantine runs with CATT (Apache-2.0, ONNX) before applying Arabic pronunciation rules, so it never sees undiacritised Arabic. It scored 0.0657 against the Emirati piper's 0.2705 on the same six beats with the same harness. The controlled test came later, on the Emirati build: the same six beats, the same voice, the same harness, with the text vowelled first, and the error fell **39%**, from 27.05% to 16.49%. The voweller used there is MSA and classical Arabic trained, so part of the gain is given back on Gulf text and one line got worse; [docs/findings.md](docs/findings.md) carries the numbers, the flaw and the counter-evidence. The same applies to the Saudi line below: demo lines, not benchmark rows. The model is `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, 5.73M parameters, CPU, two synthetic voices), and it is the first Levantine option in this sweep whose licence allows a paid deliverable. The Saudi sibling, `oddadmix/tiny-voca-neural-saudi-code-switching` (Apache-2.0, CPU), scored 2.9% and 4.3% CER on one Saudi demo line in its two voices.
 
 ### Listen
 
@@ -123,9 +125,14 @@ No Levantine lines exist in the fixed test set, so there is no benchmark number.
 | [`levantine_male_line1.wav`](docs/results/levantine_male_line1.wav) | Levantine, male | tiny-voca Levantine, Apache-2.0 |
 | [`levantine_female_line1.wav`](docs/results/levantine_female_line1.wav) | Levantine, female | tiny-voca Levantine, Apache-2.0 |
 | [`levantine_male_line3.wav`](docs/results/levantine_male_line3.wav) | Levantine, male | tiny-voca Levantine, Apache-2.0 |
+| [`levantine.mp3`](docs/results/levantine.mp3) | Levantine, female | tiny-voca Levantine, Apache-2.0, six-beat sample |
 | [`saudi_female_line1.wav`](docs/results/saudi_female_line1.wav) | Saudi, female | tiny-voca Saudi, Apache-2.0 |
 | [`egyptian_kemetone.mp3`](docs/results/egyptian_kemetone.mp3) | Egyptian | KemeTone, Apache-2.0, GPU run |
 | [`msa_silma.mp3`](docs/results/msa_silma.mp3) | MSA | SILMA, Apache-2.0, GPU run |
+| [`emirati_diacritised.mp3`](docs/results/emirati_diacritised.mp3) | Emirati | vadimbelsky Emirati piper, MIT, six-beat sample, text vowelled first |
+| [`emirati.mp3`](docs/results/emirati.mp3) | Emirati | the same voice and lines before vowelling, kept as the comparison |
+
+Every file in the folder, with the set it was measured on, is listed in [docs/results/README.md](docs/results/README.md).
 
 Every file was transcribed back with `faster-whisper small` to confirm it is intelligible speech before it was committed. The Egyptian KemeTone sample (20.4 s) and the MSA SILMA sample (23.4 s) both come back as the script they were given, near verbatim.
 
@@ -182,7 +189,7 @@ Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are esti
 │   ├── voice-cloning.md       # cloning protocol and consent rules
 │   ├── findings.md            # running log of verified facts
 │   └── results/               # audio samples and charts
-├── notebooks/                 # 01-07, Colab-ready
+├── notebooks/                 # 01-08, Colab-ready
 ├── scripts/                   # test-set builder, charts, listening sheet, ingest
 ├── src/ttsbench/              # engines, runners, metrics, reporting
 └── tests/                     # unit and end-to-end smoke tests
