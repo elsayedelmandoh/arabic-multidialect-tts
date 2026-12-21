@@ -28,8 +28,8 @@ def main() -> None:
     parser.add_argument("--engine", required=True)
     parser.add_argument("--testset", default="data/testset.jsonl")
     parser.add_argument("--out", required=True)
-    parser.add_argument("--ref-audio", required=True)
-    parser.add_argument("--ref-text", required=True)
+    parser.add_argument("--ref-audio", default=None, help="reference clip; engines that clone need one")
+    parser.add_argument("--ref-text", default=None, help="transcript of the reference clip")
     parser.add_argument("--varieties", default="", help="comma separated subset, default all")
     parser.add_argument("--limit", type=int, default=0, help="max clips per variety, 0 = all")
     args = parser.parse_args()
@@ -48,11 +48,24 @@ def main() -> None:
                 kept.append(record)
         records = kept
 
-    ref_text = Path(args.ref_text).read_text(encoding="utf-8").strip()
+    ref_text = Path(args.ref_text).read_text(encoding="utf-8").strip() if args.ref_text else None
     engine = build(args.engine)
     print(f"engine={engine.info.name} model={engine.info.model} licence={engine.info.licence}")
     engine.load()
 
+    # Resume: skip anything this run already produced without an error, so a killed
+    # session continues instead of duplicating clips.
+    done: set[str] = set()
+    if (out_dir / "clips.jsonl").exists():
+        with (out_dir / "clips.jsonl").open(encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                previous = json.loads(line)
+                if not previous.get("error"):
+                    done.add(previous["item_id"])
+        records = [r for r in records if r["id"] not in done]
     jsonl = (out_dir / "clips.jsonl").open("a", encoding="utf-8")
     for record in records:
         wav_path = out_dir / "wav" / f"{record['id']}.wav"

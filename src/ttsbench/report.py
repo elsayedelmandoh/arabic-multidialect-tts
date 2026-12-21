@@ -21,29 +21,63 @@ from .metrics import cer, wer
 
 
 def read_runs(runs_dir: Path) -> list[dict]:
-    rows = []
+    """Read every clips.jsonl, keeping the last record per clip.
+
+    A resumed run appends a second record for a clip that failed and was retried, so the
+    last record is the one that counts and a transient service error is not reported as a
+    permanent failure.
+    """
+    rows: dict[tuple[str, str], dict] = {}
     paths = sorted(runs_dir.glob("*/clips.jsonl")) + sorted(runs_dir.glob("clips.jsonl"))
     for path in paths:
         with path.open(encoding="utf-8") as handle:
             for line in handle:
                 line = line.strip()
                 if line:
-                    rows.append(json.loads(line))
-    return rows
+                    record = json.loads(line)
+                    rows[(record.get("engine", ""), record.get("item_id", ""))] = record
+    return list(rows.values())
 
 
-def transcribe_all(rows: list[dict], model_size: str = "small") -> None:
+def transcribe_all(
+    rows: list[dict],
+    model_size: str = "small",
+    device: str = "cuda",
+    compute_type: str = "float16",
+    cache_path: Path | None = None,
+) -> None:
     from faster_whisper import WhisperModel
 
-    model = WhisperModel(model_size, device="cuda", compute_type="float16")
+    cache: dict[str, str] = {}
+    cache_handle = None
+    if cache_path is not None and cache_path.exists():
+        with cache_path.open(encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if line:
+                    entry = json.loads(line)
+                    cache[entry["wav"]] = entry["hypothesis"]
+    model = None
     for row in rows:
         if row.get("error") or not Path(row["wav"]).exists():
             row["hypothesis"] = ""
             continue
-        segments, _ = model.transcribe(row["wav"], language="ar", beam_size=5)
-        row["hypothesis"] = " ".join(segment.text for segment in segments).strip()
+        if row["wav"] in cache:
+            row["hypothesis"] = cache[row["wav"]]
+        else:
+            if model is None:
+                model = WhisperModel(model_size, device=device, compute_type=compute_type)
+                if cache_path is not None:
+                    cache_handle = cache_path.open("a", encoding="utf-8")
+            segments, _ = model.transcribe(row["wav"], language="ar", beam_size=5)
+            row["hypothesis"] = " ".join(segment.text for segment in segments).strip()
+            if cache_handle is not None:
+                cache_handle.write(json.dumps({"wav": row["wav"], "hypothesis": row["hypothesis"]}, ensure_ascii=False) + "\n")
+                cache_handle.flush()
         row["cer"] = round(cer(row["text"], row["hypothesis"]), 4)
         row["wer"] = round(wer(row["text"], row["hypothesis"]), 4)
+    if cache_handle is not None:
+        cache_handle.close()
 
 
 def summarise(rows: list[dict]) -> list[dict]:
@@ -103,6 +137,8 @@ def main() -> None:
     parser.add_argument("--runs", default="runs")
     parser.add_argument("--out", default="results")
     parser.add_argument("--asr", default="small")
+    parser.add_argument("--device", default="cuda", help="cuda or cpu for the ASR pass")
+    parser.add_argument("--compute-type", default="float16", help="float16 on GPU, int8 on CPU")
     parser.add_argument("--skip-asr", action="store_true")
     args = parser.parse_args()
 
@@ -110,7 +146,7 @@ def main() -> None:
     if not rows:
         raise SystemExit("no runs found")
     if not args.skip_asr:
-        transcribe_all(rows, args.asr)
+        transcribe_all(rows, args.asr, args.device, args.compute_type, Path(args.runs) / ".asr_cache.jsonl")
     write_outputs(summarise(rows), Path(args.out))
 
 

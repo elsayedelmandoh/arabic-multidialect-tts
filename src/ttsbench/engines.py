@@ -8,6 +8,7 @@ load(), which keeps a broken install from taking the whole benchmark down.
 """
 from __future__ import annotations
 
+import os
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -252,6 +253,170 @@ class KemeToneEngine(Engine):
         sf.write(out_path, audio.cpu().numpy(), 24000)
 
 
+class TinyVocaEngine(Engine):
+    """oddadmix tiny-voca-neural checkpoints: 5.73M parameters, CPU, Apache-2.0.
+
+    Trained from scratch on synthetic speech, so both voices are synthetic and no real
+    speaker's voice is reproduced. The bundled eSpeak NG data is GPL-3.0: that matters if the
+    bundle itself is redistributed, not for the audio it produces.
+    """
+
+    VARIANTS = {
+        "eg": {
+            "repo": "oddadmix/tiny-voca-neural-egyptian-code-switching",
+            "ckpt": "tiny-voca-neural-egyptian-code-switching.pt",
+            "voices": {"female": "arzcs_female", "male": "arzcs_male"},
+            "dialects": "Egyptian (Cairene) with English code-switching",
+        },
+        "lv": {
+            "repo": "oddadmix/tiny-voca-neural-levantine-code-switching",
+            "ckpt": "tiny-voca-neural-levantine-code-switching.pt",
+            "voices": {"female": "lv_female", "male": "lv_male"},
+            "dialects": "Levantine (Syrian/Lebanese/Jordanian/Palestinian mix) with English and French code-switching",
+        },
+    }
+
+    def __init__(self, variant: str, gender: str = "female", root: str | None = None):
+        variant = variant.lower()
+        if variant not in self.VARIANTS:
+            raise SystemExit(f"unknown tiny-voca variant: {variant}")
+        spec = self.VARIANTS[variant]
+        gender = gender.lower()
+        self.info = EngineInfo(
+            name=f"tinyvoca_{variant}_{gender}",
+            model=spec["repo"],
+            licence="Apache-2.0 (bundled eSpeak NG data GPL-3.0)",
+            commercial_ok=True,
+            dialects=spec["dialects"],
+            source=f"https://huggingface.co/{spec['repo']}",
+        )
+        self.variant = variant
+        self.voice_name = spec["voices"][gender]
+        self.root = root or os.environ.get("TINYVOCA_ROOT", "/content/tinyvoca")
+        self.tts = None
+        self._speak = None
+
+    def load(self) -> None:
+        import sys
+
+        from huggingface_hub import snapshot_download
+
+        spec = self.VARIANTS[self.variant]
+        repo_dir = Path(self.root) / self.variant
+        snapshot_download(spec["repo"], local_dir=str(repo_dir))
+        if self.variant == "eg" and not os.environ.get("ARZ_ESPEAK_ROOT"):
+            raise RuntimeError(
+                "the Egyptian checkpoint needs the Cairene espeak-ng fork built first: "
+                f"tar xzf {repo_dir}/espeak-ng-arz.tar.gz -C espeak-arz && "
+                "cmake -B espeak-arz/build -DCMAKE_BUILD_TYPE=Release ... && "
+                "export ARZ_ESPEAK_ROOT=<that build dir>. "
+                "The Levantine checkpoint uses the bundled eSpeak NG data and needs no build."
+            )
+        os.environ["DIZIONE_DATA"] = str(repo_dir / "phonemizer")
+        code_dir = str(repo_dir / "code")
+        if code_dir not in sys.path:
+            sys.path.insert(0, code_dir)
+        import tiny_voca_neural as tvn
+
+        self.tts = tvn.load(str(repo_dir / spec["ckpt"]))
+        self._speak = tvn.speak
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import soundfile as sf
+
+        audio = self._speak(self.tts, text, self.voice_name)
+        sf.write(out_path, audio, 24000)
+
+
+class EdgeTTSEngine(Engine):
+    """Microsoft Edge read-aloud voices, run as a free baseline.
+
+    No weights and no GPU: the audio comes from a Microsoft service, so there is no licence to
+    ship it as a product voice. It answers one question only, whether the open models beat a
+    free baseline. Not a client option.
+    """
+
+    VOICES = {"female": "ar-EG-SalmaNeural", "male": "ar-EG-ShakirNeural"}
+
+    def __init__(self, gender: str = "female"):
+        gender = gender.lower()
+        self.voice = self.VOICES[gender]
+        self.info = EngineInfo(
+            name=f"edge_tts_{gender}",
+            model=f"Microsoft Edge TTS ({self.voice})",
+            licence="Microsoft service terms (baseline only, not a shippable voice)",
+            commercial_ok=False,
+            dialects="Egyptian (Cairene), service voice",
+            source="https://pypi.org/project/edge-tts/",
+        )
+
+    def load(self) -> None:
+        import edge_tts  # noqa: F401
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import asyncio
+        import subprocess
+
+        import edge_tts
+
+        mp3 = str(Path(out_path).with_suffix(".mp3"))
+
+        async def save() -> None:
+            await edge_tts.Communicate(text, self.voice).save(mp3)
+
+        asyncio.run(save())
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "24000", "-ac", "1", out_path],
+            check=True,
+        )
+
+
+class ChatterboxCheckpointEngine(Engine):
+    """A Chatterbox multilingual fine-tune loaded from its own checkpoint folder.
+
+    Both checkpoints used here are MIT: oddadmix/chatterbox-egyptian-v0 and
+    oddadmix/lahgtna-chatterbox-v1, the latter trained on Egyptian, Saudi, Moroccan and
+    Iraqi material. They clone from a reference clip, so the reference voice's own rights
+    are a separate question from the weights licence.
+    """
+
+    def __init__(self, repo: str, name: str, dialects: str):
+        self.info = EngineInfo(
+            name=name,
+            model=repo,
+            licence="MIT",
+            commercial_ok=True,
+            dialects=dialects,
+            source=f"https://huggingface.co/{repo}",
+        )
+        self.repo = repo
+        self.model = None
+
+    def load(self) -> None:
+        import torch
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        from huggingface_hub import snapshot_download
+
+        ckpt_dir = snapshot_download(repo_id=self.repo, repo_type="model")
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = ChatterboxMultilingualTTS.from_checkpoint(str(ckpt_dir) + "/", device)
+        if hasattr(self.model, "to"):
+            self.model.to(device)
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import soundfile as sf
+
+        wav = self.model.generate(
+            text=text,
+            language_id="ar",
+            audio_prompt_path=ref_audio,
+            temperature=0.8,
+            cfg_weight=0.5,
+            exaggeration=0.5,
+        )
+        sf.write(out_path, wav.squeeze(0).cpu().numpy(), self.model.sr)
+
+
 class DummyEngine(Engine):
     """Test double: writes a short tone. Used by the smoke test, never in results."""
 
@@ -299,7 +464,38 @@ def build(name: str) -> Engine:
         return XttsEngine()
     if name == "mms_tts_ara":
         return MmsEngine()
+    if name == "chatterbox_egy":
+        return ChatterboxCheckpointEngine(
+            "oddadmix/chatterbox-egyptian-v0", "chatterbox_egy", "Egyptian (Cairene)"
+        )
+    if name == "lahgtna_v1":
+        return ChatterboxCheckpointEngine(
+            "oddadmix/lahgtna-chatterbox-v1",
+            "lahgtna_v1",
+            "Egyptian, Saudi, Moroccan, Iraqi",
+        )
+    if name.startswith("tinyvoca_"):
+        _, variant, gender = name.split("_", 2)
+        return TinyVocaEngine(variant, gender)
+    if name.startswith("edge_tts_"):
+        return EdgeTTSEngine(name.rsplit("_", 1)[1])
     raise SystemExit(f"unknown engine: {name}")
 
 
-ENGINE_NAMES = ["kemetone", "habibi_egy", "habibi_msa", "silma_v1", "chatterbox_v3", "xtts_v2", "mms_tts_ara"]
+ENGINE_NAMES = [
+    "kemetone",
+    "habibi_egy",
+    "habibi_msa",
+    "silma_v1",
+    "chatterbox_v3",
+    "chatterbox_egy",
+    "lahgtna_v1",
+    "tinyvoca_eg_female",
+    "tinyvoca_eg_male",
+    "tinyvoca_lv_female",
+    "tinyvoca_lv_male",
+    "edge_tts_female",
+    "edge_tts_male",
+    "xtts_v2",
+    "mms_tts_ara",
+]

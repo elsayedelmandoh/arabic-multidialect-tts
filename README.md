@@ -37,6 +37,9 @@ Licence read from the weights repository's own field, not from card prose. Full 
 | KemeTone (`Rabe3/kemetone`) | `kemetone.pth`, 81.8M | Egyptian Cairene | Apache-2.0 | Yes (voice rights separate) | CPU or GPU |
 | Habibi-TTS (`SWivid/Habibi-TTS`) | `Specialized/EGY`, `ALG`, `IRQ`, `MAR`, `MSA`, `SAU`, `UAE`, `Unified` | 12 dialect IDs | CC-BY-NC-SA-4.0 | No | GPU |
 | `oddadmix/chatterbox-egyptian-v0` | Chatterbox fine-tune | Egyptian | MIT | Yes | GPU |
+| `oddadmix/tiny-voca-neural-egyptian-code-switching` | `tiny-voca-neural-egyptian-code-switching.pt`, 5.73M | Egyptian, code-switching | Apache-2.0 | Yes | **CPU** |
+| `oddadmix/tiny-voca-neural-levantine-code-switching` | `tiny-voca-neural-levantine-code-switching.pt`, 5.73M | Levantine mix (SY/LB/JO/PS) | Apache-2.0 | Yes | **CPU** |
+| `oddadmix/tiny-voca-neural-saudi-code-switching` | `tiny-voca-neural-saudi-code-switching.pt`, 5.73M | Saudi, code-switching | Apache-2.0 | Yes | **CPU** |
 | `oddadmix/lahgtna-chatterbox-v1` | Chatterbox fine-tune | EG, SA, MA, IQ | MIT | Yes | GPU |
 | `AliAbdallah/egyptian-arabic-tts-chatterbox` | Chatterbox fine-tune | Egyptian | Apache-2.0 | Yes | GPU |
 | `ehabnegm/lahgtna-omnivoice-egyptian` | OmniVoice fine-tune | Egyptian | Apache-2.0 | Yes | GPU |
@@ -88,7 +91,24 @@ The Egyptian fine-tune ran on four Egyptian lines with a held-out reference voic
 
 Two speakers in NileTTS, a small update budget on a free T4, and a model that already handled Egyptian are the likely reasons. The number is reported as it came out, and the commercial path moved to models that are both Egyptian and permissively licensed rather than to more Habibi training.
 
-The rest of the benchmark is not measured yet. Everything needed to measure it is in the repository; the numbers need a GPU.
+### Commercial models on the 12 Egyptian lines
+
+Same fixed Egyptian lines, same harness, one ASR pass (`faster-whisper small`, int8 on CPU). These are the first measured numbers for the models whose weights licence allows client work:
+
+| Engine | Voice | Licence | CER | WER |
+|---|---|---|---|---|
+| Microsoft Edge `ar-EG-ShakirNeural` | male | service terms, baseline only | **6.4%** | 22.8% |
+| Microsoft Edge `ar-EG-SalmaNeural` | female | service terms, baseline only | **8.3%** | 24.0% |
+| `oddadmix/tiny-voca-neural-egyptian-code-switching` | female | Apache-2.0 | 11.7% | 32.7% |
+| `oddadmix/tiny-voca-neural-egyptian-code-switching` | male | Apache-2.0 | 11.9% | 31.7% |
+
+Read it plainly. On Egyptian, the free Microsoft baseline is more intelligible than the open CPU model, and neither reaches the 5.6% that base Habibi scored, though that figure came from four lines and these come from twelve, so the two are not directly comparable. The tiny-voca model is a 5.73M-parameter model that runs at 0.03 real time on one CPU thread; the baseline is a Microsoft service and cannot be shipped as a product voice. Both facts are in the table because both matter.
+
+Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone and the two MIT Chatterbox fine-tunes need a GPU and are not measured yet; the harness and the notebook are in the repository.
+
+### Levantine
+
+No Levantine lines exist in the fixed test set, so there is no benchmark number. Three Levantine sentences written for a demo scored 0.0% to 13.5% CER with the same ASR, which is a sanity check that the audio is intelligible, not a result. The model is `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, 5.73M parameters, CPU, two synthetic voices), and it is the first Levantine option in this sweep whose licence allows a paid deliverable.
 
 ## What is in the repository
 

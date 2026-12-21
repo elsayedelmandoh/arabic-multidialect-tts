@@ -24,7 +24,9 @@ Rule: when the licence field and the card prose disagree, the field wins and the
 | `oddadmix/lahgtna-omnivoice-v2` | OmniVoice fine-tune | 13 dialects | **none declared** | No | yes |
 | `ehabnegm/lahgtna-omnivoice-egyptian` | OmniVoice fine-tune | Egyptian | `apache-2.0` | Yes | yes |
 | `AliAbdallah/egyptian-arabic-tts-chatterbox` | Chatterbox fine-tune | Egyptian | `apache-2.0` | Yes | yes |
-| `oddadmix/tiny-voca-neural-egyptian-code-switching` | 18M, ONNX-ready | Egyptian + code-switching | `apache-2.0` | Yes | **CPU** |
+| `oddadmix/tiny-voca-neural-egyptian-code-switching` | `tiny-voca-neural-egyptian-code-switching.pt`, 5.73M | Egyptian + code-switching | `apache-2.0` | Yes | **CPU** |
+| `oddadmix/tiny-voca-neural-levantine-code-switching` | `tiny-voca-neural-levantine-code-switching.pt`, 5.73M, ONNX included | Levantine mix (Syrian, Lebanese, Jordanian, Palestinian) + code-switching | `apache-2.0` | Yes | **CPU** |
+| `oddadmix/tiny-voca-neural-saudi-code-switching` | `tiny-voca-neural-saudi-code-switching.pt`, 5.73M, ONNX included | Saudi + code-switching | `apache-2.0` | Yes | **CPU** |
 | `gijl/level-tts-ar` |, | Arabic (unspecified) | **none declared** | No | yes |
 
 ## B. Multilingual models that list Arabic
@@ -56,9 +58,9 @@ Edge TTS is the baseline we should have measured first: free, instant, no hostin
 |---|---|---|
 | Egyptian | **KemeTone** (`Rabe3/kemetone`, Apache-2.0) | The only Egyptian model with a permissive weights licence and no training needed. Voice rights are a separate conversation. |
 | Egyptian, if the voice must come from licensed audio | **`oddadmix/chatterbox-egyptian-v0`** (MIT) or **`AliAbdallah/egyptian-arabic-tts-chatterbox`** (Apache-2.0) cloning a NileTTS speaker | MIT/Apache weights + Apache-2.0 reference audio = a chain a client can accept. |
-| Egyptian, CPU-only | **`oddadmix/tiny-voca-neural-egyptian-code-switching`** (Apache-2.0, 18M) | Already packaged for CPU in `egyptian-tts-tiny-voca`. |
-| Saudi | **`NAMAA-Space/NAMAA-Saudi-TTS`** (MIT) | The only Saudi model with a permissive field; V2 is NC. |
-| Levantine / Syrian | **`tokenaii/Replica-Harf-SY`** only for research; nothing shippable | Its licence is explicitly non-commercial. |
+| Egyptian, CPU-only | **`oddadmix/tiny-voca-neural-egyptian-code-switching`** (Apache-2.0, 5.73M) | The same architecture the Egyptian CPU package `egyptian-tts-tiny-voca` already uses. Measured at 11.7% CER on 12 Egyptian lines, behind the free Edge baseline; see the README. |
+| Saudi | **`NAMAA-Space/NAMAA-Saudi-TTS`** (MIT), or **`oddadmix/tiny-voca-neural-saudi-code-switching`** (Apache-2.0, CPU) | V2 is NC. The tiny-voca Saudi checkpoint runs on a CPU thread and needs no GPU. |
+| Levantine / Syrian | **`oddadmix/tiny-voca-neural-levantine-code-switching`** (Apache-2.0, 5.73M, CPU) | Corrected 21 Dec 2026: the earlier sweep missed this sibling of the Egyptian checkpoint. Both voices are synthetic, so no real person's voice is involved, and the licence file is in the repo. `tokenaii/Replica-Harf-SY` remains research-only. |
 | MSA | **`silma-ai/silma-tts`** or **`openbmb/VoxCPM2`** (both Apache-2.0) | Permissive and multilingual. |
 | Iraqi / Moroccan / Algerian | nothing shippable today | Habibi's checkpoints are NC at the artefact level. |
 
@@ -72,4 +74,6 @@ Edge TTS is the baseline we should have measured first: free, instant, no hostin
 
 ## F. Measurement status
 
-The four Egyptian sentences were already measured for Habibi-EGY base and its fine-tune (base CER 5.6%, fine-tune 8.8%, so the fine-tune made it worse). The rest of this table is unmeasured: no GPU in this environment. The engines are wired in `src/ttsbench/engines.py` and the notebooks run them, but the numbers have to come from a Colab run.
+Measured so far on the 12 Egyptian lines of the fixed test set, one ASR pass (`faster-whisper small`, int8 on CPU): tiny-voca Egyptian 11.7% (female) and 11.9% (male) CER, Microsoft Edge `ar-EG` 6.4% (male) and 8.3% (female) as a free baseline. Habibi-EGY was measured earlier on four lines only (base 5.6%, fine-tune 8.8%), so it is not directly comparable with the twelve-line rows.
+
+Still unmeasured: KemeTone, `chatterbox-egyptian-v0`, `lahgtna-chatterbox-v1`, and every dialect other than Egyptian and the three Levantine demo sentences. Those runs need a CUDA device; the engines are wired in `src/ttsbench/engines.py` and the notebooks drive them.
