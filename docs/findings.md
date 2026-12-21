@@ -235,6 +235,15 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Habibi read per checkpoint, Saidi and Rural added
+
+- Checked: the Habibi card and API field, discussion #1 and the F5-TTS field; Hugging Face model and dataset searches for saidi, saeedi, sa'idi, fallahi, fellahi, upper-egypt and rural-egypt; the `MrEzzat/saidi-dialect-speech` card; the KemeTone base chain.
+- Said: the Habibi card declares Apache-2.0 for ALG, EGY, IRQ, MAR and MSA and CC-BY-NC-SA-4.0 for the unified, SAU and UAE checkpoints, the code is MIT, the author confirms in discussion #1 that the specialised checkpoints permit commercial use, and the repo metadata field is a blanket default with no licence file inside any checkpoint folder. No Saidi or fallahi speech model exists; one Saidi dataset exists, 5.06 h of a TV series under a research permission; Avenzoar sells Sa'idi studio recordings with synthetic-voice consent.
+- Changes: Habibi recorded as declared Apache-2.0 for EGY and MSA, gated on written confirmation and on the EGY data chain (MASC-EGY, MGB-3), with the F5-TTS base noted. Saidi and Rural rows added to `dialect-coverage.md`, with the Algerian row and the confirmation item rewritten to match. NileTTS is left as it was, Apache-2.0 and usable.
+- Sources: https://huggingface.co/api/models/SWivid/Habibi-TTS , https://huggingface.co/SWivid/Habibi-TTS/raw/main/README.md , https://huggingface.co/SWivid/Habibi-TTS/discussions/1 , https://huggingface.co/api/models/SWivid/F5-TTS , https://huggingface.co/datasets/MrEzzat/saidi-dialect-speech , https://avenzoar.ai/en/datasets/speech/egyptian-arabic-tts-voice-data/ , https://huggingface.co/api/models/Rabe3/kemetone , https://huggingface.co/api/models/hexgrad/Kokoro-82M
+
+---
+
 ## 2026-12-21, Habibi licence corrected across the whole repository
 
 - Checked: every file in the repo for Habibi plus apache/licence/commercial, including notebook markdown cells and generator scripts.

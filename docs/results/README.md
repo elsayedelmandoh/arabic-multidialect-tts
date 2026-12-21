@@ -10,7 +10,7 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 
 | Dialect | Engine | Licence | Set | CER | WER | Audio | Notes |
 |---|---|---|---|---|---|---|---|
-| Egyptian | Habibi-EGY, base | CC-BY-NC-SA-4.0 | notebook 01's 4 lines | **5.6%** | - | - | Research only: the weights are non-commercial. |
+| Egyptian | Habibi-EGY, base | Apache-2.0 declared (card); repo field CC-BY-NC-SA-4.0 | notebook 01's 4 lines | **5.6%** | - | - | Declared Apache-2.0 by the authors; written confirmation and the EGY data chain still to clear. |
 | Egyptian | Habibi-EGY, fine-tuned on NileTTS | CC-BY-NC-SA-4.0 | the same 4 lines | **8.8%** | - | - | The fine-tune made it worse. That is the finding. |
 | Egyptian | Microsoft Edge `ar-EG-ShakirNeural` | service terms, baseline only | fixed 12 lines | **6.4%** | 22.8% | - | Free baseline. Not a shippable product voice. |
 | Egyptian | Microsoft Edge `ar-EG-SalmaNeural` | service terms, baseline only | fixed 12 lines | **8.3%** | 24.0% | - | Free baseline. |

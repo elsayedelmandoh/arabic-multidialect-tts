@@ -81,7 +81,7 @@ def main() -> None:
     lines = [
         "# Egyptian Cairene fine-tune: first run",
         "",
-        "Base: Habibi-EGY (weights CC-BY-NC-SA-4.0, non-commercial). Data: NileTTS (Apache-2.0). Same four lines, same held-out reference voice, before and after the fine-tune.",
+        "Base: Habibi-EGY (card declares Apache-2.0; repo field CC-BY-NC-SA-4.0). Data: NileTTS (Apache-2.0). Same four lines, same held-out reference voice, before and after the fine-tune.",
         "",
         "| metric | value |",
         "|---|---|",

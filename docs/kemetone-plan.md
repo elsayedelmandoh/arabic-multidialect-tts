@@ -1,6 +1,6 @@
 # Commercial path: an Egyptian voice we can actually sell
 
-The problem this solves: the Habibi fine-tune is CC-BY-NC-SA-4.0, so it can never be delivered to a client. KemeTone is Apache-2.0, but its single voice is modelled on a real person, so *that voice* cannot be sold either. The sellable thing is a model whose voice comes from data we are allowed to use: **KemeTone's architecture, fine-tuned on NileTTS speakers (Apache-2.0), so the resulting voice is one of those speakers, not the unnamed person.**
+The problem this solves: the Habibi fine-tune carries an unresolved licence question (the card declares Apache-2.0 for EGY, but there is no per-checkpoint licence file and the EGY data chain includes MASC-EGY and MGB-3), so it cannot go to a client until that is settled. KemeTone is Apache-2.0 with a clean chain, but its single voice is modelled on a real person, so *that voice* cannot be sold either. The sellable thing is a model whose voice comes from data we are allowed to use: **KemeTone's architecture, fine-tuned on NileTTS speakers (Apache-2.0)**, so the resulting voice is ours to deliver.
 
 Everything below is a plan, not a result. Dates are working estimates from 20 December 2026.
 
@@ -24,7 +24,7 @@ Everything below is a plan, not a result. Dates are working estimates from 20 De
 
 - That a KemeTone fine-tune will sound better than KemeTone. It may not; single-voice models resist re-voicing.
 - That the diacritiser will be accurate on Egyptian. It is the weakest link and it is measurable: diacritise a held-out set, compare against the NileTTS transcripts.
-- That this replaces the Habibi work. Habibi stays as the research demo, labelled non-commercial everywhere.
+- That this replaces the Habibi work. Habibi stays as the research demo, and its licence position is recorded per checkpoint in `licence-review.md`: declared Apache-2.0 for EGY, gated on written confirmation and on the EGY data chain.
 
 ## Decision needed
 
