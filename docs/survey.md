@@ -59,7 +59,7 @@ Parameter counts, dialect coverage and training data are unchanged from the prev
 |---|---|---|---|---|
 | NileTTS | 38.1h, 8,571 train clips | 2 | Apache-2.0 (card and field) | Usable, including commercially |
 | Common Voice Arabic | community | many | CC0 | Usable; unlabelled dialects |
-| MASC | 1M+ samples | many | CC-BY-4.0 | Usable; MSA read speech |
+| MASC (`abdusah/masc`, `arbml/MASC`) | 1M+ samples | many | `cc-by-nc-4.0` on `abdusah/masc`; `arbml/MASC` declares no licence | Cannot ship; MSA read speech |
 | Dahab (Cairene, female) | 134.7h | 1 | none declared | Cannot ship |
 | Lahgtna v2 | 3,000h, 13 dialects | many | none declared | Cannot ship |
 | SADA (Saudi) |, |, | CC-BY-NC-SA-4.0 | Non-commercial; the reason Habibi's SAU model is NC |
@@ -72,6 +72,8 @@ NileTTS limitation: two speakers. A fine-tune on it adapts pronunciation and pro
 ## 5. Corrections to the previous revision
 
 An earlier version of this document reported the Habibi EGY, ALG, IRQ, MAR and MSA checkpoints as Apache-2.0. That was taken from the repository README and was wrong as a per-artefact claim: the Hugging Face licence field for `SWivid/Habibi-TTS` is `cc-by-nc-sa-4.0`, and no per-checkpoint licence file exists. The correction is applied here and in `licence-review.md`, and it changes the commercial verdict for every Habibi checkpoint, including the one this project fine-tunes.
+
+**21 December 2026.** MASC was listed in section 4 as CC-BY-4.0 and usable. Its Hugging Face licence field is `cc-by-nc-4.0` on `abdusah/masc` (https://huggingface.co/api/datasets/abdusah/masc), and `arbml/MASC` publishes no card and no licence field (https://huggingface.co/api/datasets/arbml/MASC), so it cannot flow into shipped weights. With that corrected, the Egyptian training sources section 4 still calls usable are NileTTS (Apache-2.0) and Common Voice (CC0); MASC joins Dahab, Lahgtna v2, SADA and Rabe3 on the cannot-ship side.
 
 ---
 
