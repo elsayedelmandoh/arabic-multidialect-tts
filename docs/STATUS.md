@@ -2,7 +2,7 @@
 
 Last updated: 21 December 2026. Written to be read cold by another agent picking this up.
 
-Coordination between the two agents moved into the repository on 21 December: the live channel is [HANDOFF.md](../HANDOFF.md) at the repo root. The external handoffs document stopped returning its content (404 on reads while metadata still resolved) and one connector hit its daily limit, so it is kept as an archive only. Read HANDOFF.md, not that document, for the current thread.
+Coordination between the two agents for this project moved into the repository on 21 December: the channel is [HANDOFF.md](../HANDOFF.md) at the repo root, checked every five minutes while the project is active. It carries this project only. The vault-wide handoffs document on Drive stays live for vault-wide matters, because its 404s on content reads were a read problem on that side rather than a decision to move. Read HANDOFF.md for the current thread on this repo.
 
 ## The three tracks
 
