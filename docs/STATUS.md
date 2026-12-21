@@ -34,7 +34,7 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 
 ## In flight
 
-- Sample pack: six dialects, six beats each, 20-30 s mp3. Emirati is in twice and the diacritised file is the entry: 0.2705 as written, 0.1649 with the text vowelled first, a 39% cut with line 3 the one that got worse. Levantine is in and measured at 0.0657, with two lines at zero and one line carrying most of the mean. The MSA set is committed and awaiting its audio.
+- Sample pack: six dialects, six beats each, 20-30 s mp3. Emirati is in twice: the undiacritised file is the entry (0.2705, piper, MIT, CPU, no vowelling) and the diacritised file is kept in the repository as a controlled test, not a pack file (0.1649, a 39% cut, line 3 worse), because the voweller's licence chain is not settled. Levantine is in and measured at 0.0657, with two lines at zero and one line carrying most of the mean. The MSA set is committed and awaiting its audio.
 
 - Notebook 08, the two MIT Chatterbox fine-tunes scored on the 12 Egyptian lines. Written, not yet run to completion.
 - Sudanese: measured and passed, mean CER 0.153 over the six-line business set (`SUD-B01` to `SUD-B06`), coverage row now Covered. The conversational four are a separate, unscored set. The six lines are committed in `data/testset_sudanese_business.jsonl` with their per-line CER, so the number reproduces from the repo.
@@ -49,7 +49,7 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 - KemeTone's twelve-line number is not final: 0.1398 from one Colab pass, 0.1428 on a rescore of the same audio, 0.1110 on diacritised input. Notebook 04 on Kaggle is the pass that settles which is right.
 - Every dialect except Egyptian on the fixed set: no engine has been run over the MSA, Saudi, Emirati, Algerian, Iraqi or Moroccan lines yet.
 - Human listening round 1: not started. CER is currently the only evidence, and it measures intelligibility as heard by an ASR model, not quality or dialect authenticity.
-- Diacritisation now has a controlled test on one build and one set only: the Emirati piper scored 0.2705 as written and 0.1649 with the text vowelled first, same voice, same six beats, a 39% cut with line 3 worse. That does not transfer to the other dialects until the same before-and-after is run on each set, and it does not settle the tool question: the voweller used is MSA and classical Arabic trained, so it is the wrong tool for Gulf text and .1649 is a floor. A Gulf-specific voweller is not tried yet.
+- Diacritisation now has a controlled test on one build and one set only, and the result travels to the client as a method result rather than as an audio file: vowelling cut the error 39%, the voweller is MSA and classical rather than Gulf, so a Gulf-specific voweller is the next step. Detail: the Emirati piper scored 0.2705 as written and 0.1649 with the text vowelled first, same voice, same six beats, a 39% cut with line 3 worse. That does not transfer to the other dialects until the same before-and-after is run on each set, and it does not settle the tool question: the voweller used is MSA and classical Arabic trained, so it is the wrong tool for Gulf text and .1649 is a floor. A Gulf-specific voweller is not tried yet.
 
 ## Next three actions
 

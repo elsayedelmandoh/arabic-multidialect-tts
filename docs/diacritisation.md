@@ -49,9 +49,13 @@ So the Emirati build was run again over the same six beats with the text vowelle
 
 Five of six lines improved and the mean fell by 39%, so vowelling helps piper a great deal on this set.
 
+The vowelled text of all six lines is stored beside the plain text in `data/testset_emirati_business.jsonl`, so the run re-runs from the repository rather than from a tool call nobody kept. Read the stored text and two of the six lines are already wrong: line 1's هلا والله comes back as هَلّا وَاَللّهِ, split into two words, and line 3's دوم comes back as دُومُ with a nominative ending. That is the line 3 regression visible in the input rather than inferred from the score.
+
 **The flaw is in the tool, not in the idea.** `catt-tashkeel` is trained on MSA and classical Arabic (Tashkeela plus pseudo-labelled samples, per the CATT paper), so vowelling Gulf text with it is a cross-dialect step. It imposes MSA case endings, and its own output shows them: عَرْضٌ خَاصٌّ for عرض خاص, بِوَاحِدٍ for بواحد, مَشْكُورٌ for مشكور. A dialect speaker does not pronounce those endings, so part of the gain is being given back, and line 3 is where it shows: it is the longest sentence and the one where an inserted ending changes the reading most.
 
 What the number therefore means: .1649 is a floor for this approach on Gulf text, not what a dialect-appropriate voweller would reach. **A Gulf-specific voweller is the obvious next step**, and the same before-and-after belongs on every other dialect set so the effect is measured where the voweller matches the dialect.
+
+**Why the diacritised file is not a pack file.** The CATT repository says it moved from CC-BY-NC to Apache-2.0, so the licence depends on which artefact and version you take; the pip package 1.0.2 declares the Apache classifier, and its training-corpus terms (Tashkeela) are not verified here. A pack whose point is a clean commercial chain does not need that dependency, so the pack's Emirati entry is the undiacritised run and this one stays in the repository as the controlled test. The finding is what travels to a client, as a method result.
 
 ## What this says about the plan above
 

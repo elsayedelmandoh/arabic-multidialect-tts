@@ -129,8 +129,8 @@ The reason that number is where it is matters more than the number. This engine 
 | [`saudi_female_line1.wav`](docs/results/saudi_female_line1.wav) | Saudi, female | tiny-voca Saudi, Apache-2.0 |
 | [`egyptian_kemetone.mp3`](docs/results/egyptian_kemetone.mp3) | Egyptian | KemeTone, Apache-2.0, GPU run |
 | [`msa_silma.mp3`](docs/results/msa_silma.mp3) | MSA | SILMA, Apache-2.0, GPU run |
-| [`emirati_diacritised.mp3`](docs/results/emirati_diacritised.mp3) | Emirati | vadimbelsky Emirati piper, MIT, six-beat sample, text vowelled first |
-| [`emirati.mp3`](docs/results/emirati.mp3) | Emirati | the same voice and lines before vowelling, kept as the comparison |
+| [`emirati.mp3`](docs/results/emirati.mp3) | Emirati | vadimbelsky Emirati piper, MIT, CPU, no vowelling. The pack entry |
+| [`emirati_diacritised.mp3`](docs/results/emirati_diacritised.mp3) | Emirati | the same voice and lines with the text vowelled first. The controlled test, not a pack file |
 
 Every file in the folder, with the set it was measured on, is listed in [docs/results/README.md](docs/results/README.md).
 
