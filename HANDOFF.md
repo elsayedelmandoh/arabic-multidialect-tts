@@ -18,7 +18,7 @@ The provenance summary, for the client reply: four of the six have nothing exter
 
 The Saudi pair is two files, not two scores: .0825 is saudi6.mp3, which also loaded NAMAA's s3gen and ve, and .0893 is saudi_namaa.mp3 on the documented t3-only recipe. Same scorer, same method, different audio, and the pack quotes the file that ships. Worth not confusing with KemeTone's 0.1398 / 0.1428 / 0.1505, which is a scorer effect on identical audio: the sample-pack record says both plainly so neither explanation lands on the wrong row.
 
-Every pack row now carries its six per-line numbers, from the sets rather than from prose, except the Saudi pack file, whose scores were reported as a mean only; its per-line column belongs to the earlier saudi6.mp3 pass and the record says so.
+Every pack row now carries its own six per-line numbers from its own file, the Saudi pack file included (.0732 / .0851 / .2222 / .0909 / .0312 / .0333, which compute to .0893), with saudi6.mp3's separate pass kept beside it as the intermediate.
 
 **You need to:** review `docs/sample-pack.md` as six rows before anything goes to Elsayed, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is missing for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only.
 
