@@ -85,4 +85,4 @@ PYTHONPATH=src python -m ttsbench.run --engine sudanese_chatterbox \
 PYTHONPATH=src python -m ttsbench.report --runs runs --out results --asr small
 ```
 
-That file is being added with the exact six lines the GPU run used. Until it is in the repo, 0.153 is a measured result without a committed reproduction, and that is recorded here rather than smoothed over. Pointing the command at the conversational four would produce a different number, which is why it does not.
+That file is in the repo with the exact six lines the run scored, and the same six are in `data/sentences/sudanese_business.txt` for reading. Each record also carries the `measured_cer` it produced, so the table above can be checked against the run line by line. Pointing the command at the conversational four would produce a different number, which is why it does not.
