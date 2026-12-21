@@ -4,6 +4,19 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, The two scorer passes disagreed because of the cutting, not the ASR, and the pack quotes the highest of four
+
+- Checked: the same six pack files, same model and settings (`faster-whisper small`, Arabic, beam 5, int8 on CPU), measured two ways that differ only in geometry. **Stream:** one transcription of the shipped file, the six beats recovered by best-fit text alignment. **Cut:** the shipped file cut into six pieces at those boundaries, each piece transcribed on its own. Both are compared against pass 1, which scored each line on its own audio, and against a whole-file CER that needs no cut.
+- Said, pass 1 then stream then cut then whole file: MSA .1044 / .1132 / .0943 / .1088; Egyptian .1248 / .0974 / .1128 / .1004; Saudi .0893 / .0895 / .0831 / .0913; Emirati .2705 / .2021 / .2214 / .2130; Levantine .0657 / .0184 / .0472 / .0219; Sudanese .1525 / .1007 / .1312 / .1037.
+- **The model is not in question.** The cut pass reproduces pass 1 exactly on individual lines: MSA lines 1 to 4 and 6 (.1538, .0816, .1200, .0312, .0278), Levantine line 3 (.0208) and Emirati line 5 (.0938). Identical values on individual lines are what identical settings look like, so the earlier "different environment" note was wrong and is superseded here.
+- **The cutting is what moves the number.** With the model held fixed, Levantine goes from .0184 in one stream to .0472 cut into pieces, and Sudanese from .1007 to .1312. The residual gap between Cut and Pass 1 is the boundary sitting a little differently from where the generator cut the original line audio.
+- **It lands between, and that is the answer rather than a guess.** Neither a pure scorer effect nor a pure segmentation effect: geometry accounts for most of the Levantine gap and about a third of the Emirati one, and boundary placement accounts for the rest. Nothing is averaged and no row is replaced.
+- What the pack now does: it quotes the **highest of the four** for each row, with the spread in the next column and the rule stated in one sentence, because four measurements that disagree should not hand a client the best of them. The per-line values of all four live in the sets as `measured_cer`, `cer_pass2`, `cer_cut` and `cer_pass2_whole_file`.
+- Open: a pass cut at the generator's own boundaries would remove the last variable, and we do not hold those boundaries. Until then the quoted figure is a ceiling rather than a precise value, and the record says so.
+- Source: `scripts/rescore_cut.py`, `scripts/rescore_pass2.py`; the six files in `docs/results/`; runs of 21 December 2026
+
+---
+
 ## 2026-12-21, A second scorer pass over the six pack files, kept beside the first and not on top of it
 
 - Checked: the six files that ship in the pack, transcribed again with `faster-whisper small` in Arabic, beam 5, int8 on CPU. This pass took each concatenated file once, recovered the six beats by a best-fit contiguous split of the transcript against the six reference lines, and also computed a whole-file CER that needs no split. `scripts/rescore_pass2.py` reproduces it.

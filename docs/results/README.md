@@ -59,20 +59,20 @@ A single mean on these rows is misleading, so the per-line numbers are here. The
 
 **Sample-pack standard:** six dialects, the same six beats each, one file each, 20-30 s target, mp3, same sample rate, with Saudi at 19.4 s and the reason recorded in [sample-pack.md](sample-pack.md). All six are in and measured, and that file carries the per-dialect provenance: licence clearance and voice provenance are answered there as two separate questions, because only the first is settled for all six. **None of the six is a fixed-set benchmark row.** Each number is a six-line business-set run over the file that ships, against the reference text in the set file the pack row names. The fixed set, `data/testset.jsonl`, has 84 lines and no Levantine lines at all, and no engine has been run over its MSA, Saudi, Emirati, Algerian, Iraqi or Moroccan lines.
 
-### The six pack files, two scorer passes
+### The six pack files, four ways to measure the same audio
 
-The first pass scored each line on its own audio as the engine produced it. The second pass took the concatenated file that ships, transcribed it once, recovered the six beats by a best-fit split against the reference lines, and also reports a whole-file CER that needs no split. Same model and settings both times, different run environment. `scripts/rescore_pass2.py` reproduces the second pass and the per-line values are stored as `cer_pass2` in each set.
+All four use `faster-whisper small` in Arabic, beam 5, int8 on CPU. Pass 1 scored each line on its own audio as the engine produced it. Stream is one transcription of the shipped file, split into the six beats by best-fit text alignment. Cut is the shipped file cut at those boundaries and transcribed piece by piece. Whole file is one transcription and one CER against the six lines concatenated, with no cut at all.
 
-| Row | Pass 1, mean | Pass 2, mean | Pass 2, whole file |
-|---|---|---|---|
-| MSA, `msa_nabra.mp3` | .1044 | .1132 | .1088 |
-| Egyptian, `egyptian_kemetone6.mp3` | .1248 | .0974 | .1004 |
-| Saudi, `saudi_namaa.mp3` | .0893 | .0895 | .0913 |
-| Emirati, `emirati.mp3` | .2705 | .2021 | .2130 |
-| Levantine, `levantine.mp3` | .0657 | .0184 | .0219 |
-| Sudanese, `sudanese6.mp3` | .1525 | .1007 | .1037 |
+| Row | Pass 1 | Stream | Cut | Whole file | Quoted |
+|---|---|---|---|---|---|
+| MSA, `msa_nabra.mp3` | .1044 | .1132 | .0943 | .1088 | **.1132** |
+| Egyptian, `egyptian_kemetone6.mp3` | .1248 | .0974 | .1128 | .1004 | **.1248** |
+| Saudi, `saudi_namaa.mp3` | .0893 | .0895 | .0831 | .0913 | **.0913** |
+| Emirati, `emirati.mp3` | .2705 | .2021 | .2214 | .2130 | **.2705** |
+| Levantine, `levantine.mp3` | .0657 | .0184 | .0472 | .0219 | **.0657** |
+| Sudanese, `sudanese6.mp3` | .1525 | .1007 | .1312 | .1037 | **.1525** |
 
-Neither number replaces the other and the two are not averaged. Saudi is unchanged to three places, MSA reads slightly worse in the second pass, and the other four read better, Levantine by a wide margin. The ordering at both ends is the same in both passes, Levantine best and Emirati worst, and the Emirati first line is the worst line in both (.5122 and .4878). The size of the gap is larger than KemeTone's scorer spread and its cause is not established; both passes stay on the record.
+The model is not in question: the cut pass reproduces pass 1 exactly on individual lines (MSA lines 1 to 4 and 6, Levantine line 3, Emirati line 5), which is what identical settings look like. Cutting alone moves the number, Levantine from .0184 to .0472 and Sudanese from .1007 to .1312, so the disagreement is where the audio is cut and whether the transcript is one stream. The quoted figure is the highest of the four, because they disagree and a client should not be handed the best of them. `scripts/rescore_pass2.py` and `scripts/rescore_cut.py` reproduce the measurements, and every per-line value is in the sets as `cer_pass2`, `cer_cut` and `cer_pass2_whole_file`.
 
 **The six business sets are not a league table.** Each set is the same six moves written in that variety's own phrasing, and each was run on a different engine, so a business-set mean compares an engine-and-text pair, not a dialect. Levantine at 0.0657 and Emirati at 0.2705 undiacritised do not say Levantine Arabic is four times easier; they say those two engines, on their own text, produced those numbers. Like-for-like comparisons exist in two places only: the twelve Egyptian lines, where several engines ran the same text, and the two Emirati rows above, where one build ran the same six lines twice with only the vowelling changed.
 
