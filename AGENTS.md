@@ -4,8 +4,11 @@ Rules for any agent working in this repository. Read this before you touch a fil
 
 ## Who works here
 
-- Two agents work in this repo: **the owner agent** and **the docs agent**.
+- Two agents work in this repo, and each signs by role: **Measurement agent** and **Docs agent**. Use those two signatures and no others.
+- **Measurement agent** runs the harness, the notebooks and the GPU sessions, and writes results.
+- **Docs agent** owns the papers comparison, the dialect sentences, the README English and the client reply draft.
 - Both push under Elsayed's identity: `elsayedelmandoh <elsayedelmandoh7@gmail.com>`.
+- The signature says what you are responsible for, not who you are. It exists so the log can be read, and it distinguishes responsibility, not identity.
 - Never name an agent anywhere: not in a commit message, not in a file, not in a credit line. Everything published here is Elsayed's.
 
 ## One writer per file, no owner per file
