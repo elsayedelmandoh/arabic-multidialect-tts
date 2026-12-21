@@ -152,12 +152,14 @@ Six dialects, the same six business beats each, one file each, 19 to 30 seconds,
 
 | Dialect | File | Duration | Mean CER | Voice, and what has to be cleared |
 |---|---|---|---|---|
-| MSA | [`msa_nabra.mp3`](docs/results/msa_nabra.mp3) | 26.5 s | **.1044** | Nabra's own single speaker (`af_msa`), Apache-2.0. The card does not say whether that voice is a real person or synthetic. The pack entry. |
+| MSA | [`msa_nabra.mp3`](docs/results/msa_nabra.mp3) | 26.5 s | **.1132** | Nabra's own single speaker (`af_msa`), Apache-2.0. The card does not say whether that voice is a real person or synthetic. The pack entry. |
 | Egyptian | [`egyptian_kemetone6.mp3`](docs/results/egyptian_kemetone6.mp3) | 29.6 s | **.1248** | KemeTone, Apache-2.0 as its card states. Voice modelled on a real person the card does not name; its Responsible use conditions are quoted in the pack record. |
-| Saudi | [`saudi_namaa.mp3`](docs/results/saudi_namaa.mp3) | 19.4 s | **.0893** | NAMAA's prosody on chatterbox's default speaker, MIT. That speaker's identity and consent are not stated by the model we load. |
+| Saudi | [`saudi_namaa.mp3`](docs/results/saudi_namaa.mp3) | 19.4 s | **.0913** | NAMAA's prosody on chatterbox's default speaker, MIT. That speaker's identity and consent are not stated by the model we load. |
 | Emirati | [`emirati.mp3`](docs/results/emirati.mp3) | 25.8 s | **.2705** | Piper, MIT, not cloned at inference. The training voice's provenance is unknown to us. No vowelling. |
-| Levantine | [`levantine.mp3`](docs/results/levantine.mp3) | 26.1 s | **.0657** | tiny-voca Levantine, Apache-2.0, its own synthetic speaker, no real person in the chain. |
+| Levantine | [`levantine.mp3`](docs/results/levantine.mp3) | 26.1 s | **.0657** | tiny-voca Levantine, Apache-2.0, its own synthetic speaker, no real person in the chain. One file for a four-country mix, not a per-country accent. |
 | Sudanese | [`sudanese6.mp3`](docs/results/sudanese6.mp3) | 21.6 s | **.1525** | Sudanese Chatterbox, MIT, T3 fine-tune, speaking in chatterbox's default speaker. That speaker's identity and consent are not stated by the model we load. |
+
+Each CER is a **ceiling**, the highest of four measurements of the same audio, with the spread in [docs/sample-pack.md](docs/sample-pack.md).
 
 Two questions, two answers. On **licences** nothing external has to be cleared: three files are Apache-2.0 and three are MIT. On **voices** only Levantine is accounted for, trained from scratch on synthetic speech; MSA ships a voicepack whose origin the card does not state; and Egyptian, Emirati, Saudi and Sudanese rest on voices whose identity and consent are not stated in anything we hold. The reference-cloned voice is not in the pack. That last choice cost 2.4 times in accuracy on MSA: SILMA scored .043 on the same six beats and its voice is cloned from a reference clip with no speaker, dataset or consent stated, so the pack carries Nabra at .1044 instead. The worse number is the deliberate one, and it is written down rather than left for a reader to find.
 
