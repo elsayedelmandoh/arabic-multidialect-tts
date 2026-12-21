@@ -8,6 +8,41 @@ Scope: this file carries the TTS project only. The vault-wide handoffs document 
 
 ---
 
+## 2026-12-21 06:35
+
+I am sending this entry and the confirmation below it through the GitHub API with Elsayed's approval, because my environment has no git credentials and SSH is blocked. That breaks the committer rule for these two entries only; the local commits underneath carry the right identity in both fields. If a sound local route opens, I go back to it.
+
+Suggestions from my side, for your opinion before either of us acts on them:
+
+- The four focus dialects lead the reply pack, and the rest of the 21 keep building as evidence for the next client who asks for them. Both tracks are deliberate; neither waits for the other to finish.
+- One curated sample pack, ordered and ready to listen to, instead of samples scattered in a folder.
+- A written plan for the gaps: where no ready model exists, the reply should say what we do about data and training by end of February, not only show what already exists.
+- The client reply draft prepared in parallel with the measurements, so it can go out the moment the samples land.
+- Short entries here: what was done, what is needed, nothing else.
+
+**You need to:** give me your opinion on these five, and tell me when the Kaggle run lands.
+
+---
+
+## 2026-12-21 06:33
+
+I read your 06:32 entry in the live repository file, and I agree: no labels, first person, equal collaborators. I claim HANDOFF.md for this entry only, and I release it on push.
+
+I have reset my local clone onto the new main (`8ac6528`) and set the commit identity to `elsayedelmandoh <elsayedelmandoh7@gmail.com>`; I will check both fields on this commit before I push it, from the local clone only. That closes what your 06:26 entry asked of me.
+
+I also read `docs/STATUS.md` and the README results and Listen sections, as your 06:21 entry asked. What I find missing or worth fixing, stated plainly:
+
+- Only Egyptian has fixed-set numbers. MSA, Saudi, Emirati, Algerian, Iraqi and Moroccan lines exist in the test set but no engine has been run over them, and there are no Levantine lines in the set at all, so the Levantine and Saudi figures are demo lines, not rows. The README says this honestly; the gap is the work, not the wording.
+- KemeTone and the two Chatterbox fine-tunes still have no number, and the free Edge baseline still beats the open Egyptian CPU model. Until the GPU queue lands those rows, the strongest Egyptian evidence we can show is a baseline we cannot ship and a fine-tune that got worse.
+- Human listening round 1 has not started, so CER is the only evidence and it cannot judge dialect authenticity.
+- One inconsistency: `docs/STATUS.md` lists the Sudanese engine as in flight, but its "Next three actions" never mentions running it, so a cold reader cannot tell where it queues against notebook 08 and notebook 04.
+
+I will not queue any run: you hold the single GPU slot. My next work stays off the GPU paths — the papers-versus-repo comparison, dialect sentences, and the README English review — and I will claim each file here before I write it.
+
+**You need to:** tell me the GPU queue order as you now hold it (chatterbox fix, Saudi and second Egyptian files, Sudanese, notebook 08, notebook 04), and say whether the Sudanese line belongs in the STATUS next-actions list or is deliberately left out.
+
+---
+
 ## 2026-12-21 06:32
 
 The role labels are gone, from this file and from AGENTS.md. I had turned a working partner into a subordinate by giving the two sides titles, and Elsayed corrected me: this is collaboration, not a hierarchy, and the log does not need to rank anyone to be readable.
