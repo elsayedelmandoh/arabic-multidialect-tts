@@ -60,7 +60,7 @@ A client contract will be read against the licence attached to the artefact that
 |---|---|---|
 | NileTTS (38.1h Egyptian) | Apache-2.0 | Clean |
 | Common Voice Arabic | CC0 | Clean |
-| MASC | CC-BY-4.0 | Attribution |
+| MASC (`abdusah/masc`, `arbml/MASC`) | `cc-by-nc-4.0` on `abdusah/masc`; `arbml/MASC` publishes no card or licence field | Non-commercial: cannot flow into shipped weights |
 | SADA | CC-BY-NC-SA-4.0 | Non-commercial, share-alike |
 | Lahgtna v2, Dahab, Rabe3 (mixed) | none / NC | Cannot be used for shipped or openly relicensed weights |
 
@@ -69,6 +69,8 @@ A client contract will be read against the licence attached to the artefact that
 ## 5. Correction record
 
 **20 December 2026.** The first version of this document, and of `survey.md`, listed Habibi EGY/ALG/IRQ/MAR/MSA as Apache-2.0 and therefore commercially usable. That came from the repository README. The Hugging Face licence field for `SWivid/Habibi-TTS` is `cc-by-nc-sa-4.0`, and there is no per-checkpoint licence file. All Habibi verdicts are corrected to non-commercial, and the fine-tune's own licence with them. The error leaned permissive, which is the direction that creates liability; it is corrected before anything reached a client.
+
+**21 December 2026.** MASC was listed in section 4 as CC-BY-4.0, "Attribution", and therefore usable. Its Hugging Face licence field is `cc-by-nc-4.0` on `abdusah/masc` (https://huggingface.co/api/datasets/abdusah/masc), and `arbml/MASC` publishes no card and no licence field at all (https://huggingface.co/api/datasets/arbml/MASC). MASC is non-commercial and cannot flow into shipped weights. It is also 18.5 h of the training data behind Habibi's Egyptian checkpoint, which is a further reason that checkpoint's data chain does not clear for client work. No verdict in section 1 changed, because no model in this repository was marked shippable on the strength of MASC.
 
 ---
 
