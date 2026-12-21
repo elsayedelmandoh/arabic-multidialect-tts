@@ -63,7 +63,7 @@ So a client asking "can I use this?" gets a yes on the weights for all six, and 
 
 ## The Saudi row: two files, not two scores
 
-The pack file is `saudi_namaa.mp3` at **.0893**, per line .0732 / .0851 / .2222 / .0909 / .0312 / .0333. The number in the set records as `measured_cer`, **.0825** (per line .049 / .043 / .244 / .061 / .031 / .067), belongs to `saudi6.mp3`, the earlier generation that also loaded NAMAA's `s3gen` and `ve` weights, which the card never asks for. Same scorer, same method, same six beats, different audio, because the second run dropped those two weight sets. The pack quotes .0893 because that is the file that ships; `saudi6.mp3` stays in the folder as the intermediate, and each file has its own per-line scores in the set records.
+The pack file is `saudi_namaa.mp3`, quoted at **.0913** and no lower. The .0893 you will see beside it in the table and in the set records is its pass-1 per-line mean, per line .0732 / .0851 / .2222 / .0909 / .0312 / .0333, and the quoted .0913 is the whole-file measurement of the same audio, the highest of the four. The number in the set records as `measured_cer`, **.0825** (per line .049 / .043 / .244 / .061 / .031 / .067), belongs to `saudi6.mp3`, the earlier generation that also loaded NAMAA's `s3gen` and `ve` weights, which the card never asks for. Same scorer, same method, same six beats, different audio, because the second run dropped those two weight sets. The pack quotes .0913 because that is the file that ships and .0913 is the highest measurement of it; .0893 is its pass-1 mean and sits underneath, not in place of it; `saudi6.mp3` stays in the folder as the intermediate, and each file has its own per-line scores in the set records.
 
 ## Two spreads that look alike and are not
 
@@ -71,9 +71,9 @@ KemeTone's three figures, 0.1398, 0.1428 and 0.1505, are the same audio scored t
 
 ## Two MSA numbers, and why the pack carries the worse one
 
-The MSA entry is Nabra at **.1044** (per line .1538 / .0816 / .1200 / .0312 / .2121 / .0278). SILMA scored **.043** on the same six beats (per line .0426 / .0172 / .0317 / .0000 / .0476 / .1190), and it is not the pack entry: its voice is zero-shot cloned from `ar.ref.24k.wav`, published in the SILMA repository with no speaker, no dataset and no consent stated for that clip. Its file stays in the folder as `msa_silma6.mp3`, labelled as the higher-accuracy, reference-cloned comparison.
+The MSA entry is Nabra, quoted at **.1132**; its pass-1 per-line mean is .1044 (per line .1538 / .0816 / .1200 / .0312 / .2121 / .0278), and .1132 is the one-stream measurement of the same audio. SILMA's pass-1 per-line mean is **.043** on the same six beats (per line .0426 / .0172 / .0317 / .0000 / .0476 / .1190), and it is not the pack entry: its voice is zero-shot cloned from `ar.ref.24k.wav`, published in the SILMA repository with no speaker, no dataset and no consent stated for that clip. Its file stays in the folder as `msa_silma6.mp3`, labelled as the higher-accuracy, reference-cloned comparison.
 
-The swap cost 2.4 times in ASR accuracy. That is stated here next to the number rather than left out, because a reader who finds .043 later would otherwise be right to think it was missed. We chose the clean chain over the better score.
+The swap cost 2.4 times in ASR accuracy, comparing pass-1 means like for like (.1044 against .043). That is stated here next to the number rather than left out, because a reader who finds .043 later would otherwise be right to think it was missed. We chose the clean chain over the better score.
 
 ## Two Egyptian numbers that must not be confused
 

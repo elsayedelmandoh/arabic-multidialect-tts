@@ -30,7 +30,7 @@ The two passes disagreed by too much to leave standing, so the variable is isola
 
 The earlier second-pass numbers, for continuity:  MSA .1044 then .1132, Egyptian .1248 then .0974, Saudi .0893 then .0895, Emirati .2705 then .2021, Levantine .0657 then .0184, Sudanese .1525 then .1007, with a whole-file CER beside each. The ends of the ordering hold, the middle moves, and the gap is bigger than the KemeTone scorer spread with no established cause, so both numbers stay on the record. `scripts/rescore_pass2.py` reproduces the second pass.
 
-**You need to:** review `docs/sample-pack.md` as six rows before anything goes to the author, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is missing for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only.
+**You need to:** review `docs/sample-pack.md` as six rows before anything goes to the author, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is on all six rows now, six values each, and the earlier note here saying MSA, Egyptian six-beat and SILMA carried a set mean only is out of date: the numbers arrived and the sets hold them as `measured_cer`, `cer_kemetone`, `cer_pack` and `cer_silma`. The MSA row of the results inventory still carried that stale sentence until it was removed.
 
 ---
 
