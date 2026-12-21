@@ -24,8 +24,30 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 | MSA | `silma-ai/silma-tts` | Apache-2.0 | not scored | - | - | `msa_silma.mp3` | 23.4 s sample transcribes cleanly and fluently. No CER: the MSA lines of the fixed set have not been run. |
 | Emirati | `vadimbelsky/arabic-emirati-female-piper` and others | MIT | not scored | - | - | - | Models exist with permissive licences; nothing has been generated or scored. |
 | Iraqi, Moroccan | `oddadmix/lahgtna-chatterbox-v1` | MIT | not scored | - | - | - | Blocked on the chatterbox S3Gen version conflict before scoring. |
-| Egyptian | `oddadmix/chatterbox-egyptian-v0` (`chatterbox_egy`) | MIT | fixed 12 lines | **20.90%** | - | - | Best line 3.90%, worst 47.92%. Grafted onto stock `ResembleAI/chatterbox` because its own `from_local` fails against the installed S3Gen: one s3gen tensor fell back to the stock value and it speaks in the stock model's default voice. These are the fine-tune's acoustic weights, not its packaged pipeline. Worse than KemeTone on the same twelve lines. |
-| Egyptian | `oddadmix/lahgtna-chatterbox-v1` (`lahgtna_v1`) | MIT | fixed 12 lines | **29.52%** | - | - | Best line 9.09%, worst 64.52%. Same graft and the same single s3gen fallback, same stock default voice. Worse than KemeTone and worse than `chatterbox-egyptian-v0` on the same twelve lines. |
+| Egyptian | `oddadmix/chatterbox-egyptian-v0` (`chatterbox_egy`) | MIT | fixed 12 lines | **20.90%**, range 3.90%-47.92% | - | `chatterbox_egy_EGY-01.wav` | A mean here hides the shape: respectable on short lines, falls apart on the long ones. Worst are EGY-01 (.4792) and EGY-02 (.4133), the two longest lines in the set; best is EGY-06 (.0390). Grafted onto stock `ResembleAI/chatterbox` because its own `from_local` fails against the installed S3Gen: one s3gen tensor fell back to the stock value and it speaks in the stock model's default voice, so this is the fine-tune's acoustic weights, not its packaged pipeline. |
+| Egyptian | `oddadmix/lahgtna-chatterbox-v1` (`lahgtna_v1`) | MIT | fixed 12 lines | **29.52%**, range 9.09%-64.52% | - | `lahgtna_v1_EGY-01.wav` | Same shape and worse: good on short lines, broken on long ones. Worst is EGY-10 (.6452), then EGY-01 (.5312) and EGY-11 (.4419); best is EGY-09 (.0909). Same graft, same single s3gen fallback, same stock default voice. Worst of the three Egyptian options on these lines. |
+
+## Per-line CER, the two MIT Egyptian fine-tunes
+
+A single mean on these two rows is misleading, so the per-line numbers are here. Both models are respectable on the short lines and fall apart on the long ones.
+
+| Line | chatterbox-egyptian-v0 | lahgtna-chatterbox-v1 |
+|---|---|---|
+| EGY-01 | 0.4792 | 0.5312 |
+| EGY-02 | 0.4133 | 0.3600 |
+| EGY-03 | 0.2447 | 0.1702 |
+| EGY-04 | 0.1000 | 0.1182 |
+| EGY-05 | 0.1321 | 0.2830 |
+| EGY-06 | 0.0390 | 0.2078 |
+| EGY-07 | 0.0874 | 0.1942 |
+| EGY-08 | 0.2619 | 0.2500 |
+| EGY-09 | 0.1212 | 0.0909 |
+| EGY-10 | 0.1452 | 0.6452 |
+| EGY-11 | 0.3721 | 0.4419 |
+| EGY-12 | 0.1125 | 0.2500 |
+| **Mean** | **0.2090** | **0.2952** |
+
+**Comparison limitation, and it matters.** Both of these ran grafted: their t3/s3gen/ve on stock `ResembleAI/chatterbox`, with one s3gen tensor falling back to the stock value, and speaking in the stock model's default voice. KemeTone's 0.1398 came from its own kokoro pipeline with no chatterbox anywhere in it. So KemeTone's number is comparable to the benchmark's other rows, but **not strictly comparable to these two**, and the three numbers should not be read as measured the same way.
 
 ## Audio in this folder
 
@@ -40,8 +62,10 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 | `saudi6.mp3` | Saudi | NAMAA Saudi, MIT | 20.18 s |
 | `sudanese6.mp3` | Sudanese | sudanese-chatterbox, MIT | 21.62 s |
 | `egyptian_ali.mp3` | Egyptian | AliAbdallah Chatterbox, Apache-2.0 | 23.82 s |
+| `chatterbox_egy_EGY-01.wav` | Egyptian | chatterbox-egyptian-v0, MIT, grafted | 6.96 s |
+| `lahgtna_v1_EGY-01.wav` | Egyptian | lahgtna-chatterbox-v1, MIT, grafted | 7.50 s |
 
-All nine files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
+The two `EGY-01` files are the worst-scoring line of each of those runs (CER .4792 and .5312), kept so the failure can be listened to rather than only read. All eleven files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
 
 ## The sets
 
