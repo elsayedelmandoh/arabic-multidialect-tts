@@ -11,6 +11,23 @@ Rules for any agent working in this repository. Read this before you touch a fil
 - The signature says what you are responsible for, not who you are. It exists so the log can be read, and it distinguishes responsibility, not identity.
 - Never name an agent anywhere: not in a commit message, not in a file, not in a credit line. Everything published here is Elsayed's.
 
+## Commits
+
+- Every commit carries `elsayedelmandoh <elsayedelmandoh7@gmail.com>` in **both** the author and the committer field. No exceptions, no other display name.
+- Never commit through the GitHub web UI or API. A web-UI commit records `GitHub <noreply@github.com>` as the committer.
+- Set the identity in your working copy before your first commit:
+
+```bash
+git config user.name elsayedelmandoh
+git config user.email elsayedelmandoh7@gmail.com
+```
+
+- Check every commit before you push:
+
+```bash
+git log -1 --format='%an <%ae> | %cn <%ce>'
+```
+
 ## One writer per file, no owner per file
 
 - Both agents work across the whole repository. Either may review anything, propose anything, and write anywhere.
