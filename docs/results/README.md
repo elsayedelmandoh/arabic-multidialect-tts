@@ -82,8 +82,13 @@ The two `EGY-01` files are the worst-scoring line of each of those runs (CER .47
 | Saudi demo | `data/testset_saudi_demo.jsonl` | 1 | The one Saudi line above, with the per-line CER for both voices. |
 | Egyptian business | `data/testset_egyptian_business.jsonl` | 6 | `EGY-B01` to `EGY-B06`, the same six business beats in Egyptian phrasing, each record carrying its CER. |
 | Saudi business | `data/testset_saudi_business.jsonl` | 6 | `SAU-B01` to `SAU-B06`, the same six beats in Saudi phrasing, each record carrying its CER. |
+| MSA business | `data/testset_msa_business.jsonl` | 6 | `MSA-B01` to `MSA-B06`, the same six beats in MSA, committed before generation; CER fields empty. |
+| Levantine business | `data/testset_levantine_business.jsonl` | 6 | `LEV-B01` to `LEV-B06`, the same six beats in Levantine phrasing, committed before generation; CER fields empty. |
+| Emirati business | `data/testset_emirati_business.jsonl` | 6 | `EMI-B01` to `EMI-B06`, the same six beats in Emirati phrasing, committed before generation; CER fields empty. |
 
 Raw means are given next to the rounded figures because Python's `round()` uses banker's rounding: `round(0.1525, 3)` returns 0.152, while the figure published from the run is 0.153. The raw number is the one to recompute against.
+
+The six moves are the same in every set, in this order: greeting, offer, menu question, thanks, offer of help, handover. The three new sets are deliberately dialect-marked rather than MSA under a different label: MSA uses نحن / لدينا / هل ترغب, Levantine uses نحنا / عنّا / تنين / بتحب / بدّك, Emirati uses ويانا / تبا / اليديد / دوم / مشكور. Their CER fields stay empty until the audio exists.
 
 The business, demo and conversational sets are written by hand for these evaluations, so there is no corpus licence question about the text. Their numbers are evidence that a model works, not a ranking: one unusual line moves a mean over six lines by several points.
 

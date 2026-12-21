@@ -18,3 +18,4 @@ Files:
 
 - `sudanese.txt` - Sudanese Arabic (Khartoum), written for the `MuntasirElagami/sudanese-chatterbox` evaluation.
 - `../testset_sudanese.jsonl` - the same four lines in the harness record shape, so a run needs no special case.
+- `msa_business.txt`, `levantine_business.txt`, `emirati_business.txt` - the six-beat business pack for those dialects, committed before generation with their CER fields empty.
