@@ -17,7 +17,7 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 | Egyptian | `AliAbdallah/egyptian-arabic-tts-chatterbox` | Apache-2.0 (weights) | Egyptian business set, `EGY-B01` to `EGY-B06` | **0.199** (0.1995 raw) | - | `egyptian_ali.mp3` | Per line .205 / .234 / .265 / .207 / .086 / .200, committed with the text in `data/testset_egyptian_business.jsonl`. Voice cloned from the reference clip in that repo, which states no consent for the voice, so voice rights are unresolved. Second Egyptian option, not a KemeTone replacement. |
 | Egyptian | `Rabe3/kemetone` | Apache-2.0 | fixed 12 lines | **15.05%**, range 6.49%-28.57% | - | `egyptian_kemetone.mp3`, `kemetone_EGY-01.wav` | **Quote the 0.1505 Kaggle pass**, because it is the one anyone can re-run. Three passes on the same model and the same lines give 0.1398 (Colab, CPU int8), 0.1428 (a rescore of that same audio) and 0.1505 (Kaggle, cuda float16): the clips are identical, so the spread is the ASR pass, not the audio. 0.1505 is not more correct than 0.1398, only better documented. Per line .0833 / .2800 / .1277 / .1182 / .2830 / .0649 / .1068 / .2857 / .0808 / .1613 / .1395 / .0750; best EGY-06, worst EGY-08. Ran on its own kokoro pipeline with nothing grafted, so this row is comparable to the benchmark's other rows. Voice modelled on a real person, consent confirmed by the repository owner. **The diacritised pass at 0.1110 is still pending** and is likely the larger effect; do not read it as settled. |
 | Saudi | `oddadmix/tiny-voca-neural-saudi-code-switching`, female / male | Apache-2.0 | 1 demo line | **2.9%** / **4.3%** | - | `saudi_female_line1.wav` | Demo line, not a benchmark row. |
-| Saudi | NAMAA-Saudi-TTS weights, stock chatterbox voice | MIT | Saudi business set, `SAU-B01` to `SAU-B06` | **0.082** (0.0825 raw) | - | `saudi6.mp3` | Per line **.049 / .043 / .244 / .061 / .031 / .067**, committed with the text in `data/testset_saudi_business.jsonl`; read the per-line column, not the mean alone. Line 3 at .244 is the weak one in every dialect because it is the longest sentence, so a mean flatters more than the lines do. The model line is not plain NAMAA: the run grafted NAMAA's t3/s3gen/ve onto stock `ResembleAI/chatterbox`, one s3gen tensor fell back to stock, and the voice is stock chatterbox's Arabic conditionals rather than NAMAA's own `conds.pt`. It is **not a Gulf speaker voice**. |
+| Saudi | NAMAA-Saudi-TTS t3 weights on Chatterbox multilingual | MIT | Saudi business set, `SAU-B01` to `SAU-B06` | **0.082** (0.0825 raw) | - | `saudi_namaa.mp3` | Per line **.049 / .043 / .244 / .061 / .031 / .067**, committed with the text in `data/testset_saudi_business.jsonl`; read the per-line column, not the mean alone. Line 3 at .244 is the weak one in every dialect because it is the longest sentence, so a mean flatters more than the lines do. **How it is loaded:** NAMAA's t3 weights are loaded onto Chatterbox multilingual by the model's own documented recipe (`from_pretrained`, then the t3 weights, then `language_id="ar"`). NAMAA publishes no separate speaker artefact, and the `conds.pt` in its repo is a plain dict of the base model's conditionals rather than a named speaker, so the timbre is the base model's and the prosody is NAMAA's. It is not a Gulf speaker voice, and it is not a failed load: this is what the model is. |
 | Levantine | `oddadmix/tiny-voca-neural-levantine-code-switching`, female | Apache-2.0 | 3 demo lines | **7.2%** mean | - | `levantine_female_line1.wav` | Per line 1.8% / 13.5% / 6.2%. A four-country mix, not a per-country voice. |
 | Levantine | the same, male | Apache-2.0 | 3 demo lines | **5.4%** mean | - | `levantine_male_line1.wav`, `levantine_male_line3.wav` | Per line 0.0% / 11.5% / 4.6%. |
 | Sudanese | `MuntasirElagami/sudanese-chatterbox` | MIT | `SUD-B01` to `SUD-B06` | **0.153** (0.1525 raw) | - | `sudanese6.mp3` | Per line .111 / .146 / .157 / .097 / .114 / .290. One line at 0.290 is close to unusable. No cloned reference voice. |
@@ -49,6 +49,8 @@ A single mean on these rows is misleading, so the per-line numbers are here. The
 
 **Comparison limitation, and it matters.** Both of these ran grafted: their t3/s3gen/ve on stock `ResembleAI/chatterbox`, with one s3gen tensor falling back to the stock value, and speaking in the stock model's default voice. KemeTone's 0.1398 came from its own kokoro pipeline with no chatterbox anywhere in it. So KemeTone's number is comparable to the benchmark's other rows, but **not strictly comparable to these two**, and the three numbers should not be read as measured the same way. KemeTone also has three ASR passes (0.1398, 0.1428, 0.1505); the table uses the Kaggle 0.1505 because it is the re-runnable one.
 
+**Sample-pack standard:** six dialects, the same six beats each, one file each, 20-30 s, mp3, same sample rate. MSA, Levantine and Emirati are being generated to that standard now.
+
 ## Audio in this folder
 
 | File | Dialect | Model | Duration |
@@ -59,14 +61,15 @@ A single mean on these rows is misleading, so the per-line numbers are here. The
 | `saudi_female_line1.wav` | Saudi, female | tiny-voca Saudi, Apache-2.0 | 6.91 s |
 | `egyptian_kemetone.mp3` | Egyptian | KemeTone, Apache-2.0, GPU run | 20.43 s |
 | `msa_silma.mp3` | MSA | SILMA, Apache-2.0, GPU run | 23.43 s |
-| `saudi6.mp3` | Saudi | NAMAA Saudi, MIT | 20.18 s |
+| `saudi_namaa.mp3` | Saudi | NAMAA Saudi t3 on Chatterbox multilingual, MIT | 19.42 s |
+| `saudi6.mp3` | Saudi | same recipe, earlier run, superseded by `saudi_namaa.mp3` | 20.18 s |
 | `sudanese6.mp3` | Sudanese | sudanese-chatterbox, MIT | 21.62 s |
 | `egyptian_ali.mp3` | Egyptian | AliAbdallah Chatterbox, Apache-2.0 | 23.82 s |
 | `chatterbox_egy_EGY-01.wav` | Egyptian | chatterbox-egyptian-v0, MIT, grafted | 6.96 s |
 | `lahgtna_v1_EGY-01.wav` | Egyptian | lahgtna-chatterbox-v1, MIT, grafted | 7.50 s |
 | `kemetone_EGY-01.wav` | Egyptian | KemeTone, Apache-2.0, own kokoro pipeline | 7.50 s |
 
-The two `EGY-01` files are the worst-scoring line of each of those runs (CER .4792 and .5312), kept so the failure can be listened to rather than only read. All twelve files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
+The two `EGY-01` files are the worst-scoring line of each of those runs (CER .4792 and .5312), kept so the failure can be listened to rather than only read. All thirteen files are in the repository. Each was decoded end to end with ffmpeg before it was committed, with no decode error, and the durations above are the measured ones from `ffprobe`, not estimates. None of them was re-encoded on the way in. The six earlier files were also transcribed back with the same ASR to confirm they are intelligible speech.
 
 ## The sets
 

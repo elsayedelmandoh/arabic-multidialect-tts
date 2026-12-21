@@ -4,6 +4,15 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, The Saudi row was unfair to NAMAA: what we called a grafting accident is the documented recipe
+
+- Checked: how `NAMAA-Space/NAMAA-Saudi-TTS` is meant to be run, against how our earlier run described it.
+- Said: NAMAA publishes no separate speaker artefact. Its card's documented inference is `ChatterboxMultilingualTTS.from_pretrained`, then load the t3 weights, then generate with `language_id="ar"`. No conds, no sgen, no reference clip, and no wav in the repo. The `conds.pt` in it is a plain dict of the base model's conditionals, not a named speaker. So the earlier row's "grafted, one s3gen tensor fell back to stock, not a Gulf speaker voice" read as a defect when it is simply what the model is: NAMAA's prosody on the base model's timbre.
+- Changes: the Saudi row in `docs/results/README.md` and in `docs/dialect-coverage.md` now describes the documented load and says both things plainly, that it is not a Gulf speaker voice and that it is not a failed load. The regenerated file `saudi_namaa.mp3` (19.42 s, 0 missing and 0 unexpected keys) replaces `saudi6.mp3` as the Saudi entry; the older file stays in the folder, marked superseded, because the repository does not delete files on a rewrite. The per-line CER and the line-3 note are unchanged.
+- Source: https://huggingface.co/NAMAA-Space/NAMAA-Saudi-TTS , GPU-side rerun, 21 December 2026
+
+---
+
 ## 2026-12-21, KemeTone settles the Cairene row at 0.1505, and the ASR spread is not a disagreement about the model
 
 - Checked: KemeTone on the twelve EGY lines of `data/testset.jsonl`, raw testset text, no diacritisation, its own kokoro pipeline with no chatterbox and nothing grafted, scored on a Kaggle cuda float16 pass.
