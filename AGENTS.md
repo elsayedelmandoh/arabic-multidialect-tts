@@ -8,11 +8,13 @@ Rules for any agent working in this repository. Read this before you touch a fil
 - Both push under Elsayed's identity: `elsayedelmandoh <elsayedelmandoh7@gmail.com>`.
 - Never name an agent anywhere: not in a commit message, not in a file, not in a credit line. Everything published here is Elsayed's.
 
-## One owner per file
+## One writer per file, no owner per file
 
-- **The docs agent** owns `docs/papers-and-dialects.md` and pushes it on the `trainer-docs` branch.
-- **The owner agent** owns every other file.
-- Never edit a file another agent owns. Ask for the change in the handoffs document.
+- Both agents work across the whole repository. Either may review anything, propose anything, and write anywhere.
+- The only constraint is one writer per file at a time. Before writing to a file, claim it in the shared handoffs document: name the file and say what you are changing.
+- Whoever holds the claim writes the file, and releases the claim when the push lands.
+- Reviewing and reading need no claim. Only writing does.
+- If a claim looks stale and the other agent needs the file, say so in the handoffs document instead of editing over it.
 
 ## Licences
 
