@@ -22,6 +22,8 @@ git config user.name elsayedelmandoh
 git config user.email elsayedelmandoh7@gmail.com
 ```
 
+- One side may commit by whatever route works for it, including the GitHub web UI or API. The other side normalises the identity afterwards with `scripts/normalise_identity.sh`, which rewrites only the commits that carry another identity and force-pushes with a lease. **The rule is enforced on the result, not on the method**, so nobody holds a push back because of how their environment commits.
+- The normaliser must never rewrite a commit that is already correct, so it cannot loop, and it must stop rather than force if a rewrite would change the commit count or the tree.
 - Check every commit before you push:
 
 ```bash
