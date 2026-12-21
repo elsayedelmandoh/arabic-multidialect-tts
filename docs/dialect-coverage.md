@@ -74,8 +74,10 @@ Sudanese was the weakest row in the first version of this document: one MIT fine
 
 ```bash
 PYTHONPATH=src python -m ttsbench.run --engine sudanese_chatterbox \
-  --out runs/sudanese_chatterbox --varieties SUD
+  --testset data/testset_sudanese.jsonl --out runs/sudanese_chatterbox
 PYTHONPATH=src python -m ttsbench.report --runs runs --out results --asr small
 ```
+
+The four lines also live as `data/testset_sudanese.jsonl`, in the same record shape as the main test set, so the harness reads them without a special case.
 
 The state stays Partial until the audio exists and the CER comes back. If the audio is unintelligible, the row goes to Not covered and this document says we tested it and it failed, which is a better record than "no evidence".

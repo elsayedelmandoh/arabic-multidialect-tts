@@ -17,3 +17,4 @@ Rules:
 Files:
 
 - `sudanese.txt` - Sudanese Arabic (Khartoum), written for the `MuntasirElagami/sudanese-chatterbox` evaluation.
+- `../testset_sudanese.jsonl` - the same four lines in the harness record shape, so a run needs no special case.
