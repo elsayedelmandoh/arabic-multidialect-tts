@@ -4,6 +4,15 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, The Saudi business set is committed, and the model line is not plain NAMAA
+
+- Checked: the six Saudi business beats that produced the NAMAA 0.082, now committed with their text and per-line CER.
+- Said: per line .049 / .043 / .244 / .061 / .031 / .067, mean 0.082, ids `SAU-B01` to `SAU-B06`. The run grafted NAMAA's t3/s3gen/ve onto stock `ResembleAI/chatterbox`; one s3gen tensor fell back to stock and the voice is stock chatterbox's Arabic conditionals rather than NAMAA's own `conds.pt`. Line 3 at .244 is the longest sentence and the weak one in every dialect, so the mean flatters more than the per-line column does.
+- Changes: `data/sentences/saudi_business.txt` and `data/testset_saudi_business.jsonl` are committed, the results inventory names the set and the grafted model line, and the coverage row carries both the per-line numbers and the voice caveat. With the Egyptian and Sudanese sets already in, every published business figure now reproduces from the repo.
+- Source: GPU-side run, 21 December 2026; `data/testset_saudi_business.jsonl`
+
+---
+
 ## 2026-12-21, KemeTone has a twelve-line number, and it is not final
 
 - Checked: KemeTone (`Rabe3/kemetone`, Apache-2.0) generated in a Colab pass over the twelve Egyptian lines of `data/testset.jsonl` and scored with the benchmark ASR.
