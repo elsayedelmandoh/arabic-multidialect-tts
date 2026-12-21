@@ -4,6 +4,13 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21 — KemeTone fine-tune notebook written, with assertions at every swap
+
+- Checked: kokoro-deutsch and tts-finetune-recipes structure, KemeTone config.json vocab, example.py inference signature.
+- Said: training needs (a) kemetone.pth converted to a net-keyed dict with the module. prefix stripped, (b) KemeTone 178-symbol config.json, (c) phonemes from EgyptianG2P rather than misaki.
+- Changes: notebooks/05_kemetone_finetune_colab.ipynb asserts parameter count and decoder keys on the converted checkpoint, asserts every G2P symbol exists in the vocab on 50 clips, runs a one-epoch stage-1 dry run before the bounded full run, then scores 12 Egyptian lines. notebooks/06_habibi_12lines_colab.ipynb gives the Habibi fine-tune the same 12-line scoring. Neither has been executed on a GPU.
+- Source: local notebooks 05 and 06
+
 ## 2026-12-20 — No Egyptian diacritiser exists, and accuracy cannot be measured
 
 - Checked: CAMeL Tools repo licence, CATT, Shakkelha; NileTTS metadata for gold diacritics.
