@@ -4,6 +4,20 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21 — Systematic sweep replaces the keyword search
+
+- Checked: 30+ artefacts queried individually at the HF API (Arabic-first per dialect, multilingual with Arabic, and non-weight baselines).
+- Said: the commercially usable Arabic-dialect set is KemeTone (Apache, EGY), Nabra (Apache, MSA), NAMAA-Saudi-TTS v1 (MIT), oddadmix/chatterbox-egyptian-v0 (MIT), oddadmix/lahgtna-chatterbox-v1 (MIT), ehabnegm/lahgtna-omnivoice-egyptian (Apache), AliAbdallah/egyptian-arabic-tts-chatterbox (Apache), oddadmix/tiny-voca-neural-egyptian-code-switching (Apache, CPU). Non-commercial: every Habibi checkpoint (field cc-by-nc-sa-4.0), Replica-Harf-EG/SA/SY (custom non-commercial, 481k downloads on EG alone), NAMAA-Saudi-TTS-V2 (NC), XTTS-v2, MMS. No licence at all: gijl/level-tts-ar, k2-fsa/OmniVoice, lahgtna-omnivoice-v2.
+- Changes: docs/model-sweep.md is the new table with per-dialect picks and an explicit "could not verify" section.
+- Sources: https://huggingface.co/api/models/tokenaii/Replica-Harf-EG , https://huggingface.co/api/models/NAMAA-Space/NAMAA-Saudi-TTS , https://huggingface.co/api/models/oddadmix/chatterbox-egyptian-v0
+
+## 2026-12-21 — Habibi fine-tune made Egyptian CER worse
+
+- Checked: the Colab run of notebook 01 on four Egyptian lines, scored by faster-whisper.
+- Said: base Habibi-EGY CER 5.6%, fine-tuned 8.8% on the same lines and the same reference voice. The fine-tune degraded intelligibility.
+- Changes: recorded as the honest result; the research demo's README will say the fine-tune did not help, and the commercial path moves to KemeTone and to permissive cloning rather than more Habibi training.
+- Source: notebook 01 output (Colab run, 21 Dec)
+
 ## 2026-12-21 — A sellable Egyptian voice may not need training at all
 
 - Checked: which permissive engines can clone, and what audio is licensed to clone from.

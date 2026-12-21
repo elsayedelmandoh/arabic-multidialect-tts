@@ -36,6 +36,7 @@ The honest headline: **no open model covers all 21 Arabic varieties.** Habibi ex
 | Model survey | 13 models, licences, dialect coverage, training data, citations | complete, [docs/survey.md](docs/survey.md) |
 | Licence review | what can be shipped to a paying client and what cannot | complete, [docs/licence-review.md](docs/licence-review.md) |
 | Findings log | every verified fact with date, check and source | running, [docs/findings.md](docs/findings.md) |
+| Model sweep | every Arabic-capable TTS artefact, licence field, dialect claim, commercial verdict | 21 Dec, [docs/model-sweep.md](docs/model-sweep.md) |
 | Benchmark harness | fixed test set, per-engine runners, CER/WER/RTF, per-dialect table | code complete, runs in progress |
 | Egyptian fine-tune | Habibi-EGY + NileTTS, Colab notebook, samples | notebook ready, first run in progress |
 | Voice cloning check | one reference voice, several engines, speaker similarity | code complete, run in progress |
