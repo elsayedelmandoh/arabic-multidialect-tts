@@ -23,7 +23,7 @@ Checked 21 December 2026.
 | Palestinian | Levant | the Levantine mix | Apache-2.0 | Yes | **Partial** | Mix only. |
 | Iraqi | Mesopotamia | `oddadmix/lahgtna-chatterbox-v1` | MIT | Yes | **Partial** | A cloning model that lists Iraqi among its dialects. Needs a reference clip whose own rights are separate, and it is not yet scored. |
 | Moroccan (Darija) | Maghreb | `oddadmix/lahgtna-chatterbox-v1` | MIT | Yes | **Partial** | Same cloning caveat. No Moroccan-only checkpoint is public. |
-| Sudanese | Sudan | `MuntasirElagami/sudanese-chatterbox` | MIT | Yes | **Partial** | MIT fine-tune exists, but zero downloads and no evidence anyone has run it. Would need a licensed reference clip. |
+| Sudanese | Sudan | `MuntasirElagami/sudanese-chatterbox` | MIT | Yes | **Partial, in test** | MIT fine-tune of `lahgtna-chatterbox-v1` on 4.7 h of openly licensed Sudanese speech. The author reports Whisper CER 0.264 against 0.474 for its base and 0.126 for real Sudanese speech; those are the author's numbers, not ours. We are testing it now: four hand-written Sudanese sentences in `data/sentences/sudanese.txt`, engine `sudanese_chatterbox` in the harness, one command on the GPU slot. |
 | Algerian | Maghreb | none | - | - | **Not covered** | The only Algerian checkpoint is Habibi `Specialized/ALG`, and its weights artefact is `cc-by-nc-sa-4.0`. |
 | Tunisian | Maghreb | `amenIKh/Tunisian_TTS` | **no licence field** | No | **Not covered** | A model with no declared licence cannot be sold, whatever it does. |
 | Libyan | Maghreb | none found | - | - | **Not covered** | No TTS artefact for Libyan Arabic was found in the sweep. |
@@ -62,3 +62,20 @@ The family we already had a foothold in. Every Arabic checkpoint in it declares 
 1. A permissive Iraqi, Algerian, Tunisian, Libyan, Yemeni, Qatari, Kuwaiti or Bahraini checkpoint. None exists today; this is a data and training gap, not a licensing puzzle.
 2. Written clarification from the Habibi authors. Their weights artefact is `cc-by-nc-sa-4.0` on every checkpoint including `Specialized/ALG`, and no per-checkpoint licence file exists, so the card's Apache prose does not unlock Algerian coverage.
 3. A licence declaration on `amenIKh/Tunisian_TTS`. One line in that card would move Tunisian from Not covered to Partial, and it is worth asking for.
+
+## Sudanese: the test now queued
+
+Sudanese was the weakest row in the first version of this document: one MIT fine-tune, no usage record. It is now being tested rather than merely unproven.
+
+- Sentences: `data/sentences/sudanese.txt`, four beats in Khartoum Arabic, written by hand, not MSA.
+- Engine: `sudanese_chatterbox` in `src/ttsbench/engines.py`. The repo ships only the T3 weights and loads on top of stock `ResembleAI/chatterbox`, so it does **not** inherit the S3Gen version conflict that blocks `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1`.
+- No reference clip is committed. The adapter runs with the base model's own voice, because the demo voices in the model repo carry no stated consent for reuse and a cloned voice would need its own licensed reference.
+- One command when the GPU slot frees:
+
+```bash
+PYTHONPATH=src python -m ttsbench.run --engine sudanese_chatterbox \
+  --out runs/sudanese_chatterbox --varieties SUD
+PYTHONPATH=src python -m ttsbench.report --runs runs --out results --asr small
+```
+
+The state stays Partial until the audio exists and the CER comes back. If the audio is unintelligible, the row goes to Not covered and this document says we tested it and it failed, which is a better record than "no evidence".

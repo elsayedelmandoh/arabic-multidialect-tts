@@ -426,6 +426,63 @@ class ChatterboxCheckpointEngine(Engine):
         sf.write(out_path, wav.squeeze(0).cpu().numpy(), self.model.sr)
 
 
+class SudaneseChatterboxEngine(Engine):
+    """Sudanese Chatterbox v0.1 (MuntasirElagami/sudanese-chatterbox), MIT.
+
+    The repo ships only the T3 weights: it loads on top of stock ResembleAI/chatterbox and
+    replaces model.t3, so it does not inherit the lahgtna S3Gen version conflict that blocks
+    the other two Chatterbox fine-tunes. It clones from a 6-10 s reference clip; this adapter
+    runs with no reference clip by default, so the voice is the base model's own. Any
+    reference clip needs the speaker's consent, which is why none is committed here.
+    """
+
+    REPO = "MuntasirElagami/sudanese-chatterbox"
+    WEIGHTS = "t3_mtl23ls_v2.safetensors"
+    LANGUAGE = "sd"
+
+    def __init__(self):
+        self.info = EngineInfo(
+            name="sudanese_chatterbox",
+            model=self.REPO,
+            licence="MIT",
+            commercial_ok=True,
+            dialects="Sudanese Arabic (Khartoum), language_id sd",
+            source=f"https://huggingface.co/{self.REPO}",
+        )
+        self.model = None
+
+    def load(self) -> None:
+        import torch
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        from huggingface_hub import hf_hub_download
+        from safetensors.torch import load_file
+
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        model = ChatterboxMultilingualTTS.from_pretrained(device=device)
+        weights = hf_hub_download(self.REPO, self.WEIGHTS)
+        model.t3.load_state_dict(load_file(weights, device=device))
+        model.t3.eval()
+        self.model = model
+
+    def synth(self, text: str, out_path: str, ref_audio: str | None = None, ref_text: str | None = None) -> None:
+        import soundfile as sf
+
+        options = dict(
+            audio_prompt_path=ref_audio,
+            exaggeration=0.5,
+            temperature=0.8,
+            cfg_weight=0.5,
+        )
+        try:
+            wav = self.model.generate(text=text, language_id=self.LANGUAGE, **options)
+        except (KeyError, ValueError) as exc:
+            # The stock multilingual model does not know every language id. Say so loudly
+            # rather than switching silently, then fall back to Arabic.
+            print(f"warning: language_id '{self.LANGUAGE}' rejected ({exc}); falling back to 'ar'")
+            wav = self.model.generate(text=text, language_id="ar", **options)
+        sf.write(out_path, wav.squeeze(0).cpu().numpy(), self.model.sr)
+
+
 class DummyEngine(Engine):
     """Test double: writes a short tone. Used by the smoke test, never in results."""
 
@@ -477,10 +534,13 @@ def build(name: str) -> Engine:
         return ChatterboxCheckpointEngine(
             "oddadmix/chatterbox-egyptian-v0", "chatterbox_egy", "Egyptian (Cairene)"
         )
+    if name == "sudanese_chatterbox":
+        return SudaneseChatterboxEngine()
     if name == "lahgtna_v1":
         return ChatterboxCheckpointEngine(
             "oddadmix/lahgtna-chatterbox-v1",
             "lahgtna_v1",
+    "sudanese_chatterbox",
             "Egyptian, Saudi, Moroccan, Iraqi",
         )
     if name.startswith("tinyvoca_"):

@@ -4,6 +4,15 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Sudanese Chatterbox: the card reports numbers, we have not verified them yet
+
+- Checked: `MuntasirElagami/sudanese-chatterbox`, the only Sudanese TTS artefact found in the sweep. Licence field, file list and card read at the HF API.
+- Said: `mit`, `language: apd` (Sudanese Arabic), base model `oddadmix/lahgtna-chatterbox-v1`, fine-tuned on 4.7 h of openly licensed Sudanese speech. The card reports Whisper CER 0.264 for this model against 0.474 for its base and 0.126 for real Sudanese speech, on 50 sentences in four voices held out of training. The repo ships **only** `t3_mtl23ls_v2.safetensors`, and the card's own usage loads stock `ChatterboxMultilingualTTS.from_pretrained` and replaces `model.t3`, which means it sidesteps the S3Gen version conflict that blocks the other two Chatterbox fine-tunes.
+- Changes: the engine `sudanese_chatterbox` is in the harness and `data/sentences/sudanese.txt` holds four hand-written Khartoum-Arabic lines, so the evaluation is one command when the GPU slot frees. The coverage row is now "Partial, in test" rather than "unproven". Nothing in the repo repeats the card's CER figures as ours: they are labelled as the author's.
+- Sources: https://huggingface.co/api/models/MuntasirElagami/sudanese-chatterbox , https://huggingface.co/MuntasirElagami/sudanese-chatterbox
+
+---
+
 ## 2026-12-21, KemeTone works on a GPU and failed on a CPU, and both halves are the record
 
 - Checked: KemeTone (`Rabe3/kemetone`, Apache-2.0) generated on a GPU and again on a CPU, then transcribed with `faster-whisper small`.

@@ -35,6 +35,7 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 ## In flight
 
 - Notebook 08, the two MIT Chatterbox fine-tunes scored on the 12 Egyptian lines. Written, not yet run to completion.
+- Sudanese: the MIT `sudanese-chatterbox` fine-tune is wired as engine `sudanese_chatterbox`, with four hand-written Khartoum sentences in `data/sentences/sudanese.txt`. One command on the GPU slot, then the coverage row takes whatever the evidence says.
 
 ## Blocked
 
