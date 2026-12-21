@@ -4,6 +4,16 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Three six-line business results: Saudi 0.082, Sudanese 0.153, Egyptian AliAbdallah 0.199
+
+- Checked: three models generated on the GPU side over six-line business sets, every file decoded end to end with ffmpeg, scored with the same `faster-whisper small` pass as the other rows.
+- Said: `NAMAA-Space/NAMAA-Saudi-TTS` (MIT) mean CER 0.082 over six business beats, per line .049 / .043 / .244 / .061 / .031 / .067, 20.18 s of audio; its voice is stock chatterbox's Arabic conditionals with one s3gen tensor fallen back to stock, so it is not a Gulf speaker voice. `MuntasirElagami/sudanese-chatterbox` (MIT) mean 0.153 on the committed `SUD-B01` to `SUD-B06`, 21.62 s. `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0 weights) mean 0.199 over six beats, per line .205 / .234 / .265 / .207 / .086 / .200, 23.82 s; its voice is cloned from the reference clip published in that repo, which states no consent for the voice.
+- Changes: every measured number now lives in one inventory, `docs/results/README.md`, with its set, its ASR and whether its audio is in the repo. The Saudi and Egyptian rows of `docs/dialect-coverage.md` carry the new figures with their caveats. The demo sets behind the Levantine and Saudi numbers are committed as `data/testset_levantine.jsonl` and `data/testset_saudi_demo.jsonl`, so those numbers are reproducible rather than remembered.
+- Open: the three audio files are not in the repository yet. They were produced and delivered but not transferred here; the inventory lists them as pending so the gap is visible.
+- Sources: GPU-side runs, 21 December 2026; audio pending transfer
+
+---
+
 ## 2026-12-21, Sudanese passed: mean CER 0.153 over six Khartoum beats
 
 - Checked: `MuntasirElagami/sudanese-chatterbox` generated through the harness as engine `sudanese_chatterbox` and scored with the same `faster-whisper small` pass as every other row.
