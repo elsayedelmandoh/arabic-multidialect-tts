@@ -1,21 +1,31 @@
 # The sample pack
 
-Six dialects, the same six business beats each, one file each, 64 kbps mono 24 kHz, 19 to 30 seconds. The six beats are the same six moves in every file, in this order: greeting, offer, menu question, thanks, offer of help, handover.
+Six dialects, the same six business beats each, one file each, 64 kbps mono 24 kHz. The target length was 20 to 30 seconds: five files land inside it and Saudi is 19.4 s, because NAMAA speaks those six beats faster than the other five engines do. The exception is explained under Durations below, and the six beats are kept so the files stay comparable. The six beats are the same six moves in every file, in this order: greeting, offer, menu question, thanks, offer of help, handover.
 
-What each file is matters as much as how it scores, so the provenance sits in the row rather than in a separate section. Read the last column before you play anything: it says whose voice you are hearing and what, if anything, has to be cleared before a client hears it.
+What each file is matters as much as how it scores, so the provenance sits in the row rather than in a separate section. The last column answers whose voice you are hearing, which is a different question from which licence applies, and for most of these files it is the question that has no clean answer yet.
 
-| # | Dialect | File | Duration | Mean CER | Per line, six beats in order | Engine | Licence | What the voice is, and what has to be cleared |
+| # | Dialect | File | Duration | Mean CER | Per line, six beats in order | Engine | Licence | Whose voice it is, and what is not established |
 |---|---|---|---|---|---|---|---|---|
-| 1 | MSA | `msa_nabra.mp3` | 26.5 s | **.1044** | .1538 / .0816 / .1200 / .0312 / .2121 / .0278 | `oddadmix/Nabra-82M-v0.1` | Apache-2.0 | The model's own single speaker (`af_msa`), no reference clip. **This is the pack entry.** |
-| 2 | Egyptian (Cairene) | `egyptian_kemetone6.mp3` | 29.6 s | **.1248** | .1731 / .1091 / .1167 / .1143 / .1136 / .1220 | `Rabe3/kemetone` | Apache-2.0 | The card states the voice is modelled on a real person and names no one; there is no consent statement in the artefact. No reference clip was used. |
-| 3 | Saudi | `saudi_namaa.mp3` | 19.4 s | **.0893** | .0732 / .0851 / .2222 / .0909 / .0312 / .0333 | `NAMAA-Space/NAMAA-Saudi-TTS` | MIT | No speaker artefact is published: the timbre is base chatterbox's default voice and the prosody is NAMAA's. |
-| 4 | Emirati | `emirati.mp3` | 25.8 s | **.2705** | .5122 / .2553 / .2727 / .2222 / .0938 / .2667 | `vadimbelsky/arabic-emirati-female-piper` | MIT | A single-speaker piper voice, not cloned at inference. The speaker is unnamed and no consent statement is published. No vowelling. |
-| 5 | Levantine | `levantine.mp3` | 26.1 s | **.0657** | .0250 / .1364 / .0208 / .2121 / .0000 / .0000 | `oddadmix/tiny-voca-neural-levantine-code-switching` | Apache-2.0 | The model's own synthetic speaker, trained on synthetic speech. No real person is in the chain. |
-| 6 | Sudanese | `sudanese6.mp3` | 21.6 s | **.1525** | .111 / .146 / .157 / .097 / .114 / .290 | `MuntasirElagami/sudanese-chatterbox` | MIT | A T3 fine-tune on stock chatterbox with no reference clip: the voice is base chatterbox's default speaker. |
+| 1 | MSA | `msa_nabra.mp3` | 26.5 s | **.1044** | .1538 / .0816 / .1200 / .0312 / .2121 / .0278 | `oddadmix/Nabra-82M-v0.1` | Apache-2.0 | The model's own single speaker (`af_msa`), shipped as a voicepack, no reference clip at inference. **The card does not say whether `af_msa` is a recording of a real person or a synthetic voice, and nothing in the artefact states its origin.** **This is the pack entry.** |
+| 2 | Egyptian (Cairene) | `egyptian_kemetone6.mp3` | 29.6 s | **.1248** | .1731 / .1091 / .1167 / .1143 / .1136 / .1220 | `Rabe3/kemetone` | Apache-2.0 | The card states the voice is modelled on a real person and names no one. There is no consent statement in the artefact, so **the commercial position on that voice is not established by anything we hold.** No reference clip was used. |
+| 3 | Saudi | `saudi_namaa.mp3` | 19.4 s | **.0893** | .0732 / .0851 / .2222 / .0909 / .0312 / .0333 | `NAMAA-Space/NAMAA-Saudi-TTS` | MIT | No speaker artefact is published: the timbre is chatterbox's default speaker and the prosody is NAMAA's. **That speaker's identity and consent are not stated by the model we load, and what trained the dialect fine-tune is not established by the artefact either.** |
+| 4 | Emirati | `emirati.mp3` | 25.8 s | **.2705** | .5122 / .2553 / .2727 / .2222 / .0938 / .2667 | `vadimbelsky/arabic-emirati-female-piper` | MIT | A piper voice, not cloned at inference. **The training voice's provenance is unknown to us:** the speaker is unnamed, no consent statement is published, and nothing in the artefact says where the voice came from. No vowelling. |
+| 5 | Levantine | `levantine.mp3` | 26.1 s | **.0657** | .0250 / .1364 / .0208 / .2121 / .0000 / .0000 | `oddadmix/tiny-voca-neural-levantine-code-switching` | Apache-2.0 | The model's own synthetic speaker: trained from scratch on 73 hours of synthetic speech in two synthetic voices, so **no real person is in the chain.** |
+| 6 | Sudanese | `sudanese6.mp3` | 21.6 s | **.1525** | .111 / .146 / .157 / .097 / .114 / .290 | `MuntasirElagami/sudanese-chatterbox` | MIT | A T3 fine-tune on stock chatterbox with no reference clip, so it speaks in chatterbox's default speaker. **That speaker's identity and consent are not stated by the model we load, and what trained the fine-tune is not established by the artefact either.** |
 
 Measured durations are `ffprobe`'s, not estimates: 26.525, 29.613, 19.42, 25.788, 26.145 and 21.62 seconds in that order. Every file was decoded end to end with ffmpeg before it was committed, with no decode error, and none was re-encoded on the way in.
 
 The per-line column matters more than the mean on every row. Levantine has two lines at zero and one line carrying most of the mean; Emirati runs from .09 to .51; MSA's worst line is .2121, Saudi's is .2222 and Sudanese's is .290. A single mean on six lines is a summary, not a quality.
+
+## Licence clearance and voice provenance are two different questions
+
+They get separate answers here, because the pack answers the first completely and the second only partly.
+
+**On licences, nothing external has to be cleared.** Three files are Apache-2.0 (MSA, Egyptian, Levantine) and three are MIT (Saudi, Emirati, Sudanese). The one reference-cloned voice in the folder, SILMA, is not in the pack, and the reason is under the MSA heading below.
+
+**On voices, only one of the six is accounted for.** Levantine is trained from scratch on synthetic speech, so no real person is in the chain. MSA ships a voicepack whose origin the card does not state, so it is unknown rather than clean. The other four rest on voices whose identity and consent are not stated in anything we hold: Egyptian is a real person the card does not name, Emirati's training voice has a provenance unknown to us, and Saudi and Sudanese both speak in chatterbox's default speaker, whose identity and consent the model we load does not state.
+
+So a client asking "can I use this?" gets a yes on the weights for all six, and a "not established" on the voice for five of them. That is the honest position today, and the pack record is written so nobody has to discover it after signing.
 
 ## The Saudi row: two files, not two scores
 
@@ -24,10 +34,6 @@ The pack file is `saudi_namaa.mp3` at **.0893**, per line .0732 / .0851 / .2222 
 ## Two spreads that look alike and are not
 
 KemeTone's three figures, 0.1398, 0.1428 and 0.1505, are the same audio scored three times: that is a **scorer** effect, and the twelve-line row quotes 0.14 to 0.15 with that reason. The Saudi pair, .0825 and .0893, is **two different audio files**: same scorer, same method. Applying the scorer explanation to the Saudi row, or the file explanation to the KemeTone row, gets both wrong.
-
-## The provenance, summed up
-
-Four of the six have nothing external to clear: MSA, Saudi, Levantine and Sudanese, and two of those (Saudi, Sudanese) are speaking in chatterbox's default speaker rather than in a voice of their own. Two are single-speaker models whose speaker is unnamed and unstated: Egyptian and Emirati. The reference-cloned voice is not in the pack at all.
 
 ## Two MSA numbers, and why the pack carries the worse one
 
@@ -43,7 +49,7 @@ The Emirati diacritised file, `emirati_diacritised.mp3`, scores **.1649** on the
 
 ## The duration spread, and the one exception
 
-Durations run from 19.4 to 29.6 seconds. Saudi is the only file under 20 seconds, because NAMAA speaks those six beats faster than the other five engines do. Adding a seventh beat to lengthen it would break comparability across the six, so the pack keeps six beats and the shorter file, and this line records the reason.
+The target was 20 to 30 seconds. Five files are inside it, from 21.6 s (Sudanese) to 29.6 s (Egyptian). Saudi is the exception at 19.4 s, because NAMAA speaks those six beats faster than the other five engines do. Adding a seventh beat to lengthen it would break comparability across the six, so the pack keeps six beats and the shorter file, and this line records the reason.
 
 ## How the numbers were produced
 

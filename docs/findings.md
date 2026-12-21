@@ -4,6 +4,17 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, A consent claim we could not evidence is gone, and the provenance column now answers whose voice it is
+
+- Checked: every sentence in the repository that speaks to the clearance of the KemeTone voice, against the artefact itself.
+- Said: two places said "consent confirmed by the repository owner". The artefact says no such thing. Its card states the voice is modelled on a real person and names no one, and it carries no consent statement. Nothing we hold establishes consent, so the claim is removed rather than softened, and the weaker provable version is now the only one in the repository: Apache-2.0 weights, a voice modelled on a real person whom the card does not name, no consent statement in the artefact, and the commercial position on that voice not established by anything we hold.
+- Also found: the provenance column answered the licence question and not the voice question. It now says, row by row, whose voice it is. Levantine is trained from scratch on synthetic speech, so no real person is in the chain. MSA ships a voicepack (`af_msa`) and the card does not say whether it is a recording of a real person or synthetic, so its origin is unknown rather than clean. Egyptian is a real person the card does not name. Emirati's training voice has a provenance unknown to us. Saudi and Sudanese speak in chatterbox's default speaker, whose identity and consent the model we load does not state, and neither artefact says what trained the fine-tune.
+- Changes: the summary is now two statements rather than one, because licence clearance and voice provenance are different questions and only the first is settled for all six. `docs/sample-pack.md` carries both, the KemeTone rows in `docs/results/README.md` and `docs/dialect-coverage.md` carry the corrected wording, and the pack standard line is back to its 20-30 second target with Saudi's 19.4 s named as the exception rather than the standard quietly widened to fit it.
+- Open: whether Elsayed holds real consent from the voice behind the KemeTone checkpoint. Until he says he does, the repository records the position as not established, and no sentence anywhere reads as a clearance claim.
+- Source: https://huggingface.co/Rabe3/kemetone ; `docs/sample-pack.md`
+
+---
+
 ## 2026-12-21, The pack is complete, and its MSA entry is the worse number on purpose
 
 - Checked: the six business sets against the six pack files, one per dialect, each duration measured with `ffprobe` and each file decoded end to end; and the two MSA candidates scored on the same six beats.
