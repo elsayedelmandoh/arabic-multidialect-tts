@@ -1,0 +1,36 @@
+# Status
+
+Last updated: 21 December 2026. Written to be read cold by another agent picking this up.
+
+## Done
+
+- Fixed test set, `data/testset.jsonl`: 84 lines, 12 each for MSA, Egyptian, Saudi, Emirati, Algerian, Iraqi and Moroccan, with the licence of every line recorded.
+- Harness in `src/ttsbench/`: engine adapters that each declare a licence and a commercial-use flag, a runner that appends after every clip and resumes, and a scorer that uses one `faster-whisper small` pass for every engine.
+- Model sweep of 30+ artefacts, licence read from the weights artefact's own field: `docs/model-sweep.md`.
+- Habibi licence corrected everywhere: the weights artefact declares `cc-by-nc-sa-4.0` for every checkpoint, including `Specialized/EGY`, so it is not usable for paid work until the authors confirm otherwise in writing.
+- Egyptian fine-tune run and scored: CER got worse, 8.8% against 5.6% for the base, on four lines. Reported as it came out.
+- Measured on the 12 Egyptian lines, one ASR pass: Edge `ar-EG` 6.4% (male) and 8.3% (female) CER as a free baseline; tiny-voca Egyptian 11.7% (female) and 11.9% (male). The free baseline currently wins.
+- Levantine gap closed with a model rather than cloning: `oddadmix/tiny-voca-neural-levantine-code-switching`, Apache-2.0, CPU, synthetic voices only.
+- Six audio samples in `docs/results/`, all transcribed back to confirm they are intelligible: three Levantine, one Saudi, one Egyptian KemeTone, one MSA SILMA.
+- `AGENTS.md`: rules for anyone working in the repo. `docs/STATUS.md`: this file.
+
+## In flight
+
+- Notebook 08, the two MIT Chatterbox fine-tunes scored on the 12 Egyptian lines. Written, not yet run to completion.
+
+## Blocked
+
+- `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1`: audio generated, clips not extractable for scoring. The `chatterbox` 0.1.7 wheel ships an older S3Gen than the fine-tunes, so their `s3gen` weights raise a `state_dict` mismatch. Fix: pin `chatterbox-tts` to the version they were trained against, or load S3Gen through a matching module map.
+- Habibi per-checkpoint Apache claim: a question for the authors. Treated as non-commercial until they answer in writing.
+
+## Not measured, and why
+
+- KemeTone on the 12 Egyptian lines: needs a GPU. A CPU attempt produced no intelligible speech through the local phonemiser, which is an environment fault; the GPU sample in `docs/results/` proves the model itself works.
+- Every dialect except Egyptian on the fixed set: no engine has been run over the MSA, Saudi, Emirati, Algerian, Iraqi or Moroccan lines yet.
+- Human listening round 1: not started. CER is currently the only evidence, and it measures intelligibility as heard by an ASR model, not quality or dialect authenticity.
+
+## Next three actions
+
+1. Resolve the S3Gen version conflict and run notebook 08, so the two MIT Chatterbox fine-tunes get CER rows.
+2. Run the fixed set for the permissive engines that claim MSA, Saudi, Emirati, Iraqi and Moroccan, so the table covers more than one dialect.
+3. Run human listening round 1 blind on the Egyptian lines, so the numbers are not the only evidence.

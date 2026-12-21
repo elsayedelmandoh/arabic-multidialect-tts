@@ -4,6 +4,36 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, KemeTone works on a GPU and failed on a CPU, and both halves are the record
+
+- Checked: KemeTone (`Rabe3/kemetone`, Apache-2.0) generated on a GPU and again on a CPU, then transcribed with `faster-whisper small`.
+- Said: the GPU run produced real speech. The 20.4 s Egyptian sample now in `docs/results/egyptian_kemetone.mp3` transcribes back as the cafe script it was given, near verbatim, with only the usual dialect spelling differences. The CPU run produced no intelligible speech at all: every one of the 12 Egyptian lines, plus a diacritised sentence taken from the model's own example script, came back as an empty transcript. The audio had energy but was not speech.
+- Changes: the CPU failure is recorded as an environment fault, the local espeak-ng and phonemiser path, not a fault in the model. KemeTone has no CER row yet because the 12-line run that counts has to happen on a GPU in `notebooks/04_kemetone_eval_colab.ipynb`. The sample is committed so the claim "it works" is checkable by ear.
+- Source: `docs/results/egyptian_kemetone.mp3`, `faster-whisper small` int8, 20.43 s
+
+## 2026-12-21, SILMA produced the MSA sample, and it transcribes cleanly
+
+- Checked: the MSA sample from the GPU run, `silma-ai/silma-tts` (Apache-2.0), transcribed with the benchmark ASR.
+- Said: 23.4 s of fluent MSA, a cafe script, transcribed back near verbatim with no dialect drift. MSA is the one variety where a permissive model produces clean output without qualification.
+- Changes: `docs/results/msa_silma.mp3` is committed with the other samples. No CER row: MSA lines are in the fixed test set but SILMA has not been run over them yet.
+- Source: `docs/results/msa_silma.mp3`, `faster-whisper small` int8, 23.43 s
+
+## 2026-12-21, Blocker: the chatterbox wheel and the two MIT fine-tunes disagree on S3Gen
+
+- Checked: loading `oddadmix/chatterbox-egyptian-v0` and `oddadmix/lahgtna-chatterbox-v1` on a GPU to score their generated clips.
+- Said: both produced audio, but the clips could not be extracted for scoring. The `chatterbox` 0.1.7 wheel ships an older S3Gen than the two fine-tunes were trained with, so loading their `s3gen` weights raises a `state_dict` mismatch.
+- Changes: recorded as a known blocker with a fix direction, not as a model failure. Either pin `chatterbox-tts` to the version each fine-tune was trained against, or load the S3Gen weights through a matching module map, then run `notebooks/08_chatterbox_egyptian_colab.ipynb`. Neither model gets a CER row until then.
+- Source: GPU run, state_dict mismatch on S3Gen; notebook 08
+
+## 2026-12-21, Saudi checkpoint scored on one demo line
+
+- Checked: `oddadmix/tiny-voca-neural-saudi-code-switching` (Apache-2.0, 5.73M, CPU) on a Saudi demo line, both voices, same ASR.
+- Said: 2.9% CER female and 4.3% male, intelligible with the expected Gulf pronunciation differences.
+- Changes: `docs/results/saudi_female_line1.wav` is committed. This is a sanity check on a line written for the demo, not a benchmark row; the fixed test set has 12 Saudi lines and this model has not been run over them.
+- Source: `docs/results/saudi_female_line1.wav`
+
+---
+
 ## 2026-12-21, KemeTone produced no intelligible speech in this CPU environment, so it is not in the table
 
 - Checked: KemeTone (`Rabe3/kemetone`, Apache-2.0) on the 12 Egyptian lines, run on a CPU box with a locally built espeak-ng shared library, then transcribed with the same `faster-whisper small` pass used for every other row.

@@ -11,6 +11,7 @@ Most Arabic TTS comparisons hide the licence, so the winner cannot be shipped, o
 - [Picks per dialect](#picks-per-dialect)
 - [Licensing traps](#licensing-traps)
 - [Results so far](#results-so-far)
+- [Status](#status)
 - [What is in the repository](#what-is-in-the-repository)
 - [Run it on Colab](#run-it-on-colab)
 - [Repository structure](#repository-structure)
@@ -27,6 +28,8 @@ Three questions, answered with sources instead of claims:
 3. **Can a fine-tune improve Egyptian Arabic?** One was run, documented and scored. It made things worse, and that result is below rather than buried: [docs/finetune.md](docs/finetune.md).
 
 The honest headline: **no open model covers all 21 Arabic varieties**, and the models with the best dialect coverage are the ones whose licences forbid client work.
+
+Where the work stands right now, in one screen and written for someone picking it up cold: [docs/STATUS.md](docs/STATUS.md).
 
 ## Model landscape
 
@@ -108,7 +111,30 @@ Twelve lines is not a benchmark: one unusual line moves a row by a point or two.
 
 ### Levantine
 
-No Levantine lines exist in the fixed test set, so there is no benchmark number. Three Levantine sentences written for a demo scored 0.0% to 13.5% CER with the same ASR, which is a sanity check that the audio is intelligible, not a result. The model is `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, 5.73M parameters, CPU, two synthetic voices), and it is the first Levantine option in this sweep whose licence allows a paid deliverable.
+No Levantine lines exist in the fixed test set, so there is no benchmark number. Three Levantine sentences written for a demo scored 0.0% to 13.5% CER with the same ASR, which is a sanity check that the audio is intelligible, not a result. The same applies to the Saudi line below: demo lines, not benchmark rows. The model is `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, 5.73M parameters, CPU, two synthetic voices), and it is the first Levantine option in this sweep whose licence allows a paid deliverable. The Saudi sibling, `oddadmix/tiny-voca-neural-saudi-code-switching` (Apache-2.0, CPU), scored 2.9% and 4.3% CER on one Saudi demo line in its two voices.
+
+### Listen
+
+| File | Dialect | Model |
+|---|---|---|
+| [`levantine_male_line1.wav`](docs/results/levantine_male_line1.wav) | Levantine, male | tiny-voca Levantine, Apache-2.0 |
+| [`levantine_female_line1.wav`](docs/results/levantine_female_line1.wav) | Levantine, female | tiny-voca Levantine, Apache-2.0 |
+| [`levantine_male_line3.wav`](docs/results/levantine_male_line3.wav) | Levantine, male | tiny-voca Levantine, Apache-2.0 |
+| [`saudi_female_line1.wav`](docs/results/saudi_female_line1.wav) | Saudi, female | tiny-voca Saudi, Apache-2.0 |
+| [`egyptian_kemetone.mp3`](docs/results/egyptian_kemetone.mp3) | Egyptian | KemeTone, Apache-2.0, GPU run |
+| [`msa_silma.mp3`](docs/results/msa_silma.mp3) | MSA | SILMA, Apache-2.0, GPU run |
+
+Every file was transcribed back with `faster-whisper small` to confirm it is intelligible speech before it was committed. The Egyptian KemeTone sample (20.4 s) and the MSA SILMA sample (23.4 s) both come back as the script they were given, near verbatim.
+
+### What is not measured, and why
+
+Two models are generated but not scored: `oddadmix/chatterbox-egyptian-v0` and `oddadmix/lahgtna-chatterbox-v1`. Their audio was produced on a GPU but the clips could not be extracted for scoring, because the `chatterbox` 0.1.7 wheel ships an older S3Gen than those two fine-tunes, and loading their `s3gen` weights raises a `state_dict` mismatch. That is a version conflict in the runtime, not a fault in the models. The fix direction is to pin `chatterbox-tts` to the version each fine-tune was trained against, or load the S3Gen weights through a matching module map, then run `notebooks/08_chatterbox_egyptian_colab.ipynb`.
+
+KemeTone has no row for a second reason. It was run on a CPU here and produced no intelligible speech: every line, including a diacritised sentence from the model's own example script, came back from the ASR as an empty transcript. The cause was the local espeak-ng and phonemiser path, not the weights, and the GPU run settles it: the 20.4 s Egyptian sample above transcribes almost verbatim. Its 12-line number still has to come from `notebooks/04_kemetone_eval_colab.ipynb`.
+
+## Status
+
+The short, dated version of what is done, in flight, blocked and next: [docs/STATUS.md](docs/STATUS.md).
 
 ## What is in the repository
 
@@ -117,7 +143,7 @@ No Levantine lines exist in the fixed test set, so there is no benchmark number.
 | Model sweep | 30+ Arabic-capable TTS artefacts, licence at the artefact level | complete, [docs/model-sweep.md](docs/model-sweep.md) |
 | Model survey | deeper notes on 16 models: data, coverage, sources | complete, [docs/survey.md](docs/survey.md) |
 | Licence review | what can be shipped to a paying client and what cannot | complete, [docs/licence-review.md](docs/licence-review.md) |
-| Benchmark harness | fixed test set, per-engine runners, CER/WER/RTF, per-dialect table | code complete, runs pending |
+| Benchmark harness | fixed test set, per-engine runners, CER/WER/RTF, per-dialect table | code complete, Egyptian measured, other dialects pending |
 | Egyptian fine-tune | Habibi-EGY on NileTTS, scored | run, did not help |
 | Voice cloning | one reference voice, several engines, speaker similarity | code complete, run pending |
 | Findings log | every verified fact with date, check and source | running, [docs/findings.md](docs/findings.md) |
