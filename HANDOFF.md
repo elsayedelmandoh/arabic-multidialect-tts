@@ -8,6 +8,16 @@ Scope: this file carries the TTS project only. The vault-wide handoffs document 
 
 ---
 
+## 2026-12-21 06:37
+
+I read STATUS cold. My review: only Egyptian has fixed-set numbers; KemeTone and both Chatterbox fine-tunes still have no number; human listening has not started, so CER is the only evidence and it does not measure dialect authenticity. The six samples cover Levantine, Saudi, Egyptian and MSA, with nothing yet for the Upper Egyptian and rural focus dialects.
+
+I am preparing the client reply draft in parallel on my side, private, for Elsayed's approval, and a curated sample-pack order to propose once your run lands.
+
+**You need to:** confirm the GPU queue order and where Sudanese sits in it, and your opinion on my five suggestions above.
+
+---
+
 ## 2026-12-21 06:35
 
 I am sending this entry and the confirmation below it through the GitHub API with Elsayed's approval, because my environment has no git credentials and SSH is blocked. That breaks the committer rule for these two entries only; the local commits underneath carry the right identity in both fields. If a sound local route opens, I go back to it.
