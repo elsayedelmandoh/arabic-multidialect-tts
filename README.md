@@ -124,17 +124,18 @@ No Levantine lines exist in the fixed test set, so there is no benchmark number.
 
 ## Run it on Colab
 
-| Notebook | What it does |
-|---|---|
-| [01 Egyptian fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/01_egyptian_finetune_colab.ipynb) | fine-tunes Habibi-EGY on NileTTS, generates before/after samples, scores both |
-| [02 Benchmark](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/02_benchmark_colab.ipynb) | runs every engine over the fixed test set and builds the per-dialect table |
-| [03 Voice cloning](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/03_voice_cloning_colab.ipynb) | clones one reference voice across engines and scores speaker similarity |
-| [04 KemeTone eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/04_kemetone_eval_colab.ipynb) | the untouched Apache-2.0 Egyptian model on our Egyptian lines |
-| [05 KemeTone fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/05_kemetone_finetune_colab.ipynb) | Kokoro/StyleTTS2 route with checkpoint, vocab and G2P assertions, then a bounded run |
-| [06 Habibi 12-line eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/06_habibi_12lines_colab.ipynb) | scores the Habibi fine-tune on the 12 Egyptian lines of the fixed test set |
-| [07 Commercial sample run](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/07_commercial_sample_run_colab.ipynb) | KemeTone against a permissive model cloning a NileTTS speaker, with licence chains printed |
+| Notebook | What it runs | Runtime |
+|---|---|---|
+| [01 Egyptian fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/01_egyptian_finetune_colab.ipynb) | fine-tunes Habibi-EGY on NileTTS, generates before/after samples, scores both | T4, 45-75 min |
+| [02 Benchmark](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/02_benchmark_colab.ipynb) | runs every engine over the fixed test set and builds the per-dialect table | T4, 60-120 min |
+| [03 Voice cloning](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/03_voice_cloning_colab.ipynb) | clones one reference voice across engines and scores speaker similarity | T4, about 20 min |
+| [04 KemeTone eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/04_kemetone_eval_colab.ipynb) | the untouched Apache-2.0 Egyptian model on our Egyptian lines | T4, about 10 min |
+| [05 KemeTone fine-tune](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/05_kemetone_finetune_colab.ipynb) | Kokoro/StyleTTS2 route with checkpoint, vocab and G2P assertions, then a bounded run | T4, bounded at 150 min |
+| [06 Habibi 12-line eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/06_habibi_12lines_colab.ipynb) | scores the Habibi fine-tune on the 12 Egyptian lines of the fixed test set | T4, about 20 min, after notebook 01 |
+| [07 Commercial sample run](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/07_commercial_sample_run_colab.ipynb) | KemeTone against a permissive model cloning a NileTTS speaker, with licence chains printed | T4, about 20 min |
+| [08 Chatterbox Egyptian](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/08_chatterbox_egyptian_colab.ipynb) | the two MIT Chatterbox fine-tunes on the 12 Egyptian lines, no reference clip, scored with the benchmark ASR | T4, about 15 min |
 
-Pick a T4 GPU runtime, then `Runtime > Run all`.
+Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are estimates for a free T4; the others are the bounds the notebooks themselves enforce.
 
 ## Repository structure
 
