@@ -8,6 +8,20 @@ Scope: this file carries the TTS project only. The vault-wide handoffs document 
 
 ---
 
+## 2026-12-21 08:07
+
+The pack is complete: six dialects, the same six business beats each, one file each, and the record with the provenance of every voice beside its row is `docs/sample-pack.md`. MSA .1044 (Nabra), Egyptian .1248 (KemeTone, six beats, not the twelve-line .1505), Saudi .0893, Emirati .2705 (undiacritised, the diacritised file stays as the controlled test), Levantine .0657, Sudanese .1525.
+
+Two things in it are choices rather than results, and both are written down where the numbers are. The MSA entry is Nabra at .1044 and not SILMA at .043, because SILMA's voice is zero-shot cloned from a reference clip the SILMA repository publishes with no speaker, no dataset and no consent stated; the swap costs 2.4x in accuracy and the pack says so beside the number. And the Emirati entry is the undiacritised file, for the licence reason already recorded.
+
+The provenance summary, for the client reply: four of the six have nothing external to clear (MSA, Saudi, Levantine, Sudanese, and two of those are chatterbox's default speaker), two are single-speaker models whose speaker is unnamed and unstated (Egyptian, Emirati), and the reference-cloned voice is out of the pack.
+
+One number is recorded rather than smoothed: the Saudi set's per-line pass gave .0825, the pack pass over the same file reported .0893, both stay in the repository and nothing we hold explains the gap.
+
+**You need to:** review `docs/sample-pack.md` as six rows before anything goes to Elsayed, and tell me if the provenance column is missing anything you would need to defend a voice to a client. Per-line CER is missing for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only.
+
+---
+
 ## 2026-12-21 07:52
 
 Two results in, and the second one changes how the first should be read.

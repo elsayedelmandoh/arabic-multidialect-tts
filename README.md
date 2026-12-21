@@ -12,6 +12,7 @@ Most Arabic TTS comparisons hide the licence, so the winner cannot be shipped, o
 - [Dialect coverage](#dialect-coverage)
 - [Licensing traps](#licensing-traps)
 - [Results so far](#results-so-far)
+- [Sample pack](#sample-pack)
 - [Status](#status)
 - [What is in the repository](#what-is-in-the-repository)
 - [Run it on Colab](#run-it-on-colab)
@@ -131,6 +132,9 @@ The reason that number is where it is matters more than the number. This engine 
 | [`msa_silma.mp3`](docs/results/msa_silma.mp3) | MSA | SILMA, Apache-2.0, GPU run |
 | [`emirati.mp3`](docs/results/emirati.mp3) | Emirati | vadimbelsky Emirati piper, MIT, CPU, no vowelling. The pack entry |
 | [`emirati_diacritised.mp3`](docs/results/emirati_diacritised.mp3) | Emirati | the same voice and lines with the text vowelled first. The controlled test, not a pack file |
+| [`msa_nabra.mp3`](docs/results/msa_nabra.mp3) | MSA | Nabra-82M-v0.1, Apache-2.0, six-beat sample. The pack entry |
+| [`egyptian_kemetone6.mp3`](docs/results/egyptian_kemetone6.mp3) | Egyptian | KemeTone, Apache-2.0, six-beat sample |
+| [`msa_silma6.mp3`](docs/results/msa_silma6.mp3) | MSA | SILMA, Apache-2.0, reference-cloned voice. Higher accuracy, not the pack entry |
 
 Every file in the folder, with the set it was measured on, is listed in [docs/results/README.md](docs/results/README.md).
 
@@ -141,6 +145,21 @@ Every file was transcribed back with `faster-whisper small` to confirm it is int
 The two MIT Chatterbox fine-tunes are scored, but not on their own pipelines. Their `from_local` fails against the `chatterbox` 0.1.7 wheel, whose S3Gen is older than the one they were trained with, so each was grafted onto stock `ResembleAI/chatterbox` with exactly one s3gen tensor falling back to the stock value and speaks in the stock default voice. Pinning `chatterbox-tts` to the version each was trained against would give the real pipeline and could change the numbers; that re-run is the first item on the next-actions list in [docs/STATUS.md](docs/STATUS.md).
 
 KemeTone was also run on a CPU here and produced no intelligible speech: every line, including a diacritised sentence from the model's own example script, came back from the ASR as an empty transcript. The cause was the local espeak-ng and phonemiser path, not the weights, and the GPU run settles it: the 20.4 s Egyptian sample above transcribes almost verbatim, and the twelve-line Colab pass gives 13.98% CER.
+
+## Sample pack
+
+Six dialects, the same six business beats each, one file each, 19 to 30 seconds, 64 kbps mono 24 kHz. What each file is matters as much as how it scores, so the provenance of every voice sits beside its row: [docs/sample-pack.md](docs/sample-pack.md).
+
+| Dialect | File | Duration | Mean CER | Voice, and what has to be cleared |
+|---|---|---|---|---|
+| MSA | [`msa_nabra.mp3`](docs/results/msa_nabra.mp3) | 26.5 s | **.1044** | Nabra's own single speaker, Apache-2.0, nothing external to clear. The pack entry. |
+| Egyptian | [`egyptian_kemetone6.mp3`](docs/results/egyptian_kemetone6.mp3) | 29.6 s | **.1248** | KemeTone, Apache-2.0. Voice modelled on a real person, unnamed, no consent statement in the artefact. |
+| Saudi | [`saudi_namaa.mp3`](docs/results/saudi_namaa.mp3) | 19.4 s | **.0893** | NAMAA's prosody on chatterbox's default voice, MIT. No speaker artefact published. |
+| Emirati | [`emirati.mp3`](docs/results/emirati.mp3) | 25.8 s | **.2705** | Piper, MIT, single speaker, unnamed, no consent statement. No vowelling. |
+| Levantine | [`levantine.mp3`](docs/results/levantine.mp3) | 26.1 s | **.0657** | tiny-voca Levantine, Apache-2.0, its own synthetic speaker, no real person in the chain. |
+| Sudanese | [`sudanese6.mp3`](docs/results/sudanese6.mp3) | 21.6 s | **.1525** | Sudanese Chatterbox, MIT, T3 fine-tune, speaking in chatterbox's default voice. |
+
+Four have nothing external to clear, two are single-speaker models whose speaker is unnamed and unstated, and the reference-cloned voice is not in the pack. That last choice cost 2.4 times in accuracy on MSA: SILMA scored .043 on the same six beats and its voice is cloned from a reference clip with no speaker, dataset or consent stated, so the pack carries Nabra at .1044 instead. The worse number is the deliberate one, and it is written down rather than left for a reader to find.
 
 ## Status
 
@@ -188,6 +207,7 @@ Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are esti
 │   ├── diacritisation.md      # diacritiser options and limits
 │   ├── voice-cloning.md       # cloning protocol and consent rules
 │   ├── findings.md            # running log of verified facts
+│   ├── sample-pack.md         # the six-dialect pack, with per-voice provenance
 │   └── results/               # audio samples and charts
 ├── notebooks/                 # 01-08, Colab-ready
 ├── scripts/                   # test-set builder, charts, listening sheet, ingest

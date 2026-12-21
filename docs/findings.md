@@ -4,6 +4,21 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, The pack is complete, and its MSA entry is the worse number on purpose
+
+- Checked: the six business sets against the six pack files, one per dialect, each duration measured with `ffprobe` and each file decoded end to end; and the two MSA candidates scored on the same six beats.
+- Said: MSA Nabra **.1044**, Egyptian KemeTone **.1248**, Saudi NAMAA **.0893**, Emirati piper **.2705**, Levantine tiny-voca **.0657**, Sudanese **.1525**. Durations 19.4 to 29.6 seconds.
+- The MSA entry is Nabra at .1044, not SILMA at **.043**. SILMA is more accurate by 2.4 times and its voice is zero-shot cloned from `ar.ref.24k.wav`, published in the SILMA repository with no speaker, no dataset and no consent stated for that clip. The pack takes the clean chain and pays for it in accuracy, and the cost is stated beside the number rather than left for a reader to discover. SILMA's file stays in the folder as the reference-cloned comparison.
+- Provenance, per dialect rather than in a footnote: four of the six have nothing external to clear (MSA, Saudi, Levantine, Sudanese, and two of those speak in chatterbox's default speaker); two are single-speaker models whose speaker is unnamed and unstated (Egyptian, Emirati); the reference-cloned voice is out of the pack.
+- Two Egyptian numbers that must not be mixed: .1248 on the six business beats, .1505 on the twelve-line benchmark set. Different sets, different runs.
+- One number recorded rather than smoothed: the Saudi set's per-line pass gave **.0825** and the pack pass over the same file reported **.0893**. Both stay in the repository, the pack table quotes .0893 because that is the pass its six numbers came from, and nothing we hold explains the difference.
+- Durations: 19.4 to 29.6 seconds, Saudi the only file under 20. A seventh beat would lengthen it and break comparability across the six, so the pack keeps six beats and records the exception.
+- Changes: `docs/sample-pack.md` is the record, the MSA set moves from awaiting generation to measured at the set level, and `msa_nabra.mp3`, `egyptian_kemetone6.mp3` and `msa_silma6.mp3` are in `docs/results/`.
+- Open: per-line CER was not recorded for the MSA, Egyptian six-beat and SILMA six-beat runs, so those three carry a set mean only. Human listening has still not started, so every number here is intelligibility to an ASR and nothing about how a voice sounds.
+- Source: `docs/sample-pack.md`; the six files in `docs/results/`; runs of 21 December 2026
+
+---
+
 ## 2026-12-21, Vowelling the text cut the Emirati error 39 percent, and the same run shows an MSA voweller giving part of it back
 
 - Checked: `vadimbelsky/arabic-emirati-female-piper` over the six Emirati business beats, twice, with the same voice, the same model, the same harness and the same ASR. The only difference is that the second run's text was vowelled first with `catt-tashkeel` 1.0.2 before synthesis. Looked at from three directions at once: this controlled pair, KemeTone's diacritised and undiacritised passes on the same twelve lines, and the Levantine engine, which vowels its own input.
