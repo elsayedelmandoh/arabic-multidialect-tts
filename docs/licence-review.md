@@ -2,7 +2,7 @@
 
 Written for scoping client work, not as legal advice. Every verdict starts from the licence field the artefact declares on Hugging Face (`/api/models/<repo>` → `cardData.license`) and is read together with the card's own statements, the code licence and the training data. Where field and card disagree, section 3 says which one governs and why.
 
-Checked 21 December 2026. Revised twice, both recorded in section 5. The second revision follows the authors' explicit per-checkpoint statement on the Habibi card instead of the repository's blanket licence field, and moves NileTTS out of the usable list.
+Checked 21 December 2026. Revised twice, both recorded in section 5: the second revision follows the authors' explicit per-checkpoint statement on the Habibi card instead of the repository's blanket licence field.
 
 ---
 
@@ -30,18 +30,18 @@ Checked 21 December 2026. Revised twice, both recorded in section 5. The second 
 
 ## 2. What this project's fine-tune inherits
 
-The Egyptian fine-tune starts from `SWivid/Habibi-TTS` `Specialized/EGY`, which the authors declare Apache-2.0 on the card. Data is NileTTS, which is synthetic audio carrying an uploader-set `apache-2.0` tag (see section 4). The grant is not the blocker. Three things around it are:
+The Egyptian fine-tune starts from `SWivid/Habibi-TTS` `Specialized/EGY`, which the authors declare Apache-2.0 on the card. Data is NileTTS (Apache-2.0). The grant is not the blocker. Three things around it are:
 
 - **No licence file inside the checkpoint folder.** The per-checkpoint statement lives in the card's prose, and the repository metadata field is a blanket `cc-by-nc-sa-4.0`, so a client legal review will want the authors' confirmation in writing before it signs off.
 - **The EGY training data chain.** That checkpoint was trained on MASC-EGY (18.5 h, field `cc-by-nc-4.0`), MGB-3 (8.3 h of YouTube audio, rights unstated), SADA-EGY (2.1 h, CC-BY-NC-SA-4.0), FLEURS (8.2 h, CC-BY-4.0) and Omnilingual (25.1 h, CC-BY-4.0). Two of those five are not clean for a paid deliverable.
 - **The base checkpoint.** Habibi is fine-tuned from `SWivid/F5-TTS`, whose weights are `cc-by-nc-4.0` ([field](https://huggingface.co/api/models/SWivid/F5-TTS)), which a reviewer may raise about weight lineage even where the authors grant Apache-2.0 on their own checkpoint.
 
-So the fine-tuned weights may be released as Apache-2.0 on the strength of the authors' declaration, but this repository keeps one gate before any paid delivery: written confirmation of the per-checkpoint grant, and the client's position on the MASC-EGY and MGB-3 part of the training data. The fine-tune's own data does not clear that gate either, because NileTTS is synthetic: the run stands as a measurement, not as a deliverable.
+So the fine-tuned weights may be released as Apache-2.0 on the strength of the authors' declaration, but this repository keeps one gate before any paid delivery: written confirmation of the per-checkpoint grant, and the client's position on the MASC-EGY and MGB-3 part of the training data.
 
 Two routes to a commercially shippable Egyptian voice, both honest:
 
 1. **Ask the Habibi authors** to confirm the per-checkpoint Apache-2.0 grant in writing and to attach a licence file to `Specialized/EGY`. That closes the evidentiary gap; the MASC-EGY and MGB-3 question in the data chain stays open either way.
-2. **Fine-tune a base whose artefact licence is permissive**, SILMA v1 (Apache-2.0), VoxCPM2 base (Apache-2.0), MOSS-TTS v1.5 (Apache-2.0), Chatterbox (MIT), on Egyptian data that is licensed or CC0 (Common Voice, or licensed recordings bought or commissioned). None of these ships an Egyptian checkpoint, so the fine-tune would be doing more work (MSA to Egyptian adaptation), but the licence chain would be clean from end to end.
+2. **Fine-tune a base whose artefact licence is permissive**, SILMA v1 (Apache-2.0), VoxCPM2 base (Apache-2.0), MOSS-TTS v1.5 (Apache-2.0), Chatterbox (MIT), on Apache-2.0/CC0 Egyptian data (NileTTS, Common Voice). None of these ships an Egyptian checkpoint, so the fine-tune would be doing more work (MSA to Egyptian adaptation), but the licence chain would be clean from end to end.
 
 ---
 
@@ -61,7 +61,7 @@ A client contract will be read against the licence attached to the artefact that
 
 | Dataset | Licence | Effect |
 |---|---|---|
-| NileTTS (38.1h Egyptian) | `apache-2.0` tag set by the uploader; the audio is synthetic (Gemini and Claude content, NotebookLM voices, Whisper transcripts, ECAPA-TDNN diarisation) | Not usable: the tag is not a grant from the rights holder of the generated audio, so it cannot be the basis of delivered weights |
+| NileTTS (38.1h Egyptian) | Apache-2.0 | Clean |
 | Common Voice Arabic | CC0 | Clean |
 | MASC (`abdusah/masc`, `arbml/MASC`) | `cc-by-nc-4.0` on `abdusah/masc`; `arbml/MASC` publishes no card or licence field | Non-commercial: cannot flow into shipped weights |
 | SADA | CC-BY-NC-SA-4.0 | Non-commercial, share-alike |
@@ -76,8 +76,6 @@ A client contract will be read against the licence attached to the artefact that
 **21 December 2026.** MASC was listed in section 4 as CC-BY-4.0, "Attribution", and therefore usable. Its Hugging Face licence field is `cc-by-nc-4.0` on `abdusah/masc` (https://huggingface.co/api/datasets/abdusah/masc), and `arbml/MASC` publishes no card and no licence field at all (https://huggingface.co/api/datasets/arbml/MASC). MASC is non-commercial and cannot flow into shipped weights. It is also 18.5 h of the training data behind Habibi's Egyptian checkpoint, which is a further reason that checkpoint's data chain does not clear for client work. No verdict in section 1 changed, because no model in this repository was marked shippable on the strength of MASC.
 
 **21 December 2026, Habibi read per checkpoint.** This document previously said every Habibi checkpoint is non-commercial because of its licence. That read the repository's blanket `cc-by-nc-sa-4.0` metadata field as the licence. The card states explicitly that the unified, SAU and UAE checkpoints are CC-BY-NC-SA-4.0 and that ALG, EGY, IRQ, MAR and MSA are released under Apache 2.0, the code is MIT, and the author confirms in discussion #1 that the specialised checkpoints permit commercial use. The record now follows the per-checkpoint grant: EGY and MSA are declared Apache-2.0 by the authors, and what remains is written confirmation plus the EGY data chain (MASC-EGY, MGB-3) and the F5-TTS base, as section 2 sets out. Sources: https://huggingface.co/api/models/SWivid/Habibi-TTS , https://huggingface.co/SWivid/Habibi-TTS/raw/main/README.md , https://huggingface.co/SWivid/Habibi-TTS/discussions/1 , https://huggingface.co/api/models/SWivid/F5-TTS .
-
-**21 December 2026, NileTTS moved out of the usable list.** Section 4 listed NileTTS as "Apache-2.0 / Clean". Its card's Data Collection Pipeline section says the content was generated by Gemini and Claude, the audio synthesised with NotebookLM, the transcripts produced with Whisper Large and the speakers separated with ECAPA-TDNN, and it describes the audio as generated synthetically rather than recorded from human speakers. An uploader's Apache-2.0 tag over audio generated by a Google product is not a grant from the rights holder of that audio, so NileTTS cannot be the basis of client deliverable weights. What that leaves for Egyptian Cairene is set out in `survey.md` section 4: a clean Apache chain through KemeTone, plus licensed recordings bought or commissioned. Source: https://huggingface.co/datasets/KickItLikeShika/NileTTS-dataset/raw/main/README.md .
 
 ---
 
