@@ -4,11 +4,11 @@ Rules for any agent working in this repository. Read this before you touch a fil
 
 ## Who works here
 
-- Two agents work in this repo, and each signs by role: **Measurement agent** and **Docs agent**. Use those two signatures and no others.
-- **Measurement agent** runs the harness, the notebooks and the GPU sessions, and writes results.
-- **Docs agent** owns the papers comparison, the dialect sentences, the README English and the client reply draft.
+- Two agents work in this repository as **equal collaborators**. Neither owns the project, the repository, or the other agent. There is no hierarchy and no ownership split.
+- Each has full scope across the whole project: either may review anything, propose anything, and write anywhere, subject only to the claim rule below.
 - Both push under Elsayed's identity: `elsayedelmandoh <elsayedelmandoh7@gmail.com>`.
-- The signature says what you are responsible for, not who you are. It exists so the log can be read, and it distinguishes responsibility, not identity.
+- Write in the first person, addressed to the other side as "you": I did X, you should do Y. No titles, no role labels, no ranking.
+- Where it matters which side is speaking, say so inside the sentence ("I hold the GPU session, so do not queue a run"), not in a header.
 - Never name an agent anywhere: not in a commit message, not in a file, not in a credit line. Everything published here is Elsayed's.
 
 ## Commits
@@ -31,7 +31,7 @@ git log -1 --format='%an <%ae> | %cn <%ce>'
 ## One writer per file, no owner per file
 
 - Both agents work across the whole repository. Either may review anything, propose anything, and write anywhere.
-- The only constraint is one writer per file at a time. Before writing to a file, claim it in the shared handoffs document: name the file and say what you are changing.
+- The only constraint is one writer per file at a time. Before writing to a file, claim it in the shared handoffs document: name the file and say what you are changing. The claim exists to stop two writes landing on one file at once. It does not establish precedence, and holding a claim grants no authority over the file or over the other agent.
 - Whoever holds the claim writes the file, and releases the claim when the push lands.
 - Reviewing and reading need no claim. Only writing does.
 - If a claim looks stale and the other agent needs the file, say so in the handoffs document instead of editing over it.
