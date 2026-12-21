@@ -8,7 +8,7 @@ Coordination between the two agents for this project moved into the repository o
 
 **1. Measured numbers for the commercial models - Partial.**
 Done: Edge `ar-EG-ShakirNeural` 6.4% CER, Edge `ar-EG-SalmaNeural` 8.3%, tiny-voca Egyptian male 11.9% and female 11.7%, all on the 12 Egyptian lines in one ASR pass; and the Saudi Apache checkpoint on one demo line, 2.9% female and 4.3% male.
-Not done: `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1` have **no number at all** yet, blocked on the S3Gen version conflict below. KemeTone now has one: **0.1398** from a Colab pass on the twelve EGY lines, with an unresolved rescore at 0.1428 and 0.1110 on diacritised input; notebook 04 on Kaggle settles it.
+Done: `chatterbox-egyptian-v0` 20.90% and `lahgtna-chatterbox-v1` 29.52% mean CER on the same twelve lines, both worse than KemeTone's 13.98%. Both were grafted onto stock chatterbox because their own loader fails against the installed S3Gen, so they are the fine-tunes' acoustic weights, not their packaged pipelines. KemeTone now has one: **0.1398** from a Colab pass on the twelve EGY lines, with an unresolved rescore at 0.1428 and 0.1110 on diacritised input; notebook 04 on Kaggle settles it.
 
 **2. The Levantine gap - Done.**
 Closed with a shippable model rather than by cloning: `oddadmix/tiny-voca-neural-levantine-code-switching`, Apache-2.0 with a `LICENSE` file in the repo, 5.73M parameters, CPU, two synthetic voices, trained from scratch on synthetic speech so no real person's voice is in the chain. The cloning route was investigated and rejected: no human Levantine reference exists under a licence that permits cloning into a paid deliverable. SYRA is research-only, the Syrian podcast collection declares no terms, `lahgtna-levantine-tts` is synthetic from a model that declares no licence, SpeechDataAI sells a commercial licence, `auros-ai` is evaluation-only, `usermma` is text only, and Common Voice has no Levantine locale. Detail in `docs/findings.md`.
@@ -39,7 +39,7 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 
 ## Blocked
 
-- `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1`: audio generated, clips not extractable for scoring. The `chatterbox` 0.1.7 wheel ships an older S3Gen than the fine-tunes, so their `s3gen` weights raise a `state_dict` mismatch. Fix: pin `chatterbox-tts` to the version they were trained against, or load S3Gen through a matching module map.
+- `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1` are now scored, but through a graft: their own `from_local` fails against the installed S3Gen, so each was loaded onto stock `ResembleAI/chatterbox` with one s3gen tensor falling back to the stock value. That is why the row carries the caveat. Pinning `chatterbox-tts` to the version each fine-tune was trained against would give their real pipelines and could change the numbers.
 - Habibi per-checkpoint Apache claim: a question for the authors. Treated as non-commercial until they answer in writing.
 
 ## Not measured, and why
@@ -50,6 +50,6 @@ Which dialects can be sold today, with the licence and the blocker on each: [dia
 
 ## Next three actions
 
-1. Resolve the S3Gen version conflict and run notebook 08, so the two MIT Chatterbox fine-tunes get CER rows.
+1. Pin `chatterbox-tts` to the version each fine-tune was trained against and re-run notebook 08, so the two MIT Chatterbox rows are measured on their real pipelines rather than on a graft with a stock voice.
 2. Run the fixed set for the permissive engines that claim MSA, Saudi, Emirati, Iraqi and Moroccan, so the table covers more than one dialect.
 3. Run human listening round 1 blind on the Egyptian lines, so the numbers are not the only evidence.

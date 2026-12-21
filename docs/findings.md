@@ -4,6 +4,17 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, Both MIT Egyptian fine-tunes are worse than KemeTone on the same twelve lines
+
+- Checked: `oddadmix/chatterbox-egyptian-v0` and `oddadmix/lahgtna-chatterbox-v1` over the twelve EGY lines of `data/testset.jsonl`, scored with `faster-whisper small` on cuda float16, diacritics and punctuation normalised, no reference clip.
+- Said: `chatterbox_egy` mean CER **0.2090**, best line 0.0390, worst 0.4792. `lahgtna_v1` mean CER **0.2952**, best line 0.0909, worst 0.6452. Against KemeTone's **0.1398** on the same twelve lines, both MIT options are worse, and `lahgtna_v1` is the worst of the three.
+- Method caveat: both were loaded by grafting their t3/s3gen/ve onto stock `ResembleAI/chatterbox`, because their own `from_local` fails against the installed S3Gen; each had exactly one s3gen tensor fall back to the stock value, and each speaks in the stock model's default voice. These are the fine-tunes' acoustic models, not their packaged pipelines, and pinning `chatterbox-tts` to the right version could change the numbers.
+- Changes: both rows are in `docs/results/README.md` and in the Cairene row of `docs/dialect-coverage.md`, beside KemeTone, with the sentence that says plainly that two MIT Egyptian options exist and both are worse. The README results section and STATUS carry the same, and the S3Gen re-run is now the first next action rather than a blocker description.
+- Open: the per-line breakdown for both runs is still with the GPU agent and goes in when it arrives.
+- Source: notebook 08 run, 21 December 2026
+
+---
+
 ## 2026-12-21, The Saudi business set is committed, and the model line is not plain NAMAA
 
 - Checked: the six Saudi business beats that produced the NAMAA 0.082, now committed with their text and per-line CER.
