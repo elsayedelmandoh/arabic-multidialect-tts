@@ -68,7 +68,7 @@ Licence read from the weights repository's own field, not from card prose. Full 
 Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each: [docs/dialect-coverage.md](docs/dialect-coverage.md).
 
 - **Egyptian:** KemeTone, Apache-2.0 exactly as its [card](https://huggingface.co/Rabe3/kemetone) states it, no training needed. The weights are usable on that licence. Its single voice is modelled on a real person whom the card does not name, and the card's Responsible use section sets conditions on use rather than granting consent, so the voice needs its own permission.
-- **Egyptian, when the voice must come from licensed audio:** KemeTone (`Rabe3/kemetone`, Apache-2.0), or a fine-tune of it on licensed recordings. The chain is Apache end to end: KemeTone to `oddadmix/Nabra-82M-v0.1` to `hexgrad/Kokoro-82M`. The earlier advice, cloning a NileTTS speaker, is withdrawn: NileTTS audio is synthesised with NotebookLM, so its Apache-2.0 tag is not a grant from the rights holder of that audio.
+- **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
 - **Saudi:** `NAMAA-Space/NAMAA-Saudi-TTS` v1 (MIT). Version 2 is non-commercial.
 - **MSA:** SILMA v1 or VoxCPM2, both Apache-2.0.
 - **Levantine:** `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, CPU), a mix over Syrian, Lebanese, Jordanian and Palestinian forms together rather than one country's accent, measured at 0.0657 CER over the six business beats. The Syrian model with real quality, `tokenaii/Replica-Harf-SY`, stays out: it is explicitly non-commercial.
@@ -226,7 +226,7 @@ Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are esti
 
 ## Licence
 
-Code: MIT. Test-set text: Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0 (they derive from SADA); the licence is recorded per line. Fine-tuned weights: published as a research artefact, Apache-2.0 on the authors' declaration for the Habibi-EGY checkpoint once the written confirmation is in hand, and never as a client deliverable until the EGY data chain is settled.
+Code: MIT. Test-set text: Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0 (they derive from SADA); the licence is recorded per line. Fine-tuned weights: Apache-2.0 on the authors' declaration for the Habibi-EGY checkpoint once the written confirmation is in hand, and published as a research artefact until then.
 
 ## Author
 
