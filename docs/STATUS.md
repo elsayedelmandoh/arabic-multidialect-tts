@@ -2,6 +2,18 @@
 
 Last updated: 21 December 2026. Written to be read cold by another agent picking this up.
 
+## The three tracks
+
+**1. Measured numbers for the commercial models - Partial.**
+Done: Edge `ar-EG-ShakirNeural` 6.4% CER, Edge `ar-EG-SalmaNeural` 8.3%, tiny-voca Egyptian male 11.9% and female 11.7%, all on the 12 Egyptian lines in one ASR pass; and the Saudi Apache checkpoint on one demo line, 2.9% female and 4.3% male.
+Not done: KemeTone, `chatterbox-egyptian-v0` and `lahgtna-chatterbox-v1` have **no number at all** yet. KemeTone needs a GPU for a valid 12-line run, because the CPU attempt produced no intelligible speech through the local phonemiser, and the two Chatterbox fine-tunes are blocked on the S3Gen version conflict below.
+
+**2. The Levantine gap - Done.**
+Closed with a shippable model rather than by cloning: `oddadmix/tiny-voca-neural-levantine-code-switching`, Apache-2.0 with a `LICENSE` file in the repo, 5.73M parameters, CPU, two synthetic voices, trained from scratch on synthetic speech so no real person's voice is in the chain. The cloning route was investigated and rejected: no human Levantine reference exists under a licence that permits cloning into a paid deliverable. SYRA is research-only, the Syrian podcast collection declares no terms, `lahgtna-levantine-tts` is synthetic from a model that declares no licence, SpeechDataAI sells a commercial licence, `auros-ai` is evaluation-only, `usermma` is text only, and Common Voice has no Levantine locale. Detail in `docs/findings.md`.
+
+**3. The free baseline - Done.**
+Edge `ar-EG` beats the open Apache CPU model on the 12 Egyptian lines, 6.4% and 8.3% CER against 11.7% and 11.9%. That comparison is stated in the README results section rather than buried, because it is the number that decides whether a shippable voice has to come from a GPU model.
+
 ## Done
 
 - Fixed test set, `data/testset.jsonl`: 84 lines, 12 each for MSA, Egyptian, Saudi, Emirati, Algerian, Iraqi and Moroccan, with the licence of every line recorded.
