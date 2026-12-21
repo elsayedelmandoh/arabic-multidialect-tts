@@ -55,4 +55,4 @@ The target was 20 to 30 seconds. Five files are inside it, from 21.6 s (Sudanese
 
 One ASR for all six, `faster-whisper small` in Arabic, after the diacritic and punctuation normalisation in `src/ttsbench/metrics.py`. CER measures how intelligibly the audio comes back to a machine, not how good or how authentic it sounds; human listening round 1 has not started, and until it does, the numbers here are intelligibility and nothing more. Every number in the table is also in [results/README.md](results/README.md) with the set it came from.
 
-The pack is for Elsayed to hear first. Nothing here has been sent to a client.
+The pack is for the author to hear first. Nothing here has been sent to a client.
