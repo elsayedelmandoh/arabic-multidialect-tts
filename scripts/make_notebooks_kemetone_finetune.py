@@ -137,6 +137,18 @@ with open("/content/dryrun_50.csv", "w", newline="", encoding="utf-8") as fh:
         writer.writerow([item["wav"], item["text"], item["ipa"], "nile"])
 print("wrote /content/dryrun_50.csv")'''
     ),
+    md("## 4b. Diagnostics before training\nTwo things decide whether the dry run is meaningful: does the recipe re-phonemise (which would throw away the Egyptian G2P), and can the text be diacritised first?"),
+    code(
+        '''!grep -n -E "misaki|phonem|G2P|g2p" /content/recipes/kokoro-recipe/scripts/01_prepare_dataset.py | head -20
+!grep -rn "def .*phonem" /content/recipes/kokoro-recipe/scripts/*.py | head -10
+print("--- diacritiser availability ---")
+try:
+    import camel_tools
+    print("camel_tools present")
+except Exception as exc:
+    print("camel_tools missing:", exc)
+    print("to add: pip install camel-tools && camel_data -i disambig-mle-calima-msa-r13")'''
+    ),
     md("## 5. Dry run: 50 clips, stage 1, one epoch\nIf this finishes and the four test lines synthesise, the pipeline is real and the full run is worth the GPU hours. If it fails, the traceback is the deliverable."),
     code(
         '''!cd /content/recipes/kokoro-recipe && python scripts/01_prepare_dataset.py --config /content/config_kemetone.yml 2>&1 | tail -20
