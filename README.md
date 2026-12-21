@@ -40,7 +40,7 @@ Licence read from the weights repository's own field, not from card prose. Full 
 | Model | Checkpoint | Dialects claimed | Weights licence | Commercial | Runs on |
 |---|---|---|---|---|---|
 | KemeTone (`Rabe3/kemetone`) | `kemetone.pth`, 81.8M | Egyptian Cairene | Apache-2.0 | Yes (voice rights separate) | CPU or GPU |
-| Habibi-TTS (`SWivid/Habibi-TTS`) | `Specialized/EGY`, `ALG`, `IRQ`, `MAR`, `MSA`, `SAU`, `UAE`, `Unified` | 12 dialect IDs | CC-BY-NC-SA-4.0 | No | GPU |
+| Habibi-TTS (`SWivid/Habibi-TTS`) | `Specialized/EGY`, `ALG`, `IRQ`, `MAR`, `MSA`, `SAU`, `UAE`, `Unified` | 12 dialect IDs | Unified, SAU, UAE: CC-BY-NC-SA-4.0; ALG, EGY, IRQ, MAR, MSA: Apache-2.0 declared by the authors | EGY and MSA declared yes, on written confirmation; SAU, UAE, Unified no | GPU |
 | `oddadmix/chatterbox-egyptian-v0` | Chatterbox fine-tune | Egyptian | MIT | Yes | GPU |
 | `oddadmix/tiny-voca-neural-egyptian-code-switching` | `tiny-voca-neural-egyptian-code-switching.pt`, 5.73M | Egyptian, code-switching | Apache-2.0 | Yes | **CPU** |
 | `oddadmix/tiny-voca-neural-levantine-code-switching` | `tiny-voca-neural-levantine-code-switching.pt`, 5.73M | Levantine mix (SY/LB/JO/PS) | Apache-2.0 | Yes | **CPU** |
@@ -68,18 +68,18 @@ Licence read from the weights repository's own field, not from card prose. Full 
 Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each: [docs/dialect-coverage.md](docs/dialect-coverage.md).
 
 - **Egyptian:** KemeTone, Apache-2.0 exactly as its [card](https://huggingface.co/Rabe3/kemetone) states it, no training needed. The weights are usable on that licence. Its single voice is modelled on a real person whom the card does not name, and the card's Responsible use section sets conditions on use rather than granting consent, so the voice needs its own permission.
-- **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
+- **Egyptian, when the voice must come from licensed audio:** KemeTone (`Rabe3/kemetone`, Apache-2.0), or a fine-tune of it on licensed recordings. The chain is Apache end to end: KemeTone to `oddadmix/Nabra-82M-v0.1` to `hexgrad/Kokoro-82M`. The earlier advice, cloning a NileTTS speaker, is withdrawn: NileTTS audio is synthesised with NotebookLM, so its Apache-2.0 tag is not a grant from the rights holder of that audio.
 - **Saudi:** `NAMAA-Space/NAMAA-Saudi-TTS` v1 (MIT). Version 2 is non-commercial.
 - **MSA:** SILMA v1 or VoxCPM2, both Apache-2.0.
 - **Levantine:** `oddadmix/tiny-voca-neural-levantine-code-switching` (Apache-2.0, CPU), a mix over Syrian, Lebanese, Jordanian and Palestinian forms together rather than one country's accent, measured at 0.0657 CER over the six business beats. The Syrian model with real quality, `tokenaii/Replica-Harf-SY`, stays out: it is explicitly non-commercial.
-- **Iraqi, Moroccan, Algerian:** nothing shippable. Habibi covers them, but every Habibi checkpoint is non-commercial at the artefact level.
+- **Iraqi, Moroccan, Algerian:** Habibi covers them and the authors declare Apache-2.0 for those checkpoints, but there is no licence file inside the checkpoint folders, so nothing goes to a client until the grant is confirmed in writing.
 
 ## Licensing traps
 
 The most useful part of the sweep, because each of these looks usable until the licence is read:
 
 - **`tokenaii/Replica-Harf` is non-commercial despite 481,000 downloads** on the Egyptian checkpoint alone. Its `license_name` is literally `tokenai-custom-non-commercial`.
-- **Habibi's card prose says Apache-2.0** for the specialised checkpoints, while the weights repository declares `cc-by-nc-sa-4.0` and carries **no per-checkpoint LICENSE file**. A README sentence is not a licence grant, so the safe reading is non-commercial until the authors confirm in writing.
+- **Habibi's card declares Apache-2.0** for ALG, EGY, IRQ, MAR and MSA, and CC-BY-NC-SA-4.0 for the unified, SAU and UAE checkpoints, while the repository metadata field is a blanket `cc-by-nc-sa-4.0` with **no per-checkpoint LICENSE file**. The per-checkpoint statement is the grant and the blanket field does not erase it; what a client needs is that grant in writing, plus a look at the EGY training data, where MASC-EGY is CC-BY-NC and MGB-3 is YouTube with rights unstated.
 - **`oddadmix/lahgtna-omnivoice-v2` and `gijl/level-tts-ar` declare no licence at all**, which means all rights reserved, not "free".
 - **NAMAA Saudi TTS v1 is MIT, v2 is CC-BY-NC-SA.** Same family, opposite verdicts.
 - **An unlicensed base taints every fine-tune built on it.** `k2-fsa/OmniVoice` has no licence field, so the OmniVoice fine-tunes above cannot be assumed usable on the strength of their own label alone.
@@ -220,13 +220,13 @@ Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are esti
 ## Scope and what is not verified
 
 - 30+ artefacts checked directly at the Hugging Face API; licence read from the weights repository's field, with `license_name` where the field is `other`.
-- **Not verified:** Habibi's per-checkpoint licence (no artefact states it), the full text of the tokenaii custom licence (no link on the repo), Microsoft Edge TTS commercial terms (not read in full), and every number in this repository except the four Habibi lines above.
+- **Not verified:** written confirmation of Habibi's per-checkpoint grant (the card states it, no licence file exists), the full text of the tokenaii custom licence (no link on the repo), Microsoft Edge TTS commercial terms (not read in full), and every number in this repository except the four Habibi lines above.
 - The test set covers 7 varieties, not 21. Redistributable dialect-authentic text exists for those seven; the rest would need gated or restricted corpora, and inventing dialect text would invalidate the benchmark.
 - No model in this repository is described as trained from scratch. The Egyptian work is a documented fine-tune of an existing checkpoint on licensed data.
 
 ## Licence
 
-Code: MIT. Test-set text: Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0 (they derive from SADA); the licence is recorded per line. Fine-tuned weights: CC-BY-NC-SA-4.0, inherited from the Habibi-EGY checkpoint.
+Code: MIT. Test-set text: Apache-2.0 except the Saudi rows, which are CC-BY-NC-SA-4.0 (they derive from SADA); the licence is recorded per line. Fine-tuned weights: published as a research artefact, Apache-2.0 on the authors' declaration for the Habibi-EGY checkpoint once the written confirmation is in hand, and never as a client deliverable until the EGY data chain is settled.
 
 ## Author
 
