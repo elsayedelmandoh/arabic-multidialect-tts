@@ -67,7 +67,7 @@ The pack file is `saudi_namaa.mp3`, quoted at **.0913** and no lower. The .0893 
 
 ## Two spreads that look alike and are not
 
-KemeTone's three figures, 0.1398, 0.1428 and 0.1505, are the same audio scored three times: that is a **scorer** effect, and the twelve-line row quotes 0.14 to 0.15 with that reason. The Saudi pair, .0825 and .0893, is **two different audio files**: same scorer, same method. Applying the scorer explanation to the Saudi row, or the file explanation to the KemeTone row, gets both wrong.
+KemeTone's three figures, 0.1398, 0.1428 and 0.1505, are the same audio scored three times: that is a **scorer** effect, and the twelve-line row quotes 0.14 to 0.15 with that reason. The Saudi pair, .0825 and .0893, is **two different audio files**: same scorer, same method. Both are pass-1 figures, one per file, which is why neither is the .0913 quoted above; that is the highest measurement of the pack file alone. Applying the scorer explanation to the Saudi row, or the file explanation to the KemeTone row, gets both wrong.
 
 ## Two MSA numbers, and why the pack carries the worse one
 
