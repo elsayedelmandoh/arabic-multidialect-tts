@@ -1,0 +1,1 @@
+{"id": "SAU-D01", "variety": "SAU", "text": "هلا والله، وش أخبارك اليوم؟ أبي أكلمك بموضوع الشغل الجديد اللي بديناه الأسبوع اللي فات.", "license": "written for this evaluation, no corpus text", "source": "data/sentences/saudi_demo.txt", "measured_cer_male": 0.043, "measured_cer_female": 0.029}
