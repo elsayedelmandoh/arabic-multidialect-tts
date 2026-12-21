@@ -67,7 +67,7 @@ Licence read from the weights repository's own field, not from card prose. Full 
 
 Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each: [docs/dialect-coverage.md](docs/dialect-coverage.md).
 
-- **Egyptian:** KemeTone, Apache-2.0, no training needed. Its single voice is modelled on a real person, so the weights are usable and the voice needs its own permission.
+- **Egyptian:** KemeTone, Apache-2.0 exactly as its [card](https://huggingface.co/Rabe3/kemetone) states it, no training needed. The weights are usable on that licence. Its single voice is modelled on a real person whom the card does not name, and the card's Responsible use section sets conditions on use rather than granting consent, so the voice needs its own permission.
 - **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
 - **Saudi:** `NAMAA-Space/NAMAA-Saudi-TTS` v1 (MIT). Version 2 is non-commercial.
 - **MSA:** SILMA v1 or VoxCPM2, both Apache-2.0.
@@ -153,7 +153,7 @@ Six dialects, the same six business beats each, one file each, 19 to 30 seconds,
 | Dialect | File | Duration | Mean CER | Voice, and what has to be cleared |
 |---|---|---|---|---|
 | MSA | [`msa_nabra.mp3`](docs/results/msa_nabra.mp3) | 26.5 s | **.1044** | Nabra's own single speaker (`af_msa`), Apache-2.0. The card does not say whether that voice is a real person or synthetic. The pack entry. |
-| Egyptian | [`egyptian_kemetone6.mp3`](docs/results/egyptian_kemetone6.mp3) | 29.6 s | **.1248** | KemeTone, Apache-2.0. Voice modelled on a real person, unnamed, no consent statement in the artefact. |
+| Egyptian | [`egyptian_kemetone6.mp3`](docs/results/egyptian_kemetone6.mp3) | 29.6 s | **.1248** | KemeTone, Apache-2.0 as its card states. Voice modelled on a real person the card does not name; its Responsible use conditions are quoted in the pack record. |
 | Saudi | [`saudi_namaa.mp3`](docs/results/saudi_namaa.mp3) | 19.4 s | **.0893** | NAMAA's prosody on chatterbox's default speaker, MIT. That speaker's identity and consent are not stated by the model we load. |
 | Emirati | [`emirati.mp3`](docs/results/emirati.mp3) | 25.8 s | **.2705** | Piper, MIT, not cloned at inference. The training voice's provenance is unknown to us. No vowelling. |
 | Levantine | [`levantine.mp3`](docs/results/levantine.mp3) | 26.1 s | **.0657** | tiny-voca Levantine, Apache-2.0, its own synthetic speaker, no real person in the chain. |

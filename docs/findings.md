@@ -4,6 +4,18 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ---
 
+## 2026-12-21, KemeTone's licence read at the source, and its voice section quoted rather than paraphrased
+
+- Checked: the KemeTone model card at https://huggingface.co/Rabe3/kemetone and its weights artefact's metadata, for the licence string and for any consent or commercial-use statement in the card itself.
+- Said, licence: the artefact's `license` field is `apache-2.0` and the tag is `license:apache-2.0`. The card's specifications table reads "Licence | Apache 2.0". Its Licence and credits section reads "Released under Apache 2.0, inheriting the licence of the Kokoro architecture it builds on." **No separate LICENSE file is published in the repository**, which is worth recording next to the string, as with the Habibi checkpoints. The licence question is settled on those three statements and nothing stronger.
+- Said, voice: the card carries a Responsible use section that opens "This voice is modelled on a real person. Please treat it accordingly:" and then sets conditions on use, no impersonation or putting words in a real person's mouth, no fraud, harassment, political disinformation or defeating voice authentication, disclosure of synthetic speech where an audience might assume it is human, and downstream users responsible for personality-rights law. That is a condition on use set by the publisher. **It is not a consent from the person whose voice it is, and the card names no one.**
+- Changes: the repository now states the licence exactly as the card states it, with the card URL beside it, in the two KemeTone rows of `docs/results/README.md`, in `docs/licence-review.md`, in `docs/dialect-coverage.md`, in `docs/sample-pack.md`, in `docs/STATUS.md` and in the README's picks. The Responsible use section is quoted verbatim where it applies, so nobody has to take our paraphrase of it.
+- Not changed: the voice-provenance column stays as it is, one of six accounted for and five not established. A weights licence is not voice provenance, and the card's conditions on use do not make it one.
+- Open: nothing on the licence. On the voice, a written release from the person behind it would change the record, and the card supplies none.
+- Source: https://huggingface.co/Rabe3/kemetone (card text and artefact metadata), read 21 December 2026
+
+---
+
 ## 2026-12-21, A consent claim we could not evidence is gone, and the provenance column now answers whose voice it is
 
 - Checked: every sentence in the repository that speaks to the clearance of the KemeTone voice, against the artefact itself.

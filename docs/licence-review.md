@@ -12,7 +12,7 @@ Checked 20 December 2026. Revised after a correction: an earlier version treated
 |---|---|---|
 | **Habibi-TTS**, every checkpoint (Unified, SAU, UAE, ALG, EGY, IRQ, MAR, MSA) | `cc-by-nc-sa-4.0` | **No**, not without written confirmation from the authors. The README claims Apache-2.0 for ALG/EGY/IRQ/MAR/MSA, but no per-checkpoint licence file exists and the repository licence is CC-BY-NC-SA-4.0. |
 | **SILMA TTS v1** (`silma-ai/silma-tts`) | `apache-2.0` | **Yes** |
-| **KemeTone** (`Rabe3/kemetone`) | `apache-2.0` | **Weights yes, voice no.** Apache-2.0 weights, 81.8M, Egyptian Cairene, CPU. The single voice is modelled on a real person and no consent statement is attached, so the voice needs its own permission before client delivery. |
+| **KemeTone** (`Rabe3/kemetone`) | `apache-2.0` | **Weights yes, voice not established.** Apache-2.0 exactly as the card states it: `license` field `apache-2.0`, specifications table "Licence | Apache 2.0", and "Released under Apache 2.0, inheriting the licence of the Kokoro architecture it builds on"; no separate LICENSE file is published ([card](https://huggingface.co/Rabe3/kemetone)). 81.8M, Egyptian Cairene, CPU. The card's Responsible use section says "This voice is modelled on a real person. Please treat it accordingly:" and sets conditions on use, but it names no one and it is not a consent from the person whose voice it is, so the voice needs its own permission before client delivery. |
 | **Nabra-82M** (`oddadmix/Nabra-82M-v0.1`) | `apache-2.0` | **Yes**, MSA, single female voice; same voice-rights caveat. |
 | **Chatterbox Multilingual V3** (`ResembleAI/chatterbox`) | `mit` | **Yes** |
 | **VoxCPM2 base** (`openbmb/VoxCPM2`) | `apache-2.0` | **Yes** |
