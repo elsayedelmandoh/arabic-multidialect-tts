@@ -56,6 +56,26 @@ Loudness was matched on the speech, not on the file: RMS measured only over samp
 
 **The one setting that is not the same, and why.** At its own pacing the MSA voice takes 29.5 s on these five sentences, against 22.7 s for the Egyptian voice, because the two models place pauses differently and MSA words are longer. Slowing nothing and speeding nothing leaves the MSA file a third longer than the Egyptian one on the same text, which reads as a difference in pace rather than a difference in variety. The MSA file is therefore generated at speed 1.2, which brings it to 24.1 s, and the setting is written here rather than hidden. Even at 1.2 the MSA file runs at fewer words per second than the Egyptian one, so it is still the slower of the two, not the faster.
 
+## The measurements, in one place
+
+| | Egyptian Cairene | MSA |
+|---|---|---|
+| File | `comparison_egyptian_cairene.mp3` | `comparison_msa.mp3` |
+| Sentences | 5 | 5, the same five |
+| Duration | 22.62 s | 24.10 s |
+| Sample rate, channels | 24 kHz, mono | 24 kHz, mono |
+| Export | mp3 CBR 64 kbps | mp3 CBR 64 kbps |
+| Active RMS | -20.0 dBFS | -20.0 dBFS |
+| Peak | -1.41 dBFS | -5.96 dBFS |
+| Decode check | transcribes back to the text sent | transcribes back to the text sent |
+| CER, WER, speaker similarity | not measured | not measured |
+
+## What each file proves
+
+- **`comparison_egyptian_cairene.mp3`** proves that an Apache-2.0 checkpoint with a synthetic Cairene voice reads a five-line scene brief and the dialogue line inside it in 22.6 s at 24 kHz on the settings above, and that the audio transcribes back to the text that was sent. It does not prove accuracy against any scored set, it says nothing about a second Egyptian voice, and it is not a judgement of how a listener would rate it against a human narrator.
+- **`comparison_msa.mp3`** proves the same for Modern Standard Arabic on the same five lines, in 24.1 s.
+- **The pair proves** that the two varieties can be put side by side on identical text with sentence count, loudness and format held constant, so a listener's preference is about the variety and the voice rather than about the recording. That is the whole claim: one voice per variety, one text, one pair of files, no score.
+
 ## What this comparison does not claim
 
 - **No CER, WER or speaker-similarity score.** This is a listening comparison on one short brief. The scored work on fixed sets is in [benchmark.md](benchmark.md), and the six-dialect figures are in [sample-pack.md](sample-pack.md); neither number transfers to these two files.

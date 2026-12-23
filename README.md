@@ -156,11 +156,11 @@ Two files, one comparison: a scene brief and its line of dialogue, read in Egypt
 | [`comparison_egyptian_cairene.mp3`](docs/results/comparison_egyptian_cairene.mp3) | Egyptian, Cairene | 22.6 s | `oddadmix/tiny-voca-neural-egyptian-code-switching` | Apache-2.0 | Synthetic, trained from scratch on synthetic speech | Cleared for client delivery |
 | [`comparison_msa.mp3`](docs/results/comparison_msa.mp3) | Modern Standard Arabic | 24.1 s | `oddadmix/tiny-voca-arabic-v2.1` | Apache-2.0 | Synthetic, trained from scratch | Cleared for client delivery |
 
-Neither file is a synthetic stand-in for a human voice: no real speaker, no reference clip and no consent question sits in the chain for either. The one setting that differs between them is generation speed, 1.0 for Egyptian and 1.2 for MSA, because at its own pacing the MSA voice runs 29.5 s on the same sentences; the reason and the exact settings are in [docs/comparison-egyptian-msa.md](docs/comparison-egyptian-msa.md).
+Neither file is a synthetic stand-in for a human voice: no real speaker, no reference clip and no consent question sits in the chain for either. **Listeners should be told the audio is generated.** Both voices are synthetic, and the Egyptian engine's card asks for that disclosure; it travels with both files. The one setting that differs between them is generation speed, 1.0 for Egyptian and 1.2 for MSA, because at its own pacing the MSA voice runs 29.5 s on the same sentences; the reason and the exact settings are in [docs/comparison-egyptian-msa.md](docs/comparison-egyptian-msa.md).
 
 ## Sample pack
 
-Six dialects, the same six business beats each, one file each, 19 to 30 seconds, 64 kbps mono 24 kHz. What each file is matters as much as how it scores, so the provenance of every voice sits beside its row: [docs/sample-pack.md](docs/sample-pack.md).
+Six dialects, the same six business beats each, one file each, 19 to 30 seconds, 64 kbps mono 24 kHz. **This pack is internal measurement and does not go to a buyer.** Six sentences per dialect shows that an engine runs; it does not show that the voice is good enough to ship, and what a client hears is the two-file comparison above. The pack is kept as the record of what six engines did on the same six beats. What each file is matters as much as how it scores, so the provenance of every voice sits beside its row: [docs/sample-pack.md](docs/sample-pack.md).
 
 | Dialect | File | Duration | Mean CER | Voice, and what has to be cleared |
 |---|---|---|---|---|

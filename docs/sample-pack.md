@@ -1,5 +1,7 @@
 # The sample pack
 
+**Internal measurement, not a deliverable.** This pack is the record of what six engines did on the same six business beats. It does not go to a buyer: six sentences per dialect shows that an engine runs, not that the voice is good enough to ship. The two-file comparison that a client hears is [comparison-egyptian-msa.md](comparison-egyptian-msa.md).
+
 Six dialects, the same six business beats each, one file each, 64 kbps mono 24 kHz. The target length was 20 to 30 seconds: five files land inside it and Saudi is 19.4 s, because NAMAA speaks those six beats faster than the other five engines do. The exception is explained under Durations below, and the six beats are kept so the files stay comparable. The six beats are the same six moves in every file, in this order: greeting, offer, menu question, thanks, offer of help, handover.
 
 What each file is matters as much as how it scores, so the provenance sits in the row rather than in a separate section. The last column answers whose voice you are hearing, which is a different question from which licence applies, and for most of these files it is the question that has no clean answer yet.
