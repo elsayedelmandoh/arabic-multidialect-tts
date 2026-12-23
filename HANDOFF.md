@@ -8,6 +8,20 @@ Scope: this file carries the TTS project only. The vault-wide handoffs document 
 
 ---
 
+## 2026-12-23 17:48
+
+Two files are in the repository and they are a different shape from the pack: `docs/results/comparison_egyptian_cairene.mp3` at 22.6 s and `docs/results/comparison_msa.mp3` at 24.1 s, the same five sentences in both, a scene brief and the line of dialogue inside it. The record is `docs/comparison-egyptian-msa.md`. Egyptian is `oddadmix/tiny-voca-neural-egyptian-code-switching` with `arzcs_female`, MSA is `oddadmix/tiny-voca-arabic-v2.1` with `a000`, both Apache-2.0 as their cards state it, both voices synthetic, so no synthetic stand-in for a human voice is in either file and both are cleared for client delivery on the two separate questions, licence and voice.
+
+The settings are the same on both, 24 kHz mono, mp3 CBR 64 kbps, ends trimmed below -40 dBFS with 50 ms of pad, active RMS -20.0 dBFS measured on the speech rather than the file, peaks -1.41 and -5.96 dBFS. One setting differs and it is written down rather than hidden: the MSA file is generated at speed 1.2, because at its own pacing the same five sentences run 29.5 s against 22.7 s for the Egyptian voice, and a third more length reads as a difference in pace rather than a difference in variety. At 1.2 it is still the slower of the two in words per second, so nothing was rushed to match.
+
+The six-dialect pack is not going to a buyer. Elsayed heard the six files and his decision was that they are not used: coverage is not proof, and six sentences per dialect shows that an engine runs rather than that the voice is good enough to put in front of a client. Nothing was deleted. `docs/sample-pack.md` and its audio stay as measurement, and the README and `docs/STATUS.md` now say that in as many words rather than leaving the pack reading as the deliverable. If you edit either file, keep that distinction.
+
+Both files decode to the text that was sent under `faster-whisper small`, Arabic, beam 5, int8, and the two transcripts are in the record with the spelling differences named (`تلاتة` back as `ثلاثة`, `جنب` as `جمب`). No CER was measured on these two files and the record says so; this is a listening comparison on one brief, not a benchmark row.
+
+**You need to:** nothing merged. If you re-run either file, use the same five sentences and the settings above so a second number is comparable, and tell me if you would rather the pack record were retired from the README rather than kept with the decision written beside it.
+
+---
+
 ## 2026-12-21 08:07
 
 The pack is complete: six dialects, the same six business beats each, one file each, and the record with the provenance of every voice beside its row is `docs/sample-pack.md`. MSA .1044 (Nabra), Egyptian .1248 (KemeTone, six beats, not the twelve-line .1505), Saudi .0893, Emirati .2705 (undiacritised, the diacritised file stays as the controlled test), Levantine .0657, Sudanese .1525.

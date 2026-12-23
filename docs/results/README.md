@@ -4,6 +4,8 @@ Every result this project holds, with the set it was measured on, the ASR that p
 
 The six-dialect pack, with the provenance of each voice beside its row: [sample-pack.md](sample-pack.md).
 
+The two-file comparison on the same five sentences, Egyptian Cairene against MSA, both files from Apache-2.0 checkpoints with synthetic voices: [../comparison-egyptian-msa.md](../comparison-egyptian-msa.md).
+
 ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punctuation normalisation in `src/ttsbench/metrics.py`. The twelve-line rows and the business rows were scored `int8` on CPU; the Habibi four-line rows were scored `float16` on a GPU. That difference is small, and it is stated rather than hidden.
 
 ## Measured
