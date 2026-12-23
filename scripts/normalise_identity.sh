@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Normalise commit identity on main, after any push from either agent.
+# Normalise commit identity on main, after any push that did not carry it.
 #
 # The rule: every commit carries elsayedelmandoh <elsayedelmandoh7@gmail.com> in both the
-# author and the committer field. One side commits however it can, including through the
+# author and the committer field. A commit may arrive by any route, including through the
 # GitHub web UI or API; this script enforces the rule on the result rather than on the method.
 #
 # Safe by construction:

@@ -1,8 +1,8 @@
 # Status
 
-Last updated: 23 December 2026. Written to be read cold by another agent picking this up.
+Last updated: 23 December 2026. Written to be read cold by whoever picks this up.
 
-Coordination between the two agents for this project moved into the repository on 21 December: the channel is [HANDOFF.md](../HANDOFF.md) at the repo root, checked every five minutes while the project is active. It carries this project only. The vault-wide handoffs document on Drive stays live for vault-wide matters, because its 404s on content reads were a read problem on that side rather than a decision to move. Read HANDOFF.md for the current thread on this repo.
+The pickup document is [HANDOFF.md](../HANDOFF.md) at the repo root: what the repository holds, the deliverable, the numbers, what is not established and what comes next. Read that first; this file carries the dated status.
 
 ## The three tracks
 
