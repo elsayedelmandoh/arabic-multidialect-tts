@@ -12,6 +12,7 @@ Most Arabic TTS comparisons hide the licence, so the winner cannot be shipped, o
 - [Dialect coverage](#dialect-coverage)
 - [Licensing traps](#licensing-traps)
 - [Results so far](#results-so-far)
+- [Egyptian against MSA, the same sentences](#egyptian-against-msa-the-same-sentences)
 - [Sample pack](#sample-pack)
 - [Status](#status)
 - [What is in the repository](#what-is-in-the-repository)
@@ -146,6 +147,17 @@ The two MIT Chatterbox fine-tunes are scored, but not on their own pipelines. Th
 
 KemeTone was also run on a CPU here and produced no intelligible speech: every line, including a diacritised sentence from the model's own example script, came back from the ASR as an empty transcript. The cause was the local espeak-ng and phonemiser path, not the weights, and the GPU run settles it: the 20.4 s Egyptian sample above transcribes almost verbatim, and the twelve-line Colab pass gives 13.98% CER.
 
+## Egyptian against MSA, the same sentences
+
+Two files, one comparison: a scene brief and its line of dialogue, read in Egyptian Cairene Arabic and in Modern Standard Arabic by two Apache-2.0 models with synthetic voices. Same five sentences, same export settings, same loudness, so the only variable is the variety: [docs/comparison-egyptian-msa.md](docs/comparison-egyptian-msa.md).
+
+| File | Variety | Duration | Engine | Licence | Real person or synthetic | Verdict |
+|---|---|---|---|---|---|---|
+| [`comparison_egyptian_cairene.mp3`](docs/results/comparison_egyptian_cairene.mp3) | Egyptian, Cairene | 22.6 s | `oddadmix/tiny-voca-neural-egyptian-code-switching` | Apache-2.0 | Synthetic, trained from scratch on synthetic speech | Cleared for client delivery |
+| [`comparison_msa.mp3`](docs/results/comparison_msa.mp3) | Modern Standard Arabic | 24.1 s | `oddadmix/tiny-voca-arabic-v2.1` | Apache-2.0 | Synthetic, trained from scratch | Cleared for client delivery |
+
+Neither file is a synthetic stand-in for a human voice: no real speaker, no reference clip and no consent question sits in the chain for either. The one setting that differs between them is generation speed, 1.0 for Egyptian and 1.2 for MSA, because at its own pacing the MSA voice runs 29.5 s on the same sentences; the reason and the exact settings are in [docs/comparison-egyptian-msa.md](docs/comparison-egyptian-msa.md).
+
 ## Sample pack
 
 Six dialects, the same six business beats each, one file each, 19 to 30 seconds, 64 kbps mono 24 kHz. What each file is matters as much as how it scores, so the provenance of every voice sits beside its row: [docs/sample-pack.md](docs/sample-pack.md).
@@ -210,6 +222,7 @@ Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are esti
 │   ├── voice-cloning.md       # cloning protocol and consent rules
 │   ├── findings.md            # running log of verified facts
 │   ├── sample-pack.md         # the six-dialect pack, with per-voice provenance
+│   ├── comparison-egyptian-msa.md  # Egyptian against MSA on the same five sentences
 │   └── results/               # audio samples and charts
 ├── notebooks/                 # 01-08, Colab-ready
 ├── scripts/                   # test-set builder, charts, listening sheet, ingest
