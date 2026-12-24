@@ -2,7 +2,7 @@
 
 ## What is trained
 
-**Base:** `SWivid/Habibi-TTS`, `Specialized/EGY/model_100000.safetensors`, an F5-TTS-architecture checkpoint specialised for Egyptian Arabic. The authors declare Apache-2.0 for this checkpoint on the card; the repository metadata field is a blanket `cc-by-nc-sa-4.0` and there is no licence file inside the checkpoint folder, so written confirmation is needed before delivery, and the checkpoint's training data (MASC-EGY `cc-by-nc-4.0`, MGB-3 YouTube with rights unstated) is a separate open question. See `docs/licence-review.md`.
+**Base:** `SWivid/Habibi-TTS`, `Specialized/EGY/model_100000.safetensors`, an F5-TTS-architecture checkpoint specialised for Egyptian Arabic. The authors declare Apache-2.0 for this checkpoint on the card; the repository metadata field is a blanket `cc-by-nc-sa-4.0` and there is no licence file inside the checkpoint folder, so written confirmation is needed before delivery, and the checkpoint's training data (MASC-EGY `cc-by-nc-4.0`, MGB-3 YouTube with rights unstated) is a separate open question.
 
 **Data:** NileTTS (`KickItLikeShika/NileTTS-dataset`, Apache-2.0), 38.1 h of Egyptian Cairene speech, 8,571 training clips, 2 speakers, 24 kHz. A filtered subset (40-200 characters per clip, no digits, at least 8 words) is used so a free Colab session can finish a meaningful number of updates.
 
@@ -18,7 +18,7 @@ This is a fine-tune, not a model trained from scratch, and no document in this r
 | VoxCPM2 + Arabic dialect adapters | Better dialect routing (17 dialects), but the adapters are non-commercial and the training set is CC-BY-NC-SA and gated. |
 | Arabic-F5-TTS-v2 | 300 h of MSA, non-commercial licence. |
 | SILMA TTS v1 | Apache-2.0, but MSA-focused and no Egyptian checkpoint. Still benchmarked for reference. |
-| **Habibi-EGY** | Already Egyptian, with a documented finetune path. Declared Apache-2.0 by the authors, with the paperwork and the data chain still to clear (see `licence-review.md`). Usable for research now; for a client once the confirmation is in writing. |
+| **Habibi-EGY** | Already Egyptian, with a documented finetune path. Declared Apache-2.0 by the authors, with the paperwork and the data chain still to clear. Usable for research now; for a client once the confirmation is in writing. |
 
 ## Recipe
 

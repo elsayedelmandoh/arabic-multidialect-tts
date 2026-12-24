@@ -24,8 +24,8 @@ The content of the five lines is the same in both files. Where the wording diffe
 
 | # | File | Variety | Voice | Duration | Engine | Licence as the card states it | Real person or synthetic | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| 1 | [`comparison_egyptian_cairene.mp3`](results/comparison_egyptian_cairene.mp3) | Egyptian, Cairene | `arzcs_female` | 22.6 s | `oddadmix/tiny-voca-neural-egyptian-code-switching` | "Apache-2.0 for the weights and the Python code. The bundled espeak-ng fork source is GPL-3.0." ([card](https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching)) | Synthetic, trained from scratch on 121 h of synthetic speech | Cleared for client delivery |
-| 2 | [`comparison_msa.mp3`](results/comparison_msa.mp3) | Modern Standard Arabic | `a000` (assistant, female) | 24.1 s | `oddadmix/tiny-voca-arabic-v2.1` | "Apache-2.0." ([card](https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1)) | Synthetic, one of eight voices trained from scratch | Cleared for client delivery |
+| 1 | `comparison_egyptian_cairene.mp3` | Egyptian, Cairene | `arzcs_female` | 22.6 s | `oddadmix/tiny-voca-neural-egyptian-code-switching` | "Apache-2.0 for the weights and the Python code. The bundled espeak-ng fork source is GPL-3.0." ([card](https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching)) | Synthetic, trained from scratch on 121 h of synthetic speech | Cleared for client delivery |
+| 2 | `comparison_msa.mp3` | Modern Standard Arabic | `a000` (assistant, female) | 24.1 s | `oddadmix/tiny-voca-arabic-v2.1` | "Apache-2.0." ([card](https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1)) | Synthetic, one of eight voices trained from scratch | Cleared for client delivery |
 
 One line each, the four facts that decide whether a file can be used:
 

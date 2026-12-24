@@ -208,7 +208,7 @@ class KemeToneEngine(Engine):
     """KemeTone: Apache-2.0 Egyptian Cairene, Kokoro architecture, single voice.
 
     The voice is modelled on a real person; the weights licence and the voice rights
-    are separate questions (see docs/licence-review.md).
+    are separate questions.
 
     KemeTone phonemises through espeak-ng, so a build with the Arabic data must be on the
     path: set KEMETONE_ESPEAK_LIB to libespeak-ng.so and KEMETONE_ESPEAK_DATA to its

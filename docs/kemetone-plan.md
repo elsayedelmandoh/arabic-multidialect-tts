@@ -24,7 +24,7 @@ Everything below is a plan, not a result. Dates are working estimates from 20 De
 
 - That a KemeTone fine-tune will sound better than KemeTone. It may not; single-voice models resist re-voicing.
 - That the diacritiser will be accurate on Egyptian. It is the weakest link and it is measurable: diacritise a held-out set, compare against the NileTTS transcripts.
-- That this replaces the Habibi work. Habibi stays as the research demo, and its licence position is recorded per checkpoint in `licence-review.md`: declared Apache-2.0 for EGY, gated on written confirmation and on the EGY data chain.
+- That this replaces the Habibi work. Habibi stays as the research demo, and its licence position is recorded per checkpoint: declared Apache-2.0 for EGY, gated on written confirmation and on the EGY data chain.
 
 ## Decision needed
 
