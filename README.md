@@ -32,7 +32,7 @@ Three questions, answered with sources instead of claims:
 
 The honest headline: **no open model covers all 21 Arabic varieties**, and the models with the best dialect coverage are the ones whose licences forbid client work.
 
-Where the work stands right now, in one screen and written for someone picking it up cold: [docs/STATUS.md](docs/STATUS.md).
+Where the work stands right now, in one screen and written for someone picking it up cold, is kept with the project's working notes outside this repository.
 
 ## Model landscape
 
@@ -143,7 +143,7 @@ Every file was transcribed back with `faster-whisper small` to confirm it is int
 
 ### What is not measured, and why
 
-The two MIT Chatterbox fine-tunes are scored, but not on their own pipelines. Their `from_local` fails against the `chatterbox` 0.1.7 wheel, whose S3Gen is older than the one they were trained with, so each was grafted onto stock `ResembleAI/chatterbox` with exactly one s3gen tensor falling back to the stock value and speaks in the stock default voice. Pinning `chatterbox-tts` to the version each was trained against would give the real pipeline and could change the numbers; that re-run is the first item on the next-actions list in [docs/STATUS.md](docs/STATUS.md).
+The two MIT Chatterbox fine-tunes are scored, but not on their own pipelines. Their `from_local` fails against the `chatterbox` 0.1.7 wheel, whose S3Gen is older than the one they were trained with, so each was grafted onto stock `ResembleAI/chatterbox` with exactly one s3gen tensor falling back to the stock value and speaks in the stock default voice. Pinning `chatterbox-tts` to the version each was trained against would give the real pipeline and could change the numbers; that re-run is the first item on the next-actions list.
 
 KemeTone was also run on a CPU here and produced no intelligible speech: every line, including a diacritised sentence from the model's own example script, came back from the ASR as an empty transcript. The cause was the local espeak-ng and phonemiser path, not the weights, and the GPU run settles it: the 20.4 s Egyptian sample above transcribes almost verbatim, and the twelve-line Colab pass gives 13.98% CER.
 
@@ -153,8 +153,8 @@ Two files, one comparison: a scene brief and its line of dialogue, read in Egypt
 
 | File | Variety | Duration | Engine | Licence | Real person or synthetic | Verdict |
 |---|---|---|---|---|---|---|
-| [`comparison_egyptian_cairene.mp3`](docs/results/comparison_egyptian_cairene.mp3) | Egyptian, Cairene | 22.6 s | `oddadmix/tiny-voca-neural-egyptian-code-switching` | Apache-2.0 | Synthetic, trained from scratch on synthetic speech | Cleared for client delivery |
-| [`comparison_msa.mp3`](docs/results/comparison_msa.mp3) | Modern Standard Arabic | 24.1 s | `oddadmix/tiny-voca-arabic-v2.1` | Apache-2.0 | Synthetic, trained from scratch | Cleared for client delivery |
+| `comparison_egyptian_cairene.mp3` | Egyptian, Cairene | 22.6 s | `oddadmix/tiny-voca-neural-egyptian-code-switching` | Apache-2.0 | Synthetic, trained from scratch on synthetic speech | Cleared for client delivery |
+| `comparison_msa.mp3` | Modern Standard Arabic | 24.1 s | `oddadmix/tiny-voca-arabic-v2.1` | Apache-2.0 | Synthetic, trained from scratch | Cleared for client delivery |
 
 Neither file is a synthetic stand-in for a human voice: no real speaker, no reference clip and no consent question sits in the chain for either. **Listeners should be told the audio is generated.** Both voices are synthetic, and the Egyptian engine's card asks for that disclosure; it travels with both files. The one setting that differs between them is generation speed, 1.0 for Egyptian and 1.2 for MSA, because at its own pacing the MSA voice runs 29.5 s on the same sentences; the reason and the exact settings are in [docs/comparison-egyptian-msa.md](docs/comparison-egyptian-msa.md).
 
@@ -177,7 +177,7 @@ Two questions, two answers. On **licences** nothing external has to be cleared: 
 
 ## Status
 
-The short, dated version of what is done, in flight, blocked and next: [docs/STATUS.md](docs/STATUS.md).
+The short, dated version of what is done, in flight, blocked and next is kept with the project's working notes outside this repository.
 
 ## What is in the repository
 
@@ -185,7 +185,7 @@ The short, dated version of what is done, in flight, blocked and next: [docs/STA
 |---|---|---|
 | Model sweep | 30+ Arabic-capable TTS artefacts, licence at the artefact level | complete, [docs/model-sweep.md](docs/model-sweep.md) |
 | Model survey | deeper notes on 16 models: data, coverage, sources | complete, [docs/survey.md](docs/survey.md) |
-| Licence review | what can be shipped to a paying client and what cannot | complete, [docs/licence-review.md](docs/licence-review.md) |
+| Licence review | what can be shipped to a paying client and what cannot | complete |
 | Benchmark harness | fixed test set, per-engine runners, CER/WER/RTF, per-dialect table | code complete, Egyptian measured, other dialects pending |
 | Egyptian fine-tune | Habibi-EGY on NileTTS, scored | run, did not help |
 | Voice cloning | one reference voice, several engines, speaker similarity | code complete, run pending |
@@ -214,7 +214,6 @@ Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are esti
 ├── docs/
 │   ├── model-sweep.md         # every Arabic-capable artefact, licence, verdict
 │   ├── survey.md              # deeper model notes with sources
-│   ├── licence-review.md      # commercial-use review
 │   ├── benchmark.md           # protocol and metrics
 │   ├── finetune.md            # Egyptian fine-tune recipe and result
 │   ├── kemetone-plan.md       # commercial path on KemeTone
