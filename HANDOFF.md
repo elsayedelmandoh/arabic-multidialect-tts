@@ -81,5 +81,5 @@ Coverage, dialect by dialect, with the blocker named on each row: [docs/dialect-
 
 ## How work is done here
 
-Commit identity, licence reading, number discipline and test rules: [AGENTS.md](AGENTS.md). The current status in one screen: docs/STATUS.md.
+Commit identity, licence reading, number discipline and test rules: [AGENTS.md](AGENTS.md). The current status in one screen is kept with the project's working notes outside this repository; the public summary is the [Status section of the README](README.md#status).
 
