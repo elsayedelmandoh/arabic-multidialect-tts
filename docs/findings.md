@@ -332,9 +332,9 @@ Running log of what was checked and what it said. Newest first. One entry per fi
 
 ## 2026-12-20, No saved post contains a voice with consent to clone
 
-- Checked: the leads he flagged from his saved LinkedIn posts, and the model cards behind them.
+- Checked: the leads I flagged from my saved LinkedIn posts, and the model cards behind them.
 - Said: KemeTone's voice is "modelled on a real person"; no post states a speaker consented to being cloned.
-- Changes: the project never clones a stranger's voice; the reference stays a licensed corpus speaker or his own recording with permission.
+- Changes: the project never clones a stranger's voice; the reference stays a licensed corpus speaker or my own recording with permission.
 - Source: https://huggingface.co/Rabe3/kemetone
 
 ## 2026-12-20, Habibi's artefact licence is CC-BY-NC-SA-4.0, not Apache-2.0
