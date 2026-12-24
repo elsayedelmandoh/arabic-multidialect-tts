@@ -81,5 +81,5 @@ Coverage, dialect by dialect, with the blocker named on each row, is kept in the
 
 ## How work is done here
 
-Commit identity, licence reading, number discipline and test rules: [AGENTS.md](AGENTS.md). The current status in one screen: [docs/STATUS.md](docs/STATUS.md).
+Commit identity, licence reading, number discipline and test rules: [AGENTS.md](AGENTS.md). The current status in one screen: docs/STATUS.md.
 
