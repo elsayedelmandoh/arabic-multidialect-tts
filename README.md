@@ -66,7 +66,7 @@ Licence read from the weights repository's own field, not from card prose. Full 
 
 ## Picks per dialect
 
-Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each: [docs/dialect-coverage.md](docs/dialect-coverage.md).
+Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each. Six of twenty-two can be sold without qualification, six are partial and ten cannot be sold, checked 21 December 2026.
 
 - **Egyptian:** KemeTone, Apache-2.0 exactly as its [card](https://huggingface.co/Rabe3/kemetone) states it, no training needed. The weights are usable on that licence. Its single voice is modelled on a real person whom the card does not name, and the card's Responsible use section sets conditions on use rather than granting consent, so the voice needs its own permission.
 - **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
