@@ -56,7 +56,7 @@ Two more measurements sit beside those rows: `AliAbdallah/egyptian-arabic-tts-ch
 
 The Egyptian fine-tune was run and scored: 8.8% against 5.6% for the base on four lines. It made the model worse, and that result is published as it came out.
 
-Coverage, dialect by dialect, with the blocker named on each row, is kept in the working notes rather than published here. Six of twenty-two dialects can be sold today without qualification, six are partial and ten cannot be sold, checked 21 December 2026.
+Coverage, dialect by dialect, with the blocker named on each row: [docs/dialect-coverage.md](docs/dialect-coverage.md). Six of twenty-two dialects can be sold today without qualification, six are partial and ten cannot be sold, checked 21 December 2026.
 
 ## The six-dialect pack is internal measurement
 
