@@ -2,7 +2,7 @@
 
 Every result this project holds, with the set it was measured on, the ASR that produced it, and the audio where audio exists. Nothing here is pooled across dialects, and a demo line is labelled a demo line rather than dressed up as a benchmark.
 
-The six-dialect pack, with the provenance of each voice beside its row: [sample-pack.md](sample-pack.md).
+The six-dialect pack, with the provenance of each voice beside its row: [sample-pack.md](../sample-pack.md).
 
 The two-file comparison on the same five sentences, Egyptian Cairene against MSA, both files from Apache-2.0 checkpoints with synthetic voices: [../comparison-egyptian-msa.md](../comparison-egyptian-msa.md).
 
@@ -59,7 +59,7 @@ A single mean on these rows is misleading, so the per-line numbers are here. The
 
 **Comparison limitation, and it matters.** Both of these ran grafted: their t3/s3gen/ve on stock `ResembleAI/chatterbox`, with one s3gen tensor falling back to the stock value, and speaking in the stock model's default voice. KemeTone's 0.1398 came from its own kokoro pipeline with no chatterbox anywhere in it. So KemeTone's number is comparable to the benchmark's other rows, but **not strictly comparable to these two**, and the three numbers should not be read as measured the same way. KemeTone also has three ASR passes (0.1398, 0.1428, 0.1505); the table uses the Kaggle 0.1505 because it is the re-runnable one.
 
-**Sample-pack standard:** six dialects, the same six beats each, one file each, 20-30 s target, mp3, same sample rate, with Saudi at 19.4 s and the reason recorded in [sample-pack.md](sample-pack.md). All six are in and measured, and that file carries the per-dialect provenance: licence clearance and voice provenance are answered there as two separate questions, because only the first is settled for all six. **None of the six is a fixed-set benchmark row.** Each number is a six-line business-set run over the file that ships, against the reference text in the set file the pack row names. The fixed set, `data/testset.jsonl`, has 84 lines and no Levantine lines at all, and no engine has been run over its MSA, Saudi, Emirati, Algerian, Iraqi or Moroccan lines.
+**Sample-pack standard:** six dialects, the same six beats each, one file each, 20-30 s target, mp3, same sample rate, with Saudi at 19.4 s and the reason recorded in [sample-pack.md](../sample-pack.md). All six are in and measured, and that file carries the per-dialect provenance: licence clearance and voice provenance are answered there as two separate questions, because only the first is settled for all six. **None of the six is a fixed-set benchmark row.** Each number is a six-line business-set run over the file that ships, against the reference text in the set file the pack row names. The fixed set, `data/testset.jsonl`, has 84 lines and no Levantine lines at all, and no engine has been run over its MSA, Saudi, Emirati, Algerian, Iraqi or Moroccan lines.
 
 ### The six pack files, four ways to measure the same audio
 
