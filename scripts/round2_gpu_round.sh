@@ -1,21 +1,28 @@
 #!/usr/bin/env bash
-# Round 2 GPU round: synthesize the 26-line Saudi and Sudanese sets, then score them.
-# Written to be run as a single Colab cell: bash scripts/round2_gpu_round.sh
+# Round 2 GPU round: synthesize the 26-line Saudi and Sudanese sets, then score them twice.
+# Run as a single Colab cell: bash scripts/round2_gpu_round.sh
 # The scorer decodes audio with soundfile and hands faster-whisper an array, so PyAV and
 # torchcodec never enter the path (see docs/round2-saudi-sudanese.md).
-set -x
+# Output is deliberately short: Colab truncates long output panes, and a round that cannot be
+# read is a round that cannot be quoted.
 cd "$(dirname "$0")/.." || exit 1
+exec 2>&1
 
-pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 2>&1 | tail -2
-pip -q install --only-binary=:all: "chatterbox-tts==0.1.6" faster-whisper soundfile 2>&1 | tail -3
+echo "STEP install torch"
+pip -q install --only-binary=:all: torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 >/tmp/pip1.log 2>&1 || echo "pip torch FAILED"
+echo "STEP install chatterbox"
+pip -q install --only-binary=:all: "chatterbox-tts==0.1.6" faster-whisper soundfile >/tmp/pip2.log 2>&1 || echo "pip chatterbox FAILED"
+python -c "import chatterbox, faster_whisper, soundfile; print('STEP imports ok')" || echo "STEP imports FAILED"
 
-echo "=== synth saudi"
-PYTHONPATH=src python scripts/round2_synth.py --config namaa_saudi_v1 --testset data/testset_saudi_26.jsonl 2>&1 | tail -4
-echo "=== synth sudanese"
-PYTHONPATH=src python scripts/round2_synth.py --config sudanese_spk08 --testset data/testset_sudanese_26.jsonl 2>&1 | tail -4
+echo "STEP synth saudi"
+PYTHONPATH=src python scripts/round2_synth.py --config namaa_saudi_v1 --testset data/testset_saudi_26.jsonl >/tmp/synth1.log 2>&1 || echo "synth saudi FAILED"
+echo "STEP synth sudanese"
+PYTHONPATH=src python scripts/round2_synth.py --config sudanese_spk08 --testset data/testset_sudanese_26.jsonl >/tmp/synth2.log 2>&1 || echo "synth sudanese FAILED"
 
-echo "=== clip counts"
-for d in runs/round2/*/; do printf '%s ' "$d"; wc -l < "$d/clips.jsonl"; done
+echo "STEP counts"
+for d in runs/round2/namaa_saudi_v1 runs/round2/sudanese_spk08; do
+  printf 'CLIPS %s %s\n' "$d" "$(wc -l < "$d/clips.jsonl" 2>/dev/null || echo 0)"
+done
 
 cat > /tmp/patch_score.py <<'PY'
 import sys
@@ -34,10 +41,12 @@ sys.argv = ["scripts/round2_score.py"] + sys.argv[1:]
 runpy.run_path("scripts/round2_score.py", run_name="__main__")
 PY
 
-echo "=== large-v3"
+echo "STEP large-v3"
 PYTHONPATH=src python /tmp/patch_score.py --no-mp3 --asr large-v3 --out /tmp/lv3 \
-  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -20
+  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -8
 
-echo "=== small (comparison, same clips)"
+echo "STEP small"
 PYTHONPATH=src python /tmp/patch_score.py --no-mp3 --out /tmp/small \
-  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -20
+  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -8
+
+echo "DONE"
