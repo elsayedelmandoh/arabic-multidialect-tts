@@ -251,6 +251,7 @@ def main() -> None:
     parser.add_argument("--out-root", default="runs/round2")
     parser.add_argument("--run-name", default="", help="write to this run directory instead of the config name")
     parser.add_argument("--only", default="", help="comma separated item ids, e.g. SAU-26-19")
+    parser.add_argument("--letter-pause", action="store_true", help="put a full stop after each letter name")
     parser.add_argument(
         "--expand-letters",
         action="store_true",
@@ -287,7 +288,11 @@ def main() -> None:
         wav_path = out_dir / "wav" / f"{record['id']}.wav"
         started = time.time()
         error, extra = None, {}
-        text_sent = expand_isolated_letters(record["text"]) if args.expand_letters else record["text"]
+        text_sent = (
+            expand_isolated_letters(record["text"], pause=args.letter_pause)
+            if args.expand_letters
+            else record["text"]
+        )
         try:
             extra = engine.synth(text_sent, str(wav_path))
             seconds_audio = audio_seconds(str(wav_path))

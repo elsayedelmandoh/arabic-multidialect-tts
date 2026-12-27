@@ -30,18 +30,24 @@ LETTER_NAMES: dict[str, str] = {
 TOKEN = re.compile(r"^([^\w\u0621-\u064A]*)([\u0621-\u064A])([^\w\u0621-\u064A]*)$")
 
 
-def expand_isolated_letters(text: str) -> str:
-    """Replace every single-letter Arabic token with its spoken name, keeping punctuation."""
+def expand_isolated_letters(text: str, pause: bool = False) -> str:
+    """Replace every single-letter Arabic token with its spoken name, keeping punctuation.
+
+    With `pause`, the separator after each name becomes a full stop, which the front end reads
+    as a sentence break and therefore a short silence: a person spelling a name says the letters
+    one at a time, and a comma alone leaves the engine running them together.
+    """
     out = []
-    changed = 0
     for token in text.split(" "):
         match = TOKEN.match(token)
         if match:
             lead, letter, trail = match.groups()
             name = LETTER_NAMES.get(letter)
             if name:
-                out.append(f"{lead}{name}{trail}")
-                changed += 1
+                if pause:
+                    out.append(f"{lead}{name}{trail.replace('،', '.') or '.'}")
+                else:
+                    out.append(f"{lead}{name}{trail}")
                 continue
         out.append(token)
     return " ".join(out)

@@ -184,6 +184,29 @@ A 69.5% cut on the line, and the residual is the recogniser's own slip on "با�
 comparison: "did the voice say what it was asked to say". The original line and its original score stay in the record,
 and no other line changed: `expand_isolated_letters` is a no-op on all 25 of them, checked in `tests/test_letters.py`.
 
+### Four ways to say it better, and what each one did
+
+The names rule is the current one and its number stands. These are measured variants of the same line, same scorer,
+scored against the text each one sent:
+
+| Variant | What changed | CER | Numeric-aware |
+|---|---|---|---|
+| Before | isolated letters | 0.2727 | 0.2727 |
+| **Names (current rule)** | letters written as names, commas kept | **0.0833** | 0.0811 |
+| **Names + pause** | a full stop after each name, so the front end breaks the sentence and inserts a silence | **0.0556** | 0.0541 |
+| Names, slower (speed 0.9) | the a000 voice at 0.9 | 0.1667 | 0.1622 |
+| Names, other voice | `sacs_female` on the same text | 0.1389 | 0.1351 |
+| Names + pause, slower | both changes together | 0.1111 | 0.1081 |
+
+**The pause is the only change that helped**, and it helped a lot: 0.2727 to 0.0556, an 80% cut, with the ASR hearing
+all seven letter names. Slowing the rate made it worse (0.1667), the other Saudi voice made it worse (0.1389), and
+combining the pause with the slower rate made it worse than the pause alone (0.1111). A short silence between letters
+is what a person does when spelling a name; everything else here was noise.
+
+Clips: `docs/results/round2_letternames_pause_SAU-26-19.mp3` and
+`docs/results/round2_letternames_SAU-26-19.mp3`. Rows: `letternames_pause`, `tv_saudi_a000_letternames`,
+`letternames_slow`, `letternames_sacs_female`, `letternames_pause_slow` in `docs/results/round2_scores.json`.
+
 **What this does not settle.** Whether the voice or the recogniser was at fault on the original line. What it does show
 is that the input form was a large part of it, and that a voice agent asked to spell a name should be given the letters
 as names.
