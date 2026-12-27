@@ -278,6 +278,35 @@ project: on 50 Sudanese sentences in 4 real voices, their fine-tune scores 0.264
 speech scores 0.126 under the same method**. The second figure is the useful one for a client conversation: more than
 half of any Sudanese CER under this scorer is the ASR's gap on the dialect, not the voice's.
 
+## The GPU attempt: what ran, what broke, what is not yet known
+
+The Sudanese number needs a GPU, so the round was taken to one: Colab, a free T4 runtime, notebook 09 opened straight
+from this branch. What happened, in order:
+
+1. The runtime connected and `nvidia-smi` reported `Tesla T4`. The repository cloned and the scripts were present.
+2. `pip install chatterbox-tts faster-whisper soundfile` ran.
+3. The first synthesis command, `round2_synth.py --config sudanese_default --testset data/testset_sudanese_26.jsonl
+   --limit 6`, exited with status 1, and the notebook stopped there.
+
+The error as the notebook reported it:
+
+```
+CalledProcessError: Command '['/usr/bin/python3', 'scripts/round2_synth.py', '--config',
+'sudanese_default', '--testset', 'data/testset_sudanese_26.jsonl', '--limit', '6']'
+returned non-zero exit status 1.
+```
+
+**What is not established: the cause.** The subprocess's own stderr is not in the captured notebook output, so the
+traceback from inside `round2_synth.py` has not been read. The two candidates, in order of likelihood, are that the
+`chatterbox-tts` install did not complete cleanly against the runtime's torch build - the version-pin problem this
+repository's own handoff already lists as outstanding - and that the T3 checkpoint failed to load against the
+installed `s3gen`. **Neither is claimed here as the cause.** The next step is to run the failing command on its own in
+the same runtime so its stderr is visible, and to record that traceback here beside this paragraph.
+
+**What this does not change.** No Sudanese number exists yet, in this file or anywhere else in the repository. The
+publisher's 0.264 remains the only Sudanese figure and it is labelled as theirs. The CPU round is unaffected, and every
+Saudi number above stands as measured.
+
 ## Reproduce
 
 ```bash
