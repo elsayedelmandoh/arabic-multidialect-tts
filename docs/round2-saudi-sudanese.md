@@ -396,3 +396,27 @@ PYTHONPATH=src /tmp/sv/bin/python scripts/round2_score.py --no-mp3 \
 so the scorer never touches the TTS stack's numpy or its old `av`. That cell has not produced a
 readable output pane in the session it was launched from, so there is still no Sudanese number
 and no large-v3 cross-check. Those rows stay empty; the CPU-round figures above are unchanged.
+
+### Second cause, found after the first fix
+
+The venv the fix depends on never gets built in this runtime:
+
+```
+!python3 -m venv /tmp/sv
+Error: Command '['/tmp/sv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']'
+returned non-zero exit status 1
+```
+
+so `/tmp/sv/bin/pip` does not exist and the scoring cell stops at
+`/bin/bash: line 1: /tmp/sv/bin/pip: No such file or directory` before it reaches the scorer.
+Synthesis on the T4 is fine; only the measurement is stuck.
+
+What a fresh session needs, in order:
+1. `pip install -U "av>=12"` in the runtime's own environment, then run the notebook's own
+   `score()` — the scorer's only dependency on the venv was a newer PyAV.
+2. If a venv is still wanted, `python3 -m venv --without-pip /tmp/sv`, symlink the runtime's
+   `python3` and `pip` into `/tmp/sv/bin/`, and install `av>=12` through the symlinked pip.
+3. Keep the result out of the cell pane: redirect to `/tmp/score.log` and `/tmp/score.err`, and
+   print the tails from a separate cell.
+
+Still no Sudanese number and no large-v3 cross-check. Those rows stay empty.
