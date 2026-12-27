@@ -11,8 +11,16 @@ exec 2>&1
 echo "STEP install torch"
 pip -q install --only-binary=:all: torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 >/tmp/pip1.log 2>&1 || echo "pip torch FAILED"
 echo "STEP install chatterbox"
-pip -q install --only-binary=:all: "chatterbox-tts==0.1.6" faster-whisper soundfile >/tmp/pip2.log 2>&1 || echo "pip chatterbox FAILED"
-python -c "import chatterbox, faster_whisper, soundfile; print('STEP imports ok')" || echo "STEP imports FAILED"
+pip -q install --only-binary=:all: faster-whisper soundfile >/tmp/pip3.log 2>&1 || echo "pip scorer deps FAILED"
+# chatterbox-tts pins numpy<1.26, and this runtime's Python has no numpy that old, so the
+# resolver refuses the normal install. Install it without deps and give it the runtime deps
+# it actually imports.
+pip -q install --only-binary=:all: "chatterbox-tts==0.1.6" >/tmp/pip2.log 2>&1 || {
+  echo "resolver refused chatterbox, installing without deps"
+  pip -q install --no-deps "chatterbox-tts==0.1.6" >>/tmp/pip2.log 2>&1
+  pip -q install --only-binary=:all: "transformers==4.46.3" librosa s3tokenizer conformer diffusers resemble-perth pykakasi >>/tmp/pip2.log 2>&1
+}
+python -c "import chatterbox; print('STEP chatterbox ok')" || tail -6 /tmp/pip2.log
 
 echo "STEP synth saudi"
 PYTHONPATH=src python scripts/round2_synth.py --config namaa_saudi_v1 --testset data/testset_saudi_26.jsonl >/tmp/synth1.log 2>&1 || echo "synth saudi FAILED"
