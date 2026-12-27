@@ -487,3 +487,11 @@ spk09 0.2994, default 0.3380.
 Not done, and not pretended otherwise: the audio itself lives in the Colab runtime and was not
 copied back into the repository, and the large-v3 cross-check is reported in the run log for this
 round rather than as a row in the table above.
+
+### Large-v3 cross-check: not done
+
+The cross-check was started on the same 52 clips (`--asr large-v3`, CPU inside the T4 runtime) and
+had produced no output after 25 minutes when the browser lease was released for another task. Its
+only results page was that session, so the check ended with it. There is no large-v3 row in this
+record, and the audio from this round was not copied out of the runtime either: both would need a
+fresh runtime. Neither gap changes the 26-line figures above.
