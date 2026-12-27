@@ -51,10 +51,12 @@ PY
 
 echo "STEP large-v3"
 PYTHONPATH=src python /tmp/patch_score.py --no-mp3 --asr large-v3 --out /tmp/lv3 \
-  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -8
+  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -8 | tee -a /tmp/round2_summary.txt
 
 echo "STEP small"
 PYTHONPATH=src python /tmp/patch_score.py --no-mp3 --out /tmp/small \
-  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -8
+  --configs namaa_saudi_v1,sudanese_spk08 2>&1 | tail -8 | tee -a /tmp/round2_summary.txt
 
 echo "DONE"
+echo "SUMMARY FILE"
+cat /tmp/round2_summary.txt
