@@ -183,4 +183,15 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Colab swallows a child's stderr, so a scorer that dies takes its own reason with it. Print the
+    # traceback to stdout as well: stdout is what the notebook shows, and a failure has to be readable.
+    import traceback
+
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception:
+        print("SCORER FAILED, traceback follows on stdout:", flush=True)
+        traceback.print_exc(file=sys.stdout)
+        raise
