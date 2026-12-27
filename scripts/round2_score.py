@@ -47,7 +47,20 @@ def main() -> None:
     parser.add_argument("--from-cache", action="store_true", help="rescore stored hypotheses, no ASR pass")
     args = parser.parse_args()
 
-    from faster_whisper import WhisperModel
+    try:
+        from faster_whisper import WhisperModel
+    except Exception as exc:  # ctranslate2 missing, or numpy ABI broken under it
+        # The clips are the expensive part and they are already on disk. Scoring through transformers
+        # uses the same checkpoint family, the same normalisation and the same two readings, so a
+        # broken ctranslate2 must not throw the run away.
+        print(f"faster-whisper unavailable ({exc}); scoring through transformers instead", flush=True)
+        import subprocess
+
+        raise SystemExit(
+            subprocess.call(
+                [sys.executable, str(Path(__file__).with_name("round2_score_hf.py")), *sys.argv[1:], "--merge"]
+            )
+        )
 
     texts: dict[str, str] = {}
     for name in ("saudi_26", "sudanese_26"):
