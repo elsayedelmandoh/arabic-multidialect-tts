@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from ttsbench.letters import count_expanded, expand_isolated_letters  # noqa: E402
 from ttsbench.metrics import audio_seconds  # noqa: E402
 
 # Model roots are downloaded once; set them to wherever the snapshot lives.
@@ -248,12 +249,22 @@ def main() -> None:
     parser.add_argument("--testset", required=True)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--out-root", default="runs/round2")
+    parser.add_argument("--run-name", default="", help="write to this run directory instead of the config name")
+    parser.add_argument("--only", default="", help="comma separated item ids, e.g. SAU-26-19")
+    parser.add_argument(
+        "--expand-letters",
+        action="store_true",
+        help="rewrite isolated Arabic letters as their spoken names before synthesis (see ttsbench.letters)",
+    )
     args = parser.parse_args()
 
     spec = CONFIGS[args.config]
-    out_dir = Path(args.out_root) / args.config
+    out_dir = Path(args.out_root) / (args.run_name or args.config)
     (out_dir / "wav").mkdir(parents=True, exist_ok=True)
     records = [json.loads(line) for line in Path(args.testset).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if args.only:
+        wanted = {item.strip() for item in args.only.split(",") if item.strip()}
+        records = [r for r in records if r["id"] in wanted]
     if args.limit:
         records = records[: args.limit]
 
@@ -276,8 +287,9 @@ def main() -> None:
         wav_path = out_dir / "wav" / f"{record['id']}.wav"
         started = time.time()
         error, extra = None, {}
+        text_sent = expand_isolated_letters(record["text"]) if args.expand_letters else record["text"]
         try:
-            extra = engine.synth(record["text"], str(wav_path))
+            extra = engine.synth(text_sent, str(wav_path))
             seconds_audio = audio_seconds(str(wav_path))
         except Exception:
             error = traceback.format_exc(limit=2)
@@ -296,6 +308,8 @@ def main() -> None:
                     "item_id": record["id"],
                     "beat": record.get("beat"),
                     "text": record["text"],
+                    "text_sent": text_sent,
+                    "letters_expanded": count_expanded(record["text"]) if args.expand_letters else 0,
                     "wav": str(wav_path),
                     "seconds_audio": round(seconds_audio, 3),
                     "seconds_compute": round(time.time() - started, 3),

@@ -83,7 +83,9 @@ def main() -> None:
             else:
                 segments, _ = model.transcribe(record["wav"], language="ar", beam_size=5)
                 hypothesis = " ".join(s.text for s in segments).strip()
-            reference = texts[record["item_id"]]
+            # A run that rewrote the text before synthesis is scored against what it sent,
+            # so the score answers "did the voice say what it was asked to say" either way.
+            reference = record.get("text_sent") or texts[record["item_id"]]
             per_line.append(
                 {
                     "config": run_dir.name,
@@ -96,6 +98,8 @@ def main() -> None:
                     "variety": record["variety"],
                     "beat": record.get("beat"),
                     "text": reference,
+                    "text_set": texts[record["item_id"]],
+                    "scored_against": "text_sent" if record.get("text_sent") else "set_text",
                     "hypothesis": hypothesis,
                     "cer": round(cer(reference, hypothesis), 4),
                     "cer_numeric": round(cer_numeric(reference, hypothesis, _edit_distance), 4),

@@ -103,6 +103,32 @@
       "total_audio_s": 113.41
     },
     {
+      "config": "tv_saudi_a000_letternames",
+      "engine": "tiny-voca-arabic-TTS-saudi",
+      "model": "Messam174/tiny-voca-arabic-TTS-saudi",
+      "licence": "Apache-2.0",
+      "voice": "a000 (one Saudi male voice, fine-tuned from tiny-voca-arabic on 2.86 h of one speaker)",
+      "settings": {
+        "pitch_smooth": 5,
+        "case_endings": false,
+        "denoise": false
+      },
+      "lines": 1,
+      "mean_cer": 0.0833,
+      "mean_wer": 0.2727,
+      "min_cer": 0.0833,
+      "min_item": "SAU-26-19",
+      "max_cer": 0.0833,
+      "max_item": "SAU-26-19",
+      "mean_cer_numeric": 0.0811,
+      "max_cer_numeric": 0.0811,
+      "max_item_numeric": "SAU-26-19",
+      "median_cer": 0.0833,
+      "over_25pct": 0,
+      "over_40pct": 0,
+      "total_audio_s": 5.81
+    },
+    {
       "config": "tv_saudi_sacs_male",
       "engine": "tiny-voca-neural-saudi-code-switching",
       "model": "oddadmix/tiny-voca-neural-saudi-code-switching",
@@ -1217,6 +1243,29 @@
       "cer_numeric": 0.0119,
       "wer": 0.05,
       "seconds_audio": 8.299
+    },
+    {
+      "config": "tv_saudi_a000_letternames",
+      "engine": "tiny-voca-arabic-TTS-saudi",
+      "model": "Messam174/tiny-voca-arabic-TTS-saudi",
+      "licence": "Apache-2.0",
+      "voice": "a000 (one Saudi male voice, fine-tuned from tiny-voca-arabic on 2.86 h of one speaker)",
+      "settings": {
+        "pitch_smooth": 5,
+        "case_endings": false,
+        "denoise": false
+      },
+      "item_id": "SAU-26-19",
+      "variety": "SAU",
+      "beat": "identity/spelling",
+      "text": "الاسم ينكتب: عين، باء، دال، ألف، لام، لام، هاء. صح كذا؟",
+      "text_set": "الاسم ينكتب: ع، ب، د، ا، ل، ل، ه. صح كذا؟",
+      "scored_against": "text_sent",
+      "hypothesis": "الاسم ينكتب عين بأدال ألف لام لام ه. صح كذا.",
+      "cer": 0.0833,
+      "cer_numeric": 0.0811,
+      "wer": 0.2727,
+      "seconds_audio": 5.813
     },
     {
       "config": "tv_saudi_a000_slow",

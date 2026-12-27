@@ -160,6 +160,34 @@ and that is a listening-round item.
 is what a Saudi speaker does, and an MSA ASR writes that g as ج. The more authentically Saudi the pronunciation, the
 worse this scorer likes it.
 
+## Saying letters as their names
+
+Line 19 asks a voice to spell a name: `ع، ب، د، ا، ل، ل، ه`. An isolated Arabic letter carries no vowel, so a TTS
+front end has nothing to read and guesses. The fix is not a better engine, it is the text: spell the letters the way a
+person says them out loud.
+
+`src/ttsbench/letters.py` now does that in the normaliser, from a table in the code rather than by hand on one line:
+every token that is a single Arabic letter becomes its spoken name (`ع` becomes عين, `ه` becomes هاء) and every other
+token is left exactly as it is. `scripts/round2_synth.py --expand-letters` applies it before synthesis and stores the
+text it actually sent beside the text it came from, so a score can always be traced to what the engine was given.
+
+Measured on the same voice and the same line, through the normal path:
+
+| Line 19 | Text sent | CER | Numeric-aware | What the ASR heard |
+|---|---|---|---|---|
+| Before | `الاسم ينكتب: ع، ب، د، ا، ل، ل، ه. صح كذا؟` | **0.2727** | 0.2727 | الاسم ينكتب إيه لا لا صح كذا |
+| After | `الاسم ينكتب: عين، باء، دال، ألف، لام، لام، هاء. صح كذا؟` | **0.0833** | 0.0811 | الاسم ينكتب عين بأدال ألف لام لام ه. صح كذا |
+
+A 69.5% cut on the line, and the residual is the recogniser's own slip on "باء دال". The before and after are both in
+`docs/results/round2_scores.json`, under `tv_saudi_a000` and `tv_saudi_a000_letternames`, and the after clip is
+`docs/results/round2_letternames_SAU-26-19.mp3`. The after row is scored against the text it sent, which is the honest
+comparison: "did the voice say what it was asked to say". The original line and its original score stay in the record,
+and no other line changed: `expand_isolated_letters` is a no-op on all 25 of them, checked in `tests/test_letters.py`.
+
+**What this does not settle.** Whether the voice or the recogniser was at fault on the original line. What it does show
+is that the input form was a large part of it, and that a voice agent asked to spell a name should be given the letters
+as names.
+
 ## The measurement change: a numeric-aware second reading
 
 A CER on raw ASR text punishes a voice for saying a number correctly. It cost 0.08 on the mean here, on two lines

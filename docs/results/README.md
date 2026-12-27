@@ -44,6 +44,8 @@ ASR for every row: `faster-whisper small`, Arabic, after the diacritic and punct
 
 **Round 2, the 26-line sets.** The six-line business rows above cannot rank two working engines, so a second, larger fixed set was built for the two candidate alternatives and run: 26 parallel beats per dialect, `data/testset_saudi_26.jsonl` and `data/testset_sudanese_26.jsonl`. The full record, including what each configuration did and what is not established, is [round2-saudi-sudanese.md](../round2-saudi-sudanese.md). **No Sudanese row appears below**, and that is deliberate: the only permissively licensed Sudanese engine needs a GPU this project's CPU box does not have, and the only Sudanese model that fits on CPU is CC-BY-NC-4.0. [Notebook 09](../notebooks/09_round2_saudi_sudanese_colab.ipynb) runs it. Every Saudi row here also carries a **numeric-aware** second reading beside the strict one, because the strict scorer deletes ASR digits and so scored a correctly spoken price as a total loss; the strict figure is the one quoted.
 
+**Line 19, spelled as names.** The same voice on the same line, with the letters written as their spoken names by `ttsbench.letters` instead of as isolated letters: **0.0833** against **0.2727**, a 69.5% cut, scored against the text that was sent. Audio: `round2_letternames_SAU-26-19.mp3`. Both rows are in `round2_scores.json` (`tv_saudi_a000` and `tv_saudi_a000_letternames`), and the rule changes no other line.
+
 ## Per-line CER, the three Egyptian engines
 
 A single mean on these rows is misleading, so the per-line numbers are here. The two MIT fine-tunes are respectable on the short lines and fall apart on the long ones; KemeTone's spread is narrower and it is the best of the three on these lines.
