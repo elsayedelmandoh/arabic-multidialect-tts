@@ -317,10 +317,27 @@ pins `transformers==4.46.3`, where that import works. Notebook 09 now installs `
 `torchvision==0.21.0` (the torchvision that belongs to that torch) and `chatterbox-tts==0.1.6`, and probes
 `from chatterbox.mtl_tts import ChatterboxMultilingualTTS` before any synthesis runs.
 
-**Not yet proven.** A retry of the same Colab URL reproduced the identical errors rather than the probe's result, which
-is most likely the notebook being served from Colab's cache of that URL or the runtime not being reset between runs;
-that is stated as unexplained, not as a cause. The pinned notebook has not yet completed a run, so there is still no
-Sudanese number and this section says so rather than implying one is coming.
+**What the fixed run got through, and where it stopped next.** With the pins above, the T4 run cleared the import
+probe (`imports ok 2.6.0+cu124 0.21.0+cu124 5.2.0`), synthesised the five Sudanese configurations on six lines each,
+and then failed in the scoring step:
+
+```
+CalledProcessError: Command '['/usr/bin/python3', 'scripts/round2_score.py', '--no-mp3', '--configs',
+'sudanese_default,sudanese_spk05,sudanese_spk08,sudanese_spk09,sudanese_spk12']' returned non-zero exit status 1.
+```
+
+So **the synthesis works on a GPU and the scorer does not**, in that image. The scorer's own stderr was again not
+captured, so the reason is not established; the pip log of the same run carried `ERROR: Failed to build 'numpy' when
+getting requirements to build wheel`, which points at a numpy/ctranslate2 problem in the runtime rather than at the
+clips. That is a candidate, not a finding.
+
+Two things are now true in the notebook and the repo: the scoring call can no longer abort the run (a scorer failure
+prints and the notebook continues), and the run writes `round2_gpu_report.txt` with the per-config means so the numbers
+can be read as text instead of being downloaded as JSON.
+
+**Still outstanding.** Reading the A/B table, running the two full 26-line sets, scoring them, and getting the audio and
+the numbers into this repository. Until that happens there is no Sudanese number of ours, and the publisher's 0.264
+remains the only figure, labelled as theirs.
 
 **What this does not change.** No Sudanese number exists yet, in this file or anywhere else in the repository. The
 publisher's 0.264 remains the only Sudanese figure and it is labelled as theirs. The CPU round is unaffected, and every
