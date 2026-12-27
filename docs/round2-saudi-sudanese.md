@@ -495,3 +495,24 @@ had produced no output after 25 minutes when the browser lease was released for 
 only results page was that session, so the check ended with it. There is no large-v3 row in this
 record, and the audio from this round was not copied out of the runtime either: both would need a
 fresh runtime. Neither gap changes the 26-line figures above.
+
+### Large-v3 attempt 2: blocked by the Colab GPU quota, not by the code
+
+Tried again on 2026-12-27 with the whole round reduced to one script, `scripts/round2_gpu_round.sh`.
+Everything except the GPU worked:
+
+- A fresh runtime on this account cannot get a GPU today. Colab's own dialog says
+  "Cannot connect to GPU backend — You cannot currently connect to a GPU due to usage limits in
+  Colab", with only a "Connect without GPU" button. The same account did get a T4 earlier the same
+  day for the 26-line round, so the allowance was spent, not misconfigured.
+- `chatterbox-tts` installs again. Its `numpy<1.26` pin cannot be satisfied on this runtime's
+  Python, so the script installs it `--no-deps` and adds `transformers==4.46.3`, `librosa`,
+  `s3tokenizer`, `conformer`, `diffusers`, `resemble-perth`, `pykakasi`. The runtime printed
+  `STEP chatterbox ok`.
+- Synthesis then refuses on CPU by design: "requires a GPU: the T3 weights are 2.14 GB on their
+  own". There is no CPU path for the Sudanese voice.
+
+So the large-v3 row stays empty, and the clips have to be re-synthesized when a GPU is available:
+the audio from the first GPU round was never copied out of that session. The script writes its
+result lines to `/tmp/round2_summary.txt` so a short `cat` of that file can be read even when Colab
+truncates a long output pane, which is what defeated the earlier attempts.
