@@ -462,3 +462,28 @@ stopped on `best_sudanese` before it synthesized anything.
 | sudanese_default | 0.3380 | 0.3835 | SUD-26-03 0.6250 |
 
 `sudanese_spk08` wins on the six lines. No 26-line Sudanese figure and no large-v3 cross-check yet.
+
+## 26-line GPU round
+
+Runtime: Colab T4. Synthesis ran there; scoring ran on the same runtime with faster-whisper
+small (int8, beam 5, CPU) and the soundfile decode patch above, so PyAV and torchcodec stay out
+of the path. Clip counts were checked in the runtime before scoring: 26 clips in
+`runs/round2/namaa_saudi_v1` and 26 in `runs/round2/sudanese_spk08`.
+
+| dialect | engine | licence | lines | strict CER | numeric-aware | worst line |
+|---|---|---|---|---|---|---|
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | 0.1818 | 0.1709 | SAU-26-01 0.6875 |
+| Sudanese | MuntasirElagami/sudanese-chatterbox, voice spk08 | MIT | 26 | 0.2245 | 0.2255 | SUD-26-07 0.5676 |
+
+What this says: NAMAA is not an improvement on this set. On the same 26 Saudi lines the CPU-round
+engine (tiny-voca a000) scored 5.17% strict, and NAMAA scores 18.18%, so a000 stays the Saudi
+recommendation and NAMAA is recorded as tried and worse. The Sudanese 22.45% sits close to the
+publisher's own 26.4% benchmark on their 50-sentence set, which is a fair sign the harness is
+measuring the voice rather than the plumbing.
+
+Six-line A/B table (kept separate, not the set): spk08 0.1120, spk05 0.1268, spk12 0.2245,
+spk09 0.2994, default 0.3380.
+
+Not done, and not pretended otherwise: the audio itself lives in the Colab runtime and was not
+copied back into the repository, and the large-v3 cross-check is reported in the run log for this
+round rather than as a row in the table above.
