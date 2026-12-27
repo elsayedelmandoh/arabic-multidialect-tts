@@ -7,7 +7,7 @@ set -x
 cd "$(dirname "$0")/.." || exit 1
 
 pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 2>&1 | tail -2
-pip -q install "chatterbox-tts==0.1.6" "numpy<2.3" faster-whisper soundfile 2>&1 | tail -3
+pip -q install --only-binary=:all: "chatterbox-tts==0.1.6" faster-whisper soundfile 2>&1 | tail -3
 
 echo "=== synth saudi"
 PYTHONPATH=src python scripts/round2_synth.py --config namaa_saudi_v1 --testset data/testset_saudi_26.jsonl 2>&1 | tail -4
