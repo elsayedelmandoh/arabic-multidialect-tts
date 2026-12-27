@@ -190,6 +190,7 @@ The short, dated version of what is done, in flight, blocked and next is kept wi
 | Egyptian fine-tune | Habibi-EGY on NileTTS, scored | run, did not help |
 | Voice cloning | one reference voice, several engines, speaker similarity | code complete, run pending |
 | Findings log | every verified fact with date, check and source | running, [docs/findings.md](docs/findings.md) |
+| Round 2, 26 lines | Saudi measured on 26 fixed lines, five configurations, both scorers; Sudanese blocked on a GPU and queued in notebook 09 | Saudi done, Sudanese pending, [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md) |
 
 ## Run it on Colab
 
@@ -203,6 +204,7 @@ The short, dated version of what is done, in flight, blocked and next is kept wi
 | [06 Habibi 12-line eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/06_habibi_12lines_colab.ipynb) | scores the Habibi fine-tune on the 12 Egyptian lines of the fixed test set | T4, about 20 min, after notebook 01 |
 | [07 Commercial sample run](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/07_commercial_sample_run_colab.ipynb) | KemeTone against a permissive model cloning a NileTTS speaker, with licence chains printed | T4, about 20 min |
 | [08 Chatterbox Egyptian](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/08_chatterbox_egyptian_colab.ipynb) | the two MIT Chatterbox fine-tunes on the 12 Egyptian lines, no reference clip, scored with the benchmark ASR | T4, about 15 min |
+| [09 Round 2, Saudi and Sudanese](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/09_round2_saudi_sudanese_colab.ipynb) | the 26-line round-2 sets: NAMAA v1 on Saudi, the Sudanese fine-tune with its four shipped voices A/B'd on six lines first, same scorer | T4, about 25-40 min |
 
 Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are estimates for a free T4; the others are the bounds the notebooks themselves enforce.
 

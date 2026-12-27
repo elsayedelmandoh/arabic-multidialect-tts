@@ -27,3 +27,29 @@ class ScoreTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NumericFormTests(unittest.TestCase):
+    def test_number_words_become_digits(self):
+        from ttsbench.numeric import numeric_form
+
+        self.assertEqual(numeric_form("أربعمئة وخمسين ريال"), "450ريال")
+
+    def test_digits_survive_and_percent_phrase_maps(self):
+        from ttsbench.numeric import numeric_form
+
+        self.assertEqual(numeric_form("خصم 20% على الطلب"), "خصم20%عليالطلب")
+
+    def test_digits_and_words_meet(self):
+        from ttsbench.numeric import numeric_form
+
+        self.assertEqual(
+            numeric_form("المبلغ 450 ريال شامل التوصيل"),
+            numeric_form("المبلغ أربعمئة وخمسين ريال شامل التوصيل"),
+        )
+
+    def test_conjunctive_waw_and_percent_phrase(self):
+        from ttsbench.numeric import numeric_form
+
+        self.assertEqual(numeric_form("خصم عشرين بالمية"), "خصم20%")
+        self.assertEqual(numeric_form("خصم 20%"), "خصم20%")
