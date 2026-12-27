@@ -296,12 +296,31 @@ CalledProcessError: Command '['/usr/bin/python3', 'scripts/round2_synth.py', '--
 returned non-zero exit status 1.
 ```
 
-**What is not established: the cause.** The subprocess's own stderr is not in the captured notebook output, so the
-traceback from inside `round2_synth.py` has not been read. The two candidates, in order of likelihood, are that the
-`chatterbox-tts` install did not complete cleanly against the runtime's torch build - the version-pin problem this
-repository's own handoff already lists as outstanding - and that the T3 checkpoint failed to load against the
-installed `s3gen`. **Neither is claimed here as the cause.** The next step is to run the failing command on its own in
-the same runtime so its stderr is visible, and to record that traceback here beside this paragraph.
+**The cause, once the notebook was made to show it.** The first run's output hid the child's stderr. A second run,
+with the install wrapped in a probe that imports `chatterbox` before any synthesis, printed it:
+
+```
+RuntimeError: operator torchvision::nms does not exist
+    from transformers import LlamaModel, LlamaConfig, GPT2Config, GPT2Model
+ModuleNotFoundError: Could not import module 'LlamaModel'. Are this object's requirements defined correctly?
+```
+
+Two faults, both from the dependency pins in `chatterbox-tts` 0.1.7:
+
+1. It pins `torch==2.6.0` and `torchaudio==2.6.0` and says nothing about `torchvision`, so the image's torchvision is
+   left built against a different torch and every import after it dies on `torchvision::nms`.
+2. It pins `transformers==5.2.0`, and in that release `from transformers import LlamaModel` no longer resolves, which
+   is the import chatterbox's T3 code does.
+
+**The fix, and it is pinned in the notebook.** The PyPI metadata shows `chatterbox-tts` 0.1.6 is the last release that
+pins `transformers==4.46.3`, where that import works. Notebook 09 now installs `torch==2.6.0`, `torchaudio==2.6.0`,
+`torchvision==0.21.0` (the torchvision that belongs to that torch) and `chatterbox-tts==0.1.6`, and probes
+`from chatterbox.mtl_tts import ChatterboxMultilingualTTS` before any synthesis runs.
+
+**Not yet proven.** A retry of the same Colab URL reproduced the identical errors rather than the probe's result, which
+is most likely the notebook being served from Colab's cache of that URL or the runtime not being reset between runs;
+that is stated as unexplained, not as a cause. The pinned notebook has not yet completed a run, so there is still no
+Sudanese number and this section says so rather than implying one is coming.
 
 **What this does not change.** No Sudanese number exists yet, in this file or anywhere else in the repository. The
 publisher's 0.264 remains the only Sudanese figure and it is labelled as theirs. The CPU round is unaffected, and every
