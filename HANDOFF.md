@@ -41,6 +41,16 @@ Everything here is in [docs/results/README.md](docs/results/README.md) with the 
 
 The free baseline wins on these lines, and that is stated in the README rather than buried.
 
+**Round 2, the 26-line sets** ([docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md)), built because six lines cannot rank two working engines:
+
+| Dialect | Engine | 26-line mean CER | Numeric-aware | Worst line |
+|---|---|---|---|---|
+| Saudi | `Messam174/tiny-voca-arabic-TTS-saudi`, voice `a000`, Apache-2.0, CPU | **5.17%** | 2.39% | 33.33% (`SAU-26-09`) |
+| Saudi | `oddadmix/tiny-voca-neural-saudi-code-switching`, `sacs_female`, Apache-2.0, CPU | **6.09%** | 4.35% | 28.57% (`SAU-26-09`) |
+| Sudanese | - | **not measured** | - | - |
+
+Two things to carry from that round: the strict scorer deletes ASR digits and so scored a correctly spoken price as a total loss, which is why a numeric-aware second reading now sits beside every round-2 row (the strict figure is still the one quoted); and **Sudanese has no number because the only MIT Sudanese engine needs a GPU** - its T3 weights are 2.14 GB against a 2 GB CPU box - while the only Sudanese model that fits on CPU is CC-BY-NC-4.0. [Notebook 09](notebooks/09_round2_saudi_sudanese_colab.ipynb) runs it.
+
 **Six-line business sets, one per dialect**, each figure a ceiling, the highest of four measurements of the same audio, with the spread in [docs/sample-pack.md](docs/sample-pack.md):
 
 | Dialect | Engine | Ceiling CER |
@@ -74,10 +84,11 @@ Coverage, dialect by dialect, with the blocker named on each row: [docs/dialect-
 
 ## What comes next
 
-1. Pin `chatterbox-tts` to the version each MIT fine-tune was trained against and re-run notebook 08, so those two rows are measured on their real pipelines rather than on a graft with the stock voice.
-2. Run the fixed set for the permissive engines that claim MSA, Saudi, Emirati, Iraqi and Moroccan, so the benchmark covers more than one dialect.
-3. Run human listening round 1 blind on the Egyptian lines, so CER is not the only evidence.
-4. Keep the disclosure line with the two comparison files wherever they go: the audio is generated, not recorded.
+1. Run notebook 09 for the Sudanese 26 lines and NAMAA v1 on the Saudi 26, so both dialects sit on one set at last.
+2. Pin `chatterbox-tts` to the version each MIT fine-tune was trained against and re-run notebook 08, so those two rows are measured on their real pipelines rather than on a graft with the stock voice.
+3. Run the fixed set for the permissive engines that claim MSA, Saudi, Emirati, Iraqi and Moroccan, so the benchmark covers more than one dialect.
+4. Run human listening round 1 blind on the Egyptian lines, so CER is not the only evidence.
+5. Keep the disclosure line with the two comparison files wherever they go: the audio is generated, not recorded.
 
 ## How work is done here
 
