@@ -420,3 +420,45 @@ What a fresh session needs, in order:
    print the tails from a separate cell.
 
 Still no Sudanese number and no large-v3 cross-check. Those rows stay empty.
+
+### What finally scored: decode the audio ourselves
+
+Three more environment faults stood between the venv failure and a number, and none of them was the
+clips or the CER code:
+
+- `av` 19.1.0 (the only version pip will install on this runtime's Python 3.13) no longer accepts
+  `metadata_errors`, which faster-whisper still passes to `av.open`. Pinning `"av>=11,<15"` cannot
+  help: `ERROR: Failed to build 'av' when getting requirements to build wheel` — no wheel for 3.13.
+- The transformers fallback (`scripts/round2_score_hf.py`) dies earlier still, in torchcodec:
+  `OSError: .../libtorchcodec_image.so: undefined symbol: aoti_torch_abi_version`, because
+  transformers now routes audio through torchcodec and that binary was built for a newer torch
+  than the 2.6.0 this runtime is pinned to for chatterbox.
+
+The fix that works: do not let faster-whisper open the file at all. Read the wav with `soundfile`,
+hand the model a float32 16 kHz array, and `decode_audio` is never called, so neither PyAV nor
+torchcodec is in the path:
+
+```python
+import numpy as np, soundfile as sf
+import faster_whisper.audio as A, faster_whisper.transcribe as T
+def dec(f, sampling_rate=16000):
+    d, sr = sf.read(str(f), dtype="float32", always_2d=True)
+    d = d.mean(axis=1)
+    return d.astype("float32")
+A.decode_audio = dec; T.decode_audio = dec
+```
+
+### Sudanese, six lines (GPU runtime, faster-whisper small)
+
+Scored on the six-line A/B set, not the 26: the full-26 synthesis cell never ran, because it
+stopped on `best_sudanese` before it synthesized anything.
+
+| config | CER | numeric-aware | worst line |
+|---|---|---|---|
+| sudanese_spk08 | 0.1120 | 0.1120 | SUD-26-06 0.2647 |
+| sudanese_spk05 | 0.1268 | 0.1268 | SUD-26-02 0.2857 |
+| sudanese_spk12 | 0.2245 | 0.2245 | SUD-26-01 0.4545 |
+| sudanese_spk09 | 0.2994 | 0.2994 | SUD-26-03 0.4583 |
+| sudanese_default | 0.3380 | 0.3835 | SUD-26-03 0.6250 |
+
+`sudanese_spk08` wins on the six lines. No 26-line Sudanese figure and no large-v3 cross-check yet.
