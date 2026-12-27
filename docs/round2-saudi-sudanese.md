@@ -367,3 +367,32 @@ both are public Hugging Face repos named in the engines table.
    voice sounds like the dialect it claims, and line 19 shows a real failure that only listening can attribute.
 3. A native review of the lines themselves, so a failure can be pinned on the engine rather than the sentence.
 4. A larger-ASR cross-check on the winning Saudi configuration, to bound the scorer the way the pack does.
+
+## GPU round (T4 Colab runtime) — failure recorded, no numbers
+
+Attempted 2026-12-26/27 on a Colab T4. Synthesis works: the chatterbox stack loads with
+torch 2.6.0 / torchaudio 2.6.0 / torchvision 0.21.0 and produces audio for every config.
+Scoring does not run in that runtime, and the reason is a library mismatch, not the clips:
+
+```
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+```
+
+raised by faster-whisper's decode path on `av.open(input_file, mode="r", metadata_errors="ignore")`.
+`metadata_errors` only exists in newer PyAV, so the runtime's `av` is too old for the
+faster-whisper that resolves there. It fails on every config and every clip, so all five
+Sudanese runs died with the same trace and nothing was scored. The `ValueError: min() iterable
+argument is empty` that appears one level up in the notebook is the same failure: no hypotheses,
+so the mean over an empty list blew up.
+
+Fix carried in `notebooks/09_round2_saudi_sudanese_colab.ipynb`: build a venv at `/tmp/sv`,
+install `faster-whisper` plus `av>=12` into it, and run
+
+```
+PYTHONPATH=src /tmp/sv/bin/python scripts/round2_score.py --no-mp3 \
+  --configs sudanese_default,sudanese_spk05,sudanese_spk08,sudanese_spk09,sudanese_spk12
+```
+
+so the scorer never touches the TTS stack's numpy or its old `av`. That cell has not produced a
+readable output pane in the session it was launched from, so there is still no Sudanese number
+and no large-v3 cross-check. Those rows stay empty; the CPU-round figures above are unchanged.
