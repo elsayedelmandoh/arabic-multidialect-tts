@@ -47,9 +47,9 @@ The free baseline wins on these lines, and that is stated in the README rather t
 |---|---|---|---|---|
 | Saudi | `Messam174/tiny-voca-arabic-TTS-saudi`, voice `a000`, Apache-2.0, CPU | **5.17%** | 2.39% | 33.33% (`SAU-26-09`) |
 | Saudi | `oddadmix/tiny-voca-neural-saudi-code-switching`, `sacs_female`, Apache-2.0, CPU | **6.09%** | 4.35% | 28.57% (`SAU-26-09`) |
-| Sudanese | - | **not measured** | - | - |
+| Sudanese | `MuntasirElagami/sudanese-chatterbox`, voice `spk08`, MIT, GPU | **23.19%** over 22 of 26 lines (`large-v3`), 32.22% under `small` | 20.62% (`large-v3`), 30.50% (`small`) | 151.11% (`SUD-26-21`, a recogniser hallucination) |
 
-Two things to carry from that round: the strict scorer deletes ASR digits and so scored a correctly spoken price as a total loss, which is why a numeric-aware second reading now sits beside every round-2 row (the strict figure is still the one quoted); and **Sudanese has no number because the only MIT Sudanese engine needs a GPU** - its T3 weights are 2.14 GB against a 2 GB CPU box - while the only Sudanese model that fits on CPU is CC-BY-NC-4.0. [Notebook 09](notebooks/09_round2_saudi_sudanese_colab.ipynb) runs it.
+Three things to carry from that round: the strict scorer deletes ASR digits and so scored a correctly spoken price as a total loss, which is why a numeric-aware second reading now sits beside every round-2 row (the strict figure is still the one quoted); **the Sudanese row covers 22 of the 26 clips, not 26** - four clips fail in synthesis on that runtime with a CUDA assert, and one scored line is a recogniser hallucination whose CER is above 1, which is why its worst line reads 151% and why the mean is 17.10% with that line left out; and the Sudanese engine still needs a GPU, its T3 weights being 2.14 GB against a 2 GB CPU box, while the only Sudanese model that fits on CPU is CC-BY-NC-4.0. [Notebook 09](notebooks/09_round2_saudi_sudanese_colab.ipynb) runs it.
 
 **Six-line business sets, one per dialect**, each figure a ceiling, the highest of four measurements of the same audio, with the spread in [docs/sample-pack.md](docs/sample-pack.md):
 
