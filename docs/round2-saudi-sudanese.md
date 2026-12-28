@@ -259,7 +259,7 @@ what each change did to the number, including the changes that did nothing:
   lines is not a benchmark across a population.
 - **The lines are unreviewed** by a native speaker of either variety, as stated above.
 
-## Sudanese: why this round has no number for it
+## Sudanese: why the CPU round has no number for it
 
 The only permissively licensed Sudanese engine is `MuntasirElagami/sudanese-chatterbox`, MIT, a T3 fine-tune on 4.7 h
 of openly licensed Sudanese speech. Its T3 weights are 2.14 GB fp32 before the vocoder, and the machine that ran the
@@ -340,9 +340,10 @@ can be read as text instead of being downloaded as JSON.
 the numbers into this repository. Until that happens there is no Sudanese number of ours, and the publisher's 0.264
 remains the only figure, labelled as theirs.
 
-**What this does not change.** No Sudanese number exists yet, in this file or anywhere else in the repository. The
-publisher's 0.264 remains the only Sudanese figure and it is labelled as theirs. The CPU round is unaffected, and every
-Saudi number above stands as measured.
+**What this does not change.** At this point in the record there was no Sudanese number of ours, in this file or
+anywhere else in the repository. **The figure is given later in this file**: the 26-line GPU round below records it,
+and the Kaggle `large-v3` cross-check after that re-scores it. The publisher's 0.264 was the only figure at that point,
+and it is labelled as theirs. The CPU round is unaffected, and every Saudi number above stands as measured.
 
 ## Reproduce
 
@@ -463,7 +464,8 @@ stopped on `best_sudanese` before it synthesized anything.
 | sudanese_spk09 | 0.2994 | 0.2994 | SUD-26-03 0.4583 |
 | sudanese_default | 0.3380 | 0.3835 | SUD-26-03 0.6250 |
 
-`sudanese_spk08` wins on the six lines. No 26-line Sudanese figure and no large-v3 cross-check yet.
+`sudanese_spk08` wins on the six lines. There was no 26-line Sudanese figure and no large-v3 cross-check at that point;
+both are recorded later in this file, in the 26-line GPU round and the cross-check after it.
 
 ## 26-line GPU round
 
