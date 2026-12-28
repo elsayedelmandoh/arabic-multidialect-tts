@@ -66,7 +66,7 @@ Licence read from the weights repository's own field, not from card prose. Full 
 
 ## Picks per dialect
 
-Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each. Six of twenty-two can be sold without qualification, six are partial and ten cannot be sold, checked 21 December 2026.
+Which dialects can actually be delivered today, dialect by dialect, with the licence and the blocker on each: [docs/dialect-coverage.md](docs/dialect-coverage.md).
 
 - **Egyptian:** KemeTone, Apache-2.0 exactly as its [card](https://huggingface.co/Rabe3/kemetone) states it, no training needed. The weights are usable on that licence. Its single voice is modelled on a real person whom the card does not name, and the card's Responsible use section sets conditions on use rather than granting consent, so the voice needs its own permission.
 - **Egyptian, when the voice must come from licensed audio:** `oddadmix/chatterbox-egyptian-v0` (MIT) or `AliAbdallah/egyptian-arabic-tts-chatterbox` (Apache-2.0) cloning a NileTTS speaker (Apache-2.0 audio).
@@ -113,6 +113,21 @@ Same fixed Egyptian lines, same harness, one ASR pass (`faster-whisper small`, i
 Read it plainly. On Egyptian, the free Microsoft baseline is more intelligible than the open CPU model, and neither reaches the 5.6% that base Habibi scored, though that figure came from four lines and these come from twelve, so the two are not directly comparable. The tiny-voca model is a 5.73M-parameter model that runs at 0.03 real time on one CPU thread; the baseline is a Microsoft service and cannot be shipped as a product voice. Both facts are in the table because both matter.
 
 Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone measured **15.05%** CER on the same twelve lines in the Kaggle cuda float16 pass, which is the figure to quote because it is the one anyone can re-run; the same clips scored 13.98% on a Colab CPU int8 pass and 14.28% on a rescore, so the spread is the ASR pass rather than the audio. A diacritised pass gave 11.10% and is still pending a settled run. The two MIT Chatterbox fine-tunes are measured too, and both are worse: `chatterbox-egyptian-v0` 20.90% and `lahgtna-chatterbox-v1` 29.52% mean CER on the same twelve lines, against KemeTone's 13.98%. Both were grafted onto stock chatterbox with one s3gen tensor falling back to the stock value and speak in the stock default voice, so those are the fine-tunes' acoustic weights rather than their packaged pipelines. A full inventory of every measured number, with its set and its audio, is in [docs/results/README.md](docs/results/README.md).
+
+### Saudi and Sudanese on 26 fixed lines
+
+Two sets of 26 business lines, written for this evaluation, the same beats in both. On a CPU the Saudi tiny-voca voice (`a000`) scored **5.17%** strict CER on the machine that ran the CPU round. Every 26-line row below was scored with the repository's `faster-whisper small` scorer, and the Saudi rows were re-scored on the same clips with a `large-v3` cross-check:
+
+| Dialect | Engine | Licence | Lines | Scorer | CER (strict) | CER (numeric-aware) | Worst line |
+|---|---|---|---|---|---|---|---|
+| Saudi | tiny-voca `a000` | Apache-2.0 | 26 | large-v3 | **6.09%** | 3.29% | SAU-26-19 31.82% |
+| Saudi | tiny-voca `a000` | Apache-2.0 | 26 | small | 6.84% | 6.87% | SAU-26-19 27.27% |
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | large-v3 | **9.37%** | 6.23% | SAU-26-09 35.71% |
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | small | 19.47% | 17.54% | SAU-26-09 42.86% |
+| Sudanese | sudanese-chatterbox, voice spk08 | MIT | 22 | large-v3 | **23.19%** | 20.62% | SUD-26-21 151.11% |
+| Sudanese | sudanese-chatterbox, voice spk08 | MIT | 22 | small | 32.22% | 30.50% | SUD-26-21 151.11% |
+
+Read it plainly. On the Saudi CPU voice the two scorers agree to within a point on the strict reading, 6.84% against 6.09%, so the recogniser does not inflate that voice. On the numeric-aware reading they part by a factor of two, 6.87% against 3.29%, because `large-v3` writes numbers as numerals, the strict normalisation deletes digits, and the price and duration lines are charged in opposite directions under the two readings. On the NAMAA voice the gap is a factor of two on the strict reading itself, 19.47% against 9.37%. So the strict figure under `large-v3` is the fairer one to quote for both Saudi engines, with the numeric-aware figure beside it, and `a000` at 6.09% strict and 3.29% numeric is ahead of NAMAA at 9.37%, so `a000` stays the Saudi recommendation and NAMAA is recorded as tried and worse. The 5.17% from the CPU round is the same voice under the same scorer on a different machine, which is a 1.7-point band in the int8 transcription rather than a different result. The Sudanese figure covers 22 of the 26 lines: four clips fail in synthesis on that runtime with a CUDA assert, and one scored line is a recogniser hallucination whose CER is above 1, which is why its worst line reads 151%. With that line excluded the Sudanese mean is 17.10% under large-v3. The method, the per-line tables and every failure are in [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md).
 
 ### Levantine
 
@@ -190,6 +205,7 @@ The short, dated version of what is done, in flight, blocked and next is kept wi
 | Egyptian fine-tune | Habibi-EGY on NileTTS, scored | run, did not help |
 | Voice cloning | one reference voice, several engines, speaker similarity | code complete, run pending |
 | Findings log | every verified fact with date, check and source | running, [docs/findings.md](docs/findings.md) |
+| Round 2, 26 lines | Saudi measured on 26 fixed lines, five configurations, both scorers; Sudanese measured on the same set on a GPU, with a large-v3 cross-check on both | Saudi done, Sudanese measured (22 of 26 clips on the Kaggle stack), [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md) |
 
 ## Run it on Colab
 
@@ -203,6 +219,7 @@ The short, dated version of what is done, in flight, blocked and next is kept wi
 | [06 Habibi 12-line eval](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/06_habibi_12lines_colab.ipynb) | scores the Habibi fine-tune on the 12 Egyptian lines of the fixed test set | T4, about 20 min, after notebook 01 |
 | [07 Commercial sample run](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/07_commercial_sample_run_colab.ipynb) | KemeTone against a permissive model cloning a NileTTS speaker, with licence chains printed | T4, about 20 min |
 | [08 Chatterbox Egyptian](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/08_chatterbox_egyptian_colab.ipynb) | the two MIT Chatterbox fine-tunes on the 12 Egyptian lines, no reference clip, scored with the benchmark ASR | T4, about 15 min |
+| [09 Round 2, Saudi and Sudanese](https://colab.research.google.com/github/elsayedelmandoh/arabic-multidialect-tts/blob/main/notebooks/09_round2_saudi_sudanese_colab.ipynb) | the 26-line round-2 sets: NAMAA v1 on Saudi, the Sudanese fine-tune with its four shipped voices A/B'd on six lines first, same scorer | T4, about 25-40 min |
 
 Pick a T4 GPU runtime, then `Runtime > Run all`. Figures marked "about" are estimates for a free T4; the others are the bounds the notebooks themselves enforce.
 
