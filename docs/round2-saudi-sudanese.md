@@ -252,8 +252,9 @@ what each change did to the number, including the changes that did nothing:
   round, and it is also the row the ASR likes least.
 - **CER is not authenticity.** Every number here is a statement about what one ASR heard. A voice can be perfectly
   intelligible and sound nothing like a Saudi caller; nothing in this file measures that.
-- **One ASR, one size.** `faster-whisper small` is the repository's scorer for comparability. No larger-ASR cross-check
-  was run on these lines, so the spread a bigger model would show is unknown.
+- **One ASR, one size.** `faster-whisper small` is the repository's scorer for comparability. The large-v3
+  cross-check that bounds it was run later on the 26-line GPU set, not on these CPU lines; there it halves the Saudi
+  figure. See the Kaggle cross-check at the end of this file.
 - **One voice per engine.** `a000` is a single speaker. Nothing here says anything about other Saudi speakers, and 26
   lines is not a benchmark across a population.
 - **The lines are unreviewed** by a native speaker of either variety, as stated above.
@@ -366,7 +367,8 @@ both are public Hugging Face repos named in the engines table.
 2. A listening round on the 26 lines, blind, at least one Saudi and one Sudanese listener. CER cannot say whether a
    voice sounds like the dialect it claims, and line 19 shows a real failure that only listening can attribute.
 3. A native review of the lines themselves, so a failure can be pinned on the engine rather than the sentence.
-4. A larger-ASR cross-check on the winning Saudi configuration, to bound the scorer the way the pack does.
+4. A larger-ASR cross-check on the winning CPU configuration, `a000`, to bound the scorer the way the pack does. The
+   26-line GPU set is done, at the end of this file; `a000` is not.
 
 ## GPU round (T4 Colab runtime) — failure recorded, no numbers
 
@@ -485,10 +487,10 @@ Six-line A/B table (kept separate, not the set): spk08 0.1120, spk05 0.1268, spk
 spk09 0.2994, default 0.3380.
 
 Not done, and not pretended otherwise: the audio itself lives in the Colab runtime and was not
-copied back into the repository, and the large-v3 cross-check is reported in the run log for this
-round rather than as a row in the table above.
+copied back into the repository. The large-v3 cross-check was run later, on a Kaggle T4 x2, and is
+recorded at the end of this file.
 
-### Large-v3 cross-check: not done
+### Large-v3 cross-check, attempt 1: not done
 
 The cross-check was started on the same 52 clips (`--asr large-v3`, CPU inside the T4 runtime) and
 had produced no output after 25 minutes when the browser lease was released for another task. Its
@@ -496,7 +498,7 @@ only results page was that session, so the check ended with it. There is no larg
 record, and the audio from this round was not copied out of the runtime either: both would need a
 fresh runtime. Neither gap changes the 26-line figures above.
 
-### Large-v3 attempt 2: blocked by the Colab GPU quota, not by the code
+### Large-v3 attempt 2: blocked by the Colab GPU quota
 
 Tried again on 2026-12-27 with the whole round reduced to one script, `scripts/round2_gpu_round.sh`.
 Everything except the GPU worked:
@@ -516,3 +518,71 @@ So the large-v3 row stays empty, and the clips have to be re-synthesized when a 
 the audio from the first GPU round was never copied out of that session. The script writes its
 result lines to `/tmp/round2_summary.txt` so a short `cat` of that file can be read even when Colab
 truncates a long output pane, which is what defeated the earlier attempts.
+
+### Large-v3 cross-check, attempt 3: run on a Kaggle T4 x2
+
+Colab's GPU quota stayed shut, so the cross-check ran where a GPU was free: a Kaggle notebook on
+this account, accelerator GPU T4 x2, internet on, one cell that clones this branch and runs
+`scripts/round2_gpu_round.sh` unchanged. The session ran for about two hours against a weekly
+allowance of 30 GPU hours.
+
+Nothing in the script needed changing. It installed `torch` 2.6.0, `torchaudio` 2.6.0 and
+`torchvision` 0.21.0 binary-only, then `faster-whisper` and `soundfile`, and it took the `--no-deps`
+branch for `chatterbox-tts` 0.1.6, because that release's `numpy<1.26` pin cannot be satisfied on
+the runtime's Python 3.13, adding `transformers==4.46.3`, `librosa`, `s3tokenizer`, `conformer`,
+`diffusers`, `resemble-perth` and `pykakasi` by hand. The runtime printed `STEP chatterbox ok`, and
+both sets synthesized: 26 Saudi clips and 26 Sudanese clips.
+
+Scoring is the repository's own `scripts/round2_score.py`, run twice on the same clips: once with
+`--asr large-v3` and once with the default `small`, both Arabic, beam 5, int8 on CPU, with the
+soundfile decode patch so PyAV and torchcodec stay out of the path.
+
+| dialect | engine | licence | lines | scorer | strict CER | numeric-aware | worst line |
+|---|---|---|---|---|---|---|---|
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | faster-whisper large-v3 | 0.0937 | 0.0623 | SAU-26-09 0.3571 |
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | faster-whisper small | 0.1947 | 0.1754 | SAU-26-09 0.4286 |
+| Sudanese | MuntasirElagami/sudanese-chatterbox, voice spk08 | MIT | 22 | faster-whisper large-v3 | 0.2319 | 0.2062 | SUD-26-21 1.5111 |
+| Sudanese | MuntasirElagami/sudanese-chatterbox, voice spk08 | MIT | 22 | faster-whisper small | 0.3222 | 0.3050 | SUD-26-21 1.5111 |
+
+**The Saudi reading changes by a factor of two.** On identical audio and identical texts, `small`
+calls NAMAA 19.47% and `large-v3` calls it 9.37%. The smaller recogniser is charging the voice for
+its own errors on Gulf speech, which is the direction the pack already found. The worst line is the
+same under both scorers, SAU-26-09, the total with delivery, so it is the digits artefact described
+above rather than a new failure.
+
+**The Saudi numbers moved between the two GPU rounds.** The Colab round scored the same 26 lines at
+18.18% with `small`; this run scores them at 19.47% with the same scorer on freshly synthesized
+clips. That spread is synthesis sampling plus the ASR pass, not a code change, and it is the reason
+the per-line column matters more than the second decimal.
+
+**The Sudanese row is 22 lines, not 26.** Four clips, SUD-26-23 to SUD-26-26, die during synthesis
+with a CUDA device-side assert inside `indexSelectLargeIndex`:
+
+```
+/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1422: indexSelectLargeIndex: block: [25,0,0],
+thread: [125,0,0] Assertion `srcIndex < srcSelectDimSize` failed.
+```
+
+The failure is reproducible: the same four lines failed again on a retry in the same runtime, and
+the other 22 synthesized both times. The Colab round did produce all 26, so this belongs to the
+stack (torch 2.6.0 on Python 3.13) rather than to the texts. The 22 that synthesize score 0.2319
+strict and 0.2062 numeric-aware under `large-v3`.
+
+**One scored line is a recogniser hallucination.** SUD-26-21, the return window, comes back from
+both scorers as fluent, unrelated Arabic prose, and its CER of 1.5111 is above 1 because the
+hypothesis is longer than the reference. With that line excluded the means are 0.1710 strict under
+`large-v3` and 0.2656 under `small`. The line stays in the table because removing it would be
+choosing the better-looking number; what it costs is written here instead.
+
+**What the missing clips do to the number.** The four that fail are the last closing lines and the
+long complaint sentence, which is the line the set exists to test. So the 22-line mean is measured
+on the easier part of the set, and a full 26-line Sudanese figure would more likely be worse than
+0.2319 than better. The direction of the gap is stated because it cuts against the voice, not for
+it.
+
+**What this record does not carry.** The clips were not copied out of the runtime, and the session
+was recycled after the run, so the audio behind these rows is gone as it was after the Colab round.
+A re-synthesis of the four failed lines plus SUD-26-21 was started and the runtime recycled before
+the rescore finished, so the row above is the first synthesis of that session, hallucinated line
+included.
+

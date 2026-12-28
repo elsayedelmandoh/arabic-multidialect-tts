@@ -114,6 +114,19 @@ Read it plainly. On Egyptian, the free Microsoft baseline is more intelligible t
 
 Twelve lines is not a benchmark: one unusual line moves a row by a point or two. KemeTone measured **15.05%** CER on the same twelve lines in the Kaggle cuda float16 pass, which is the figure to quote because it is the one anyone can re-run; the same clips scored 13.98% on a Colab CPU int8 pass and 14.28% on a rescore, so the spread is the ASR pass rather than the audio. A diacritised pass gave 11.10% and is still pending a settled run. The two MIT Chatterbox fine-tunes are measured too, and both are worse: `chatterbox-egyptian-v0` 20.90% and `lahgtna-chatterbox-v1` 29.52% mean CER on the same twelve lines, against KemeTone's 13.98%. Both were grafted onto stock chatterbox with one s3gen tensor falling back to the stock value and speak in the stock default voice, so those are the fine-tunes' acoustic weights rather than their packaged pipelines. A full inventory of every measured number, with its set and its audio, is in [docs/results/README.md](docs/results/README.md).
 
+### Saudi and Sudanese on 26 fixed lines
+
+Two sets of 26 business lines, written for this evaluation, the same beats in both. On a CPU the Saudi tiny-voca voice (`a000`) scored **5.17%** strict CER, the best Saudi figure in the project. On a GPU the two candidate engines were measured with the repository's `faster-whisper small` scorer and, on the same clips, with a `large-v3` cross-check:
+
+| Dialect | Engine | Licence | Lines | Scorer | CER (strict) | CER (numeric-aware) | Worst line |
+|---|---|---|---|---|---|---|---|
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | large-v3 | **9.37%** | 6.23% | SAU-26-09 35.71% |
+| Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | small | 19.47% | 17.54% | SAU-26-09 42.86% |
+| Sudanese | sudanese-chatterbox, voice spk08 | MIT | 22 | large-v3 | **23.19%** | 20.62% | SUD-26-21 151.11% |
+| Sudanese | sudanese-chatterbox, voice spk08 | MIT | 22 | small | 32.22% | 30.50% | SUD-26-21 151.11% |
+
+Read it plainly. `small` overstates both voices, by roughly a factor of two on the Saudi set, so the strict figure under `large-v3` is the fairer one to quote, with the numeric-aware figure beside it. NAMAA at 9.37% is still behind the CPU voice `a000` at 5.17% on the same 26 Saudi lines, so `a000` stays the Saudi recommendation and NAMAA is recorded as tried and worse. The Sudanese figure covers 22 of the 26 lines: four clips fail in synthesis on that runtime with a CUDA assert, and one scored line is a recogniser hallucination whose CER is above 1, which is why its worst line reads 151%. With that line excluded the Sudanese mean is 17.10% under large-v3. The method, the per-line tables and every failure are in [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md).
+
 ### Levantine
 
 No Levantine lines exist in the fixed test set, so there is no benchmark number. The six-beat business set is the closest thing: mean CER **0.0657**, per line .0250 / .1364 / .0208 / .2121 / .0000 / .0000, so two lines came back word perfect and one line carries most of the mean. Three earlier Levantine sentences written for a demo scored 0.0% to 13.5% CER with the same ASR, which is a sanity check that the audio is intelligible, not a result.
@@ -190,7 +203,7 @@ The short, dated version of what is done, in flight, blocked and next is kept wi
 | Egyptian fine-tune | Habibi-EGY on NileTTS, scored | run, did not help |
 | Voice cloning | one reference voice, several engines, speaker similarity | code complete, run pending |
 | Findings log | every verified fact with date, check and source | running, [docs/findings.md](docs/findings.md) |
-| Round 2, 26 lines | Saudi measured on 26 fixed lines, five configurations, both scorers; Sudanese blocked on a GPU and queued in notebook 09 | Saudi done, Sudanese pending, [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md) |
+| Round 2, 26 lines | Saudi measured on 26 fixed lines, five configurations, both scorers; Sudanese measured on the same set on a GPU, with a large-v3 cross-check on both | Saudi done, Sudanese measured (22 of 26 clips on the Kaggle stack), [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md) |
 
 ## Run it on Colab
 
