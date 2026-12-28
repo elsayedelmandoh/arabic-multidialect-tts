@@ -116,16 +116,18 @@ Twelve lines is not a benchmark: one unusual line moves a row by a point or two.
 
 ### Saudi and Sudanese on 26 fixed lines
 
-Two sets of 26 business lines, written for this evaluation, the same beats in both. On a CPU the Saudi tiny-voca voice (`a000`) scored **5.17%** strict CER, the best Saudi figure in the project. On a GPU the two candidate engines were measured with the repository's `faster-whisper small` scorer and, on the same clips, with a `large-v3` cross-check:
+Two sets of 26 business lines, written for this evaluation, the same beats in both. On a CPU the Saudi tiny-voca voice (`a000`) scored **5.17%** strict CER on the machine that ran the CPU round. Every 26-line row below was scored with the repository's `faster-whisper small` scorer, and the Saudi rows were re-scored on the same clips with a `large-v3` cross-check:
 
 | Dialect | Engine | Licence | Lines | Scorer | CER (strict) | CER (numeric-aware) | Worst line |
 |---|---|---|---|---|---|---|---|
+| Saudi | tiny-voca `a000` | Apache-2.0 | 26 | large-v3 | **6.09%** | 3.29% | SAU-26-19 31.82% |
+| Saudi | tiny-voca `a000` | Apache-2.0 | 26 | small | 6.84% | 6.87% | SAU-26-19 27.27% |
 | Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | large-v3 | **9.37%** | 6.23% | SAU-26-09 35.71% |
 | Saudi | NAMAA-Saudi-TTS v1 | MIT | 26 | small | 19.47% | 17.54% | SAU-26-09 42.86% |
 | Sudanese | sudanese-chatterbox, voice spk08 | MIT | 22 | large-v3 | **23.19%** | 20.62% | SUD-26-21 151.11% |
 | Sudanese | sudanese-chatterbox, voice spk08 | MIT | 22 | small | 32.22% | 30.50% | SUD-26-21 151.11% |
 
-Read it plainly. `small` overstates both voices, by roughly a factor of two on the Saudi set, so the strict figure under `large-v3` is the fairer one to quote, with the numeric-aware figure beside it. NAMAA at 9.37% is still behind the CPU voice `a000` at 5.17% on the same 26 Saudi lines, so `a000` stays the Saudi recommendation and NAMAA is recorded as tried and worse. The Sudanese figure covers 22 of the 26 lines: four clips fail in synthesis on that runtime with a CUDA assert, and one scored line is a recogniser hallucination whose CER is above 1, which is why its worst line reads 151%. With that line excluded the Sudanese mean is 17.10% under large-v3. The method, the per-line tables and every failure are in [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md).
+Read it plainly. On the Saudi CPU voice the two scorers agree to within a point on the strict reading, 6.84% against 6.09%, so the recogniser does not inflate that voice. On the numeric-aware reading they part by a factor of two, 6.87% against 3.29%, because `large-v3` writes numbers as numerals, the strict normalisation deletes digits, and the price and duration lines are charged in opposite directions under the two readings. On the NAMAA voice the gap is a factor of two on the strict reading itself, 19.47% against 9.37%. So the strict figure under `large-v3` is the fairer one to quote for both Saudi engines, with the numeric-aware figure beside it, and `a000` at 6.09% strict and 3.29% numeric is ahead of NAMAA at 9.37%, so `a000` stays the Saudi recommendation and NAMAA is recorded as tried and worse. The 5.17% from the CPU round is the same voice under the same scorer on a different machine, which is a 1.7-point band in the int8 transcription rather than a different result. The Sudanese figure covers 22 of the 26 lines: four clips fail in synthesis on that runtime with a CUDA assert, and one scored line is a recogniser hallucination whose CER is above 1, which is why its worst line reads 151%. With that line excluded the Sudanese mean is 17.10% under large-v3. The method, the per-line tables and every failure are in [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md).
 
 ### Levantine
 

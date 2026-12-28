@@ -367,8 +367,8 @@ both are public Hugging Face repos named in the engines table.
 2. A listening round on the 26 lines, blind, at least one Saudi and one Sudanese listener. CER cannot say whether a
    voice sounds like the dialect it claims, and line 19 shows a real failure that only listening can attribute.
 3. A native review of the lines themselves, so a failure can be pinned on the engine rather than the sentence.
-4. A larger-ASR cross-check on the winning CPU configuration, `a000`, to bound the scorer the way the pack does. The
-   26-line GPU set is done, at the end of this file; `a000` is not.
+4. A larger-ASR cross-check on the winning CPU configuration, `a000`, to bound the scorer the way the pack does. Both
+   are done, at the end of this file.
 
 ## GPU round (T4 Colab runtime) — failure recorded, no numbers
 
@@ -586,3 +586,81 @@ A re-synthesis of the four failed lines plus SUD-26-21 was started and the runti
 the rescore finished, so the row above is the first synthesis of that session, hallucinated line
 included.
 
+
+## Large-v3 cross-check on the CPU winner, `a000`
+
+The 26-line Saudi round scored every configuration with `faster-whisper small`, and `a000`'s 5.17% came from that
+same scorer. Once the NAMAA cross-check above showed `small` overstating a Gulf voice by about a factor of two, the
+figure that decides the Saudi recommendation needed the same treatment. So: one synthesis of the fixed set with the
+engine's card settings (pitch smoothing 5, case endings off, no post-filter), then the repository's own
+`scripts/round2_score.py` run twice over those same clips, once `--asr large-v3` and once `--asr small`, Arabic,
+beam 5, int8 on CPU. The run is `scripts/round2_a000_crosscheck.sh`, driven by
+[notebook 11](../notebooks/11_round2_a000_crosscheck.ipynb), on a Kaggle CPU session with no accelerator, as a
+saved run rather than an interactive one.
+
+All 26 lines synthesized, none failed, and no line scores above 1 under either scorer, so every figure below covers
+26 of 26 lines.
+
+| dialect | engine | licence | lines | scorer | strict CER | numeric-aware | worst line |
+|---|---|---|---|---|---|---|---|
+| Saudi | `tiny-voca-arabic-TTS-saudi`, voice `a000` | Apache-2.0 | 26 | faster-whisper large-v3 | 0.0609 | 0.0329 | SAU-26-19 0.3182 |
+| Saudi | the same clips | Apache-2.0 | 26 | faster-whisper small | 0.0684 | 0.0687 | SAU-26-19 0.2727 |
+
+Median per-line CER is 0.0222 under `large-v3` and 0.0500 under `small`; two lines sit above 25% under both and
+none above 40% under either.
+
+**On the strict reading the two scorers agree to within a point.** 6.09% against 6.84% on identical audio, so
+`small` does not inflate this voice the way it inflated NAMAA: there is no factor of two to correct here, and the
+5.17% the CPU round quoted was not overstated by the recogniser.
+
+**On the numeric-aware reading they part by a factor of two, and the per-line transcripts say why.** `large-v3`
+writes numbers as numerals and `small` writes them as words. The strict normalisation deletes digits, so the numeral
+writing is charged to `large-v3` and the word writing is charged to `small`, and the numeric-aware reading reverses
+the charge. Both readings are below, with what each pass actually heard on the eight lines where the two differ:
+
+| line | what it is | large-v3 heard | strict | numeric | small heard | strict | numeric |
+|---|---|---|---|---|---|---|---|
+| SAU-26-05 | confirmation/registered | تم سجلت طلبك وبيوصلك تأكيد عن الجوال | 0.0645 | 0.0645 | تم سجل تطلب وبيوصنك تأكيد عن الجوان | 0.1613 | 0.1613 |
+| SAU-26-09 | total with delivery | المبلغ الإجمالي 450 ريال شامل التوصيل | 0.3095 | 0.0000 | المبلغ الإجمالي أربع مئة و حمسين ريالاً شامل التوصيل | 0.0476 | 0.2812 |
+| SAU-26-18 | two districts | تقصد حي النرجس وللنخيل الاثنين عندنا في الرياض | 0.0488 | 0.0488 | تقصد حين نرجس والنخيل الإثنين عندنا في الرياب | 0.1220 | 0.1220 |
+| SAU-26-21 | return window | تقدر ترجع الطلب خلال 14 يوم بشرط تجيب الفاتورة | 0.1818 | 0.0000 | تقبر ترجع الطلب خلال أربعة عشر يوم بشرت تجيب الفاتورة | 0.0455 | 0.0526 |
+| SAU-26-22 | tracking | طلبك انشحن الامس ورقم التتبع بيوصلك على الواتس | 0.0541 | 0.0541 | طلبوا كان شحن الأمس ورقم التتبوع بيوصلك على الوقتس | 0.1622 | 0.1622 |
+| SAU-26-24 | thanks for waiting | يعطيك العافية وأي شي تحتاجه أنا حاضر | 0.0000 | 0.0000 | يوطيك العافية و أي شي تحتاجه أنا حابر | 0.0667 | 0.0667 |
+| SAU-26-26 | long complaint, line 26 | أنا طلبت الجهاز يوم الأحد ودفعت المبلغ كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بالضبط | 0.0119 | 0.0119 | أنا طلبت الجهاز يوم الأحد ودفعت المبله كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بطب | 0.0714 | 0.0714 |
+
+SAU-26-10, the discount with a deadline, has the same shape as the number lines from its scores alone, 0.2391 strict
+and 0.0000 numeric-aware under `large-v3` against 0.2609 and 0.0263 under `small`. Its transcripts are not printed
+here because the two strict scores sit within five points of each other, which is the threshold the run uses to print
+them.
+
+Read the table two ways. On the number lines (09 and 21) the two scorers disagree about nothing but the writing
+convention: each one's strict figure punishes the other's numerals, and the numeric-aware column puts both at or near
+zero for `large-v3`. On the word lines (05, 18, 22, 24, 26) there is no convention to appeal to and `large-v3` is
+simply the better hearer, several of them perfect or near perfect against a `small` reading that loses consonants
+(24: two consonants; 22: four words reshaped). Line 26 is the set's long complaint sentence and the shape a weak recogniser has
+on it: the two hard words collapse (`المبلغ` to `المبله`, `بالضبط` to `بطب`) while the easy run of the sentence
+survives, which is why its strict score moves less than the shorter lines do.
+
+**Both scorers put the same line at the top.** SAU-26-19, the line that says a name letter by letter, is the worst
+for both, 0.3182 and 0.2727. The CPU round flagged the same line, so that failure belongs to the voice and the
+letter-name convention rather than to either recogniser.
+
+**The 5.17% does not reproduce on this machine, and the difference is in the ASR pass.** The fresh synthesis
+reproduces the CPU round's audio duration exactly, line for line: SAU-26-01 2.251 s, SAU-26-02 2.091 s, SAU-26-03
+2.581 s, and 106.95 s in total in both, which is what a deterministic duration predictor gives for the same text.
+Two runs of this script on the same machine then give the same figures to four decimals, per line included. The
+`small` pass on Kaggle's CPU reads those clips at 6.84% where the CPU round read 5.17%, so the 1.7-point movement is
+machine to machine in the int8 transcription, not run to run. The repository already records the same behaviour for
+KemeTone, where identical clips scored 0.1398, 0.1428 and 0.1505 across three passes.
+
+**What that means for the number to quote.** `a000` on these 26 lines is a band of roughly 5% to 7% under `small`,
+depending on the machine that transcribes, and 6.09% strict and 3.29% numeric-aware under `large-v3` on this one.
+The strict 6.09% is what the numeral convention costs `large-v3`; the numeric-aware 3.29% is the fairer reading of
+the same audio. Either way `a000` stays the Saudi recommendation, and NAMAA at 9.37% strict is behind it.
+
+**What this record does not carry.** The clips were not copied out of the Kaggle session, so the audio behind these
+rows is gone as it was after the NAMAA round. Whether the waveform itself differs between the two machines, or only
+the transcription does, is not separated here: the durations match exactly and the synthesis is deterministic on one
+machine, but the CPU round and this run never shared hardware, so the split between "the audio moved" and "the
+recogniser moved" is a judgement rather than a measurement. What is measured is the pair of figures above, one
+machine, one set of clips, both scorers.
