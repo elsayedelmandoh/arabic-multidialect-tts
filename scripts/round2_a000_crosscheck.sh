@@ -107,16 +107,23 @@ for tag, path in (("large-v3", "/tmp/lv3/round2_scores.json"), ("small", "/tmp/s
             rows.setdefault(r["item_id"], {})[tag] = r
 
 out.append("")
-out.append("per line: item strict(large-v3) strict(small) numeric(large-v3) numeric(small)")
+out.append("per line: item audio_s strict(large-v3) strict(small) numeric(large-v3) numeric(small)")
 for item in sorted(rows):
     a, b = rows[item].get("large-v3"), rows[item].get("small")
+
     def f(x, k):
         return f"{x[k]:.4f}" if x else "  -   "
-    out.append(f"{item} {f(a,'cer')} {f(b,'cer')} {f(a,'cer_numeric')} {f(b,'cer_numeric')}")
-    if a and (a["cer"] > 1 or a["cer_numeric"] > 1):
-        out.append(f"  ABOVE 1 under large-v3, hypothesis: {a['hypothesis']}")
-    if b and (b["cer"] > 1 or b["cer_numeric"] > 1):
-        out.append(f"  ABOVE 1 under small, hypothesis: {b['hypothesis']}")
+
+    secs = (a or b or {}).get("seconds_audio")
+    out.append(f"{item} {secs} {f(a,'cer')} {f(b,'cer')} {f(a,'cer_numeric')} {f(b,'cer_numeric')}")
+    # Where the two passes disagree on the same clip, print what each one heard: a score difference
+    # is only readable if the words behind it are visible.
+    if a and b and abs(a["cer"] - b["cer"]) > 0.05:
+        out.append(f"  DISAGREE large-v3 {a['cer']:.4f}: {a['hypothesis']}")
+        out.append(f"  DISAGREE small     {b['cer']:.4f}: {b['hypothesis']}")
+    for tag, x in (("large-v3", a), ("small", b)):
+        if x and (x["cer"] > 1 or x["cer_numeric"] > 1):
+            out.append(f"  ABOVE 1 under {tag}: {x['hypothesis']}")
 
 text = "\n".join(out)
 pathlib.Path("/tmp/a000_summary.txt").write_text(text, encoding="utf-8")
