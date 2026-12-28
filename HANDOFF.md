@@ -84,7 +84,7 @@ Coverage, dialect by dialect, with the blocker named on each row: [docs/dialect-
 
 ## What comes next
 
-1. Run notebook 09 for the Sudanese 26 lines and NAMAA v1 on the Saudi 26, so both dialects sit on one set at last.
+1. ~~Run notebook 09 for the Sudanese 26 lines and NAMAA v1 on the Saudi 26, so both dialects sit on one set at last.~~ Done: both dialects sit on one set, and the numbers are in [docs/round2-saudi-sudanese.md](docs/round2-saudi-sudanese.md).
 2. Pin `chatterbox-tts` to the version each MIT fine-tune was trained against and re-run notebook 08, so those two rows are measured on their real pipelines rather than on a graft with the stock voice.
 3. Run the fixed set for the permissive engines that claim MSA, Saudi, Emirati, Iraqi and Moroccan, so the benchmark covers more than one dialect.
 4. Run human listening round 1 blind on the Egyptian lines, so CER is not the only evidence.
@@ -93,4 +93,3 @@ Coverage, dialect by dialect, with the blocker named on each row: [docs/dialect-
 ## How work is done here
 
 Commit identity, licence reading, number discipline and test rules: [AGENTS.md](AGENTS.md). The current status in one screen is kept with the project's working notes outside this repository; the public summary is the [Status section of the README](README.md#status).
-
