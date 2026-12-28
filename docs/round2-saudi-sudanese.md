@@ -616,31 +616,30 @@ none above 40% under either.
 **On the numeric-aware reading they part by a factor of two, and the per-line transcripts say why.** `large-v3`
 writes numbers as numerals and `small` writes them as words. The strict normalisation deletes digits, so the numeral
 writing is charged to `large-v3` and the word writing is charged to `small`, and the numeric-aware reading reverses
-the charge:
+the charge. Both readings are below, with what each pass actually heard on the eight lines where the two differ:
 
-- SAU-26-09, the total with delivery. `large-v3` heard "المبلغ الإجمالي 450 ريال شامل التوصيل", 0.3095 strict and
-  0.0000 numeric-aware. `small` heard "المبلغ الإجمالي أربع مئة و حمسين ريالاً شامل التوصيل", 0.0476 strict and
-  0.2812 numeric-aware.
-- SAU-26-21, the return window. `large-v3` heard "تقدر ترجع الطلب خلال 14 يوم بشرط تجيب الفاتورة", 0.1818 strict
-  and 0.0000 numeric-aware. `small` heard "تقبر ترجع الطلب خلال أربعة عشر يوم بشرت تجيب الفاتورة", 0.0455 strict
-  and 0.0526 numeric-aware, and its two word errors have nothing to do with the numeral.
-- SAU-26-10, the discount with a deadline, has the same shape from its scores alone (0.2391 strict and 0.0000
-  numeric-aware against 0.2609 and 0.0263); its transcripts are not in this record.
+| line | what it is | large-v3 heard | strict | numeric | small heard | strict | numeric |
+|---|---|---|---|---|---|---|---|
+| SAU-26-05 | confirmation/registered | تم سجلت طلبك وبيوصلك تأكيد عن الجوال | 0.0645 | 0.0645 | تم سجل تطلب وبيوصنك تأكيد عن الجوان | 0.1613 | 0.1613 |
+| SAU-26-09 | total with delivery | المبلغ الإجمالي 450 ريال شامل التوصيل | 0.3095 | 0.0000 | المبلغ الإجمالي أربع مئة و حمسين ريالاً شامل التوصيل | 0.0476 | 0.2812 |
+| SAU-26-18 | two districts | تقصد حي النرجس وللنخيل الاثنين عندنا في الرياض | 0.0488 | 0.0488 | تقصد حين نرجس والنخيل الإثنين عندنا في الرياب | 0.1220 | 0.1220 |
+| SAU-26-21 | return window | تقدر ترجع الطلب خلال 14 يوم بشرط تجيب الفاتورة | 0.1818 | 0.0000 | تقبر ترجع الطلب خلال أربعة عشر يوم بشرت تجيب الفاتورة | 0.0455 | 0.0526 |
+| SAU-26-22 | tracking | طلبك انشحن الامس ورقم التتبع بيوصلك على الواتس | 0.0541 | 0.0541 | طلبوا كان شحن الأمس ورقم التتبوع بيوصلك على الوقتس | 0.1622 | 0.1622 |
+| SAU-26-24 | thanks for waiting | يعطيك العافية وأي شي تحتاجه أنا حاضر | 0.0000 | 0.0000 | يوطيك العافية و أي شي تحتاجه أنا حابر | 0.0667 | 0.0667 |
+| SAU-26-26 | long complaint, line 26 | أنا طلبت الجهاز يوم الأحد ودفعت المبلغ كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بالضبط | 0.0119 | 0.0119 | أنا طلبت الجهاز يوم الأحد ودفعت المبله كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بطب | 0.0714 | 0.0714 |
 
-**Where the two differ on words, `large-v3` is the better hearer line by line.** These are the lines whose scores
-differ by more than five points, with what each pass heard:
+SAU-26-10, the discount with a deadline, has the same shape as the number lines from its scores alone, 0.2391 strict
+and 0.0000 numeric-aware under `large-v3` against 0.2609 and 0.0263 under `small`. Its transcripts are not printed
+here because the two strict scores sit within five points of each other, which is the threshold the run uses to print
+them.
 
-| line | large-v3 | strict | small | strict |
-|---|---|---|---|---|
-| SAU-26-05 | تم سجلت طلبك وبيوصلك تأكيد عن الجوال | 0.0645 | تم سجل تطلب وبيوصنك تأكيد عن الجوان | 0.1613 |
-| SAU-26-18 | تقصد حي النرجس وللنخيل الاثنين عندنا في الرياض | 0.0488 | تقصد حين نرجس والنخيل الإثنين عندنا في الرياب | 0.1220 |
-| SAU-26-22 | طلبك انشحن الامس ورقم التتبع بيوصلك على الواتس | 0.0541 | طلبوا كان شحن الأمس ورقم التتبوع بيوصلك على الوقتس | 0.1622 |
-| SAU-26-24 | يعطيك العافية وأي شي تحتاجه أنا حاضر | 0.0000 | يوطيك العافية و أي شي تحتاجه أنا حابر | 0.0667 |
-| SAU-26-26 | أنا طلبت الجهاز يوم الأحد ودفعت المبلغ كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بالضبط | 0.0119 | أنا طلبت الجهاز يوم الأحد ودفعت المبله كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بطب | 0.0714 |
-
-Line 26 is the set's long complaint sentence, and it is the one line where `small` shows the shape a weak
-recogniser has: the two hard words collapse (`المبلغ` to `المبله`, `بالضبط` to `بطب`) while the easy run of the
-sentence survives. Line 24 comes back perfect under `large-v3` and loses two consonants under `small`.
+Read the table two ways. On the number lines (09 and 21) the two scorers disagree about nothing but the writing
+convention: each one's strict figure punishes the other's numerals, and the numeric-aware column puts both at or near
+zero for `large-v3`. On the word lines (05, 18, 22, 24, 26) there is no convention to appeal to and `large-v3` is
+simply the better hearer, several of them perfect or near perfect against a `small` reading that loses consonants
+(24: two consonants; 22: four words reshaped). Line 26 is the set's long complaint sentence and the shape a weak recogniser has
+on it: the two hard words collapse (`المبلغ` to `المبله`, `بالضبط` to `بطب`) while the easy run of the sentence
+survives, which is why its strict score moves less than the shorter lines do.
 
 **Both scorers put the same line at the top.** SAU-26-19, the line that says a name letter by letter, is the worst
 for both, 0.3182 and 0.2727. The CPU round flagged the same line, so that failure belongs to the voice and the
