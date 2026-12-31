@@ -116,7 +116,7 @@ Twelve lines is not a benchmark: one unusual line moves a row by a point or two.
 
 ### Saudi and Sudanese on 26 fixed lines
 
-Two sets of 26 business lines, written for this evaluation, the same beats in both. On a CPU the Saudi tiny-voca voice (`a000`) scored **5.17%** strict CER on the machine that ran the CPU round. Every 26-line row below was scored with the repository's `faster-whisper small` scorer, and the Saudi rows were re-scored on the same clips with a `large-v3` cross-check:
+Two sets of 26 business lines, written for this evaluation, the same beats in both. On those 26 fixed lines the Saudi tiny-voca voice (`a000`) scores about **6%** strict CER: 5.17% on the CPU round, 6.09% under `large-v3`, and up to 6.84% on a second machine, with the numeric-aware reading between 2.39% and 3.29%. Same 26 lines, same clips; the spread is machine and scorer variation, not an unstable number. Every 26-line row below was scored with the repository's `faster-whisper small` scorer, and the Saudi rows were re-scored on the same clips with a `large-v3` cross-check:
 
 | Dialect | Engine | Licence | Lines | Scorer | CER (strict) | CER (numeric-aware) | Worst line |
 |---|---|---|---|---|---|---|---|
