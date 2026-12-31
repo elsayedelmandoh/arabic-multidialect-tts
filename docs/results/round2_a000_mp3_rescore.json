@@ -1,0 +1,282 @@
+{
+ "summary": {
+  "config": "tv_saudi_a000",
+  "audio": "docs/results/round2_tv_saudi_a000.mp3",
+  "split": "at the per-line durations recorded in docs/results/round2_scores.json",
+  "asr": "faster-whisper small, Arabic, beam 5, int8 on CPU",
+  "lines": 26,
+  "mean_cer": 0.055,
+  "mean_cer_numeric": 0.0276,
+  "mean_wer": 0.1728,
+  "median_cer": 0.0,
+  "max_cer": 0.3571,
+  "max_item": "SAU-26-09",
+  "max_cer_numeric": 0.2273,
+  "max_item_numeric": "SAU-26-19",
+  "over_25pct": 1,
+  "over_40pct": 0,
+  "total_audio_s": 106.945
+ },
+ "per_line": [
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-01",
+   "text": "هلا والله، حياك الله.",
+   "hypothesis": "هلّا والله حيّاك الله",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 2.251
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-02",
+   "text": "وش أقدر أساعدك فيه اليوم؟",
+   "hypothesis": "وش أقدر أساعدك فيه اليوم",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 2.091
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-03",
+   "text": "مساء الخير، معك خدمة العملاء.",
+   "hypothesis": "مساء الخير، معك خدمة العملاء",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 2.581
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-04",
+   "text": "عطني رقم طلبك وأنا أشيك عليه الحين.",
+   "hypothesis": "عطني رقم طلبك وأنا أشيك عليه الحين",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 3.317
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-05",
+   "text": "تم، سجلت طلبك، وبيوصلك تأكيد على الجوال.",
+   "hypothesis": "تم سجل تطلبك وبيوصلك تأكيد على الجوال",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.2857,
+   "seconds_audio": 3.829
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-06",
+   "text": "طلبك وصلنا وبنجهزه لك اليوم إن شاء الله.",
+   "hypothesis": "طلبك وصلنا وبنجهزه لك اليوم إن شاء الله",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 3.52
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-07",
+   "text": "الموعد المتاح بكرة الساعة عشر الصبح، يناسبك؟",
+   "hypothesis": "الموعد المتاح بكرة الساعة عشر الصبح يناسبك",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 4.053
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-08",
+   "text": "التوصيل ياخذ من ثلاث إلى خمس أيام عمل.",
+   "hypothesis": "التوصيل ياخذ من ثلاث إلى خمس أيام عمل",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 3.232
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-09",
+   "text": "المبلغ الإجمالي أربعمئة وخمسين ريال شامل التوصيل.",
+   "hypothesis": "المبلغ الإجمالي 450 ريالاً شامل التوصل",
+   "cer": 0.3571,
+   "cer_numeric": 0.0625,
+   "wer": 0.5714,
+   "seconds_audio": 4.331
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-10",
+   "text": "عندنا خصم عشرين بالمية على الطلب الثاني، ينتهي آخر الشهر.",
+   "hypothesis": "عندنا خصم 20% على الطلب الثاني، ينتهي آخر الشهر",
+   "cer": 0.2391,
+   "cer_numeric": 0.0,
+   "wer": 0.2,
+   "seconds_audio": 4.555
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-11",
+   "text": "أقرب فرع لنا على طريق الملك عبدالله، جنب الصراف.",
+   "hypothesis": "أقرب فرعلنا على طريق الملك عبد الله جنب الصراف",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.4444,
+   "seconds_audio": 4.256
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-12",
+   "text": "الفاتورة تنزل على إيميلك بعد ما نخلص الطلب.",
+   "hypothesis": "الفاتورة تنزل على إيميلك بعد ما نخلص الطلب",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 3.573
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-13",
+   "text": "المشكلة بدت معك من متى؟ أبي أعرف التفاصيل.",
+   "hypothesis": "المشكلة بدت معك من متى أبي أعرف التفاصيل",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 3.744
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-14",
+   "text": "أعتذر عن التأخير، هذا مو المستوى اللي نقدمه، وأنا بشوف لك حل الحين.",
+   "hypothesis": "اعتذر عن التأخير  هذا مول مستوى اللين قدمه  وأنا بشوف لك حل الحين",
+   "cer": 0.0192,
+   "cer_numeric": 0.0192,
+   "wer": 0.3077,
+   "seconds_audio": 5.515
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-15",
+   "text": "ما أقدر أعدل الطلب بنفسي، بحوله للمسؤول وبيرجع لك خلال ساعة.",
+   "hypothesis": "ما أقدر أعدل الطلب بنفسي بحوله للمسؤول وبيرجعلك خلال ساعة",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.1818,
+   "seconds_audio": 5.344
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-16",
+   "text": "المبلغ يرجع لحسابك خلال خمسة أيام عمل، وما تحتاج تسوي شي.",
+   "hypothesis": "المبلغ يرجع لحسابك خلال خمسة أيام عمل وما تحتاج تسوي شيء",
+   "cer": 0.0222,
+   "cer_numeric": 0.0238,
+   "wer": 0.0909,
+   "seconds_audio": 5.547
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-17",
+   "text": "اسمك الكامل لو سمحت، ورقم جوالك عشان نتواصل معك.",
+   "hypothesis": "اسمك الكامل لو سمحت ورقم جوالك عشان نتواصل معك",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 4.469
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-18",
+   "text": "تقصد حي النرجس ولا النخيل؟ الاثنين عندنا في الرياض.",
+   "hypothesis": "تقصد حين نرجس والنخيل  الاثنين عندنا في الرياب",
+   "cer": 0.122,
+   "cer_numeric": 0.122,
+   "wer": 0.5556,
+   "seconds_audio": 4.235
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-19",
+   "text": "الاسم ينكتب: ع، ب، د، ا، ل، ل، ه. صح كذا؟",
+   "hypothesis": "الاسم ينكتب  إي لأ لأ  صح كذا",
+   "cer": 0.2273,
+   "cer_numeric": 0.2273,
+   "wer": 0.6364,
+   "seconds_audio": 4.597
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-20",
+   "text": "المقاسات المتوفرة صغير ووسط وكبير، وأنا أشيك لك على الكبير.",
+   "hypothesis": "المقاسات المتوفرة صغير ووسط وكبير وأنا أشيك لك على الكبير",
+   "cer": 0.0,
+   "cer_numeric": 0.0,
+   "wer": 0.0,
+   "seconds_audio": 4.885
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-21",
+   "text": "تقدر ترجع الطلب خلال أربعة عشر يوم، بشرط تجيب الفاتورة.",
+   "hypothesis": "تقدر ترجع الطلب خلال 14 يوم بشرط تجيب الفاتورة",
+   "cer": 0.1818,
+   "cer_numeric": 0.0,
+   "wer": 0.2,
+   "seconds_audio": 4.843
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-22",
+   "text": "طلبك انشحن أمس، ورقم التتبع بيوصلك على الواتس.",
+   "hypothesis": "طلبوا كان شحن أمس ورقم التتبع بيوصلك على الواتس",
+   "cer": 0.0541,
+   "cer_numeric": 0.0541,
+   "wer": 0.375,
+   "seconds_audio": 3.936
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-23",
+   "text": "شكراً على انتظارك، وأعتذر مرة ثانية على الإزعاج.",
+   "hypothesis": "شكرا على امتضارك وأعتذر مرة ثانية على الإزعاد",
+   "cer": 0.0789,
+   "cer_numeric": 0.0789,
+   "wer": 0.25,
+   "seconds_audio": 3.787
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-24",
+   "text": "يعطيك العافية، وأي شي تحتاجه أنا حاضر.",
+   "hypothesis": "يوتيك العافية وأي شي تحتاجه أنا حاضر",
+   "cer": 0.0667,
+   "cer_numeric": 0.0667,
+   "wer": 0.1429,
+   "seconds_audio": 3.424
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-25",
+   "text": "سلمك الله، ونشوفك على خير.",
+   "hypothesis": "سلامك الله ونشوفك على خير",
+   "cer": 0.05,
+   "cer_numeric": 0.05,
+   "wer": 0.2,
+   "seconds_audio": 2.731
+  },
+  {
+   "config": "tv_saudi_a000",
+   "item_id": "SAU-26-26",
+   "text": "أنا طلبت الجهاز يوم الأحد ودفعت المبلغ كامل، وإلى الآن ما وصلتني أي رسالة، وأبي أعرف الطلب وصل وين بالضبط.",
+   "hypothesis": "أنا طلبت الجهاز يوم الأحد ودفعت المبلغ كامل وإلى الآن ما وصلتني أي رسالة وأبي أعرف الطلب وصل لوين بالضبط",
+   "cer": 0.0119,
+   "cer_numeric": 0.0119,
+   "wer": 0.05,
+   "seconds_audio": 8.299
+  }
+ ]
+}

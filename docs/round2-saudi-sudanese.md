@@ -666,3 +666,44 @@ the transcription does, is not separated here: the durations match exactly and t
 machine, but the CPU round and this run never shared hardware, so the split between "the audio moved" and "the
 recogniser moved" is a judgement rather than a measurement. What is measured is the pair of figures above, one
 machine, one set of clips, both scorers.
+
+## Third pass: the audio the repository kept, scored again
+
+Neither pass above can be re-derived from this repository: the clips behind both were written in a session that was
+recycled, and they were never committed. What the repository does keep is
+`docs/results/round2_tv_saudi_a000.mp3`, the 26 lines of this configuration back to back, written by
+`scripts/round2_score.py` for listening. It runs 106.944 s against a recorded per-line total of 106.945 s in
+`docs/results/round2_scores.json`, so it splits back into the same 26 lines at the recorded durations.
+`scripts/rescore_from_mp3.py` does that split and one ASR pass, which makes the Saudi figure re-derivable from the
+repository itself instead of only from a session that no longer exists.
+
+Scored on a third machine, a single-core CPU box with no accelerator, with the scorer the CPU round used,
+`faster-whisper small`, Arabic, beam 5, int8:
+
+| pass | audio | scorer | lines | strict CER | numeric-aware | worst line | median |
+|---|---|---|---|---|---|---|---|
+| CPU round, December | per-line wavs, original machine | `small` int8 | 26 | 5.17% | 2.39% | SAU-26-09 33.33% | 0.00% |
+| Kaggle CPU, 28 December | per-line wavs, that session | `small` int8 | 26 | 6.84% | 6.87% | SAU-26-19 27.27% | 5.00% |
+| Kaggle CPU, 28 December | the same clips | `large-v3` int8 | 26 | 6.09% | 3.29% | SAU-26-19 31.82% | 2.22% |
+| third pass, 31 December | `round2_tv_saudi_a000.mp3` | `small` int8 | 26 | 5.50% | 2.76% | SAU-26-09 35.71% | 0.00% |
+
+Per line the third pass reads 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.3571, 0.2391, 0.0000,
+0.0000, 0.0000, 0.0192, 0.0000, 0.0222, 0.0000, 0.1220, 0.2273, 0.0000, 0.1818, 0.0541, 0.0789, 0.0667, 0.0500,
+0.0119. Five lines carry the mean: SAU-26-09 35.71%, SAU-26-10 23.91%, SAU-26-19 22.73%, SAU-26-21 18.18% and
+SAU-26-18 12.20%. No line is above 1 under it and none is above 40%. The rows are in
+`docs/results/round2_a000_mp3_rescore.json`.
+
+**What the third pass settles.** The shipped 5.17% reproduces on hardware that never saw the original run: 5.50% with
+the same scorer, on the same audio. The strict readings across the four passes run 5.17%, 5.50%, 6.09% and 6.84%, so
+the honest figure for this voice on these 26 lines is a band of 5.2% to 6.8% strict, with 6.84% as the ceiling, and
+the numeric-aware readings of the three passes that compare numbers as numbers sit at 2.39%, 2.76% and 3.29% (the
+`small` pass on the Kaggle machine reads 6.87% numeric-aware because it writes numbers as words, which is the same
+convention problem from the other side). The scorer is not inflating this voice: `large-v3` reads it higher than
+either `small` pass on the strict reading, and lower once numbers are compared as numbers.
+
+**What it does not settle.** The third pass hears the audio through a 64 kbps mp3 decoded at 16 kHz rather than the
+24 kHz wavs the other passes read, so part of the 0.33-point gap from 5.17% may be the encoding rather than the
+machine, and the two are not separated here. A third `large-v3` pass was attempted and not produced: the only box
+available for it has 2 GB of memory, `faster-whisper large-v3` is killed at model load there, and `whisper.cpp` with
+the q5_0 weights never finished initialising. The `large-v3` row above therefore remains the single session of 28
+December, with its per-line transcripts in the table earlier in this document.
